@@ -2,7 +2,12 @@ import { useId } from 'react';
 import scrollToTop from '../../../utils/scrollUtils';
 import DuyetNhuCauModal from '../components/DuyetNhuCauModal';
 import NhuCauFilterCard from '../components/NhuCauFilterCard';
-import { NhuCauError, NhuCauLoading, NhuCauNoResult } from '../components/NhuCauListStates';
+import {
+  NhuCauEmpty,
+  NhuCauError,
+  NhuCauLoading,
+  NhuCauNoResult,
+} from '../components/NhuCauListStates';
 import NhuCauNoiBoTable from '../components/NhuCauNoiBoTable';
 import NhuCauPagination from '../components/NhuCauPagination';
 import NhuCauTrangThaiChips from '../components/NhuCauTrangThaiChips';
@@ -16,9 +21,9 @@ function NhuCauNoiBoResults({ danhSach, duyet, tuChoi, onChangePage }) {
   if (danhSach.isError) return <NhuCauError onRetry={() => danhSach.refetch()} />;
   if (danhSach.isPending || danhSach.isRecoveringPage) return <NhuCauLoading />;
   if (danhSach.totalElements === 0) {
-    return (
-      <NhuCauNoResult onClearFilter={danhSach.isFiltered ? danhSach.resetFilter : undefined} />
-    );
+    if (danhSach.isFiltered) return <NhuCauNoResult onClearFilter={danhSach.resetFilter} />;
+    if (danhSach.trangThai) return <NhuCauNoResult />;
+    return <NhuCauEmpty title="Chưa có nhu cầu nào" />;
   }
 
   const isUpdating = danhSach.isFetching && danhSach.isPlaceholderData;

@@ -65,7 +65,6 @@ export default function useNhuCauNoiBo() {
   const resetFilter = () => {
     setDraftFilter(EMPTY_NOI_BO_FILTER);
     setAppliedFilter(EMPTY_NOI_BO_FILTER);
-    setSelectedTrangThai('');
     setDienTichError('');
     setPage(0);
   };
@@ -85,7 +84,7 @@ export default function useNhuCauNoiBo() {
     trangThai,
     selectTrangThai,
     thongKe: thongKeQuery.data?.data,
-    isFiltered: Boolean(trangThai) || hasActiveNoiBoFilter(appliedFilter),
+    isFiltered: hasActiveNoiBoFilter(appliedFilter),
     page,
     setPage,
     items,

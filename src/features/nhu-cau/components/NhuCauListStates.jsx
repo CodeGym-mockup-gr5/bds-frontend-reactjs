@@ -27,13 +27,13 @@ export function NhuCauLoading() {
   );
 }
 
-export function NhuCauEmpty() {
+export function NhuCauEmpty({ title = 'Bạn chưa có nhu cầu nào' }) {
   return (
     <div className={styles.panel}>
       <span className={styles.illustration}>
         <ClipboardIcon className={styles.illustrationIcon} />
       </span>
-      <p className={styles.title}>Bạn chưa có nhu cầu nào</p>
+      <p className={styles.title}>{title}</p>
     </div>
   );
 }
