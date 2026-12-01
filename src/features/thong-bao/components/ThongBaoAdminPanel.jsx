@@ -76,6 +76,7 @@ export default function ThongBaoAdminPanel({ danhSach, onPageChange }) {
       <ThongBaoResults
         danhSach={danhSach}
         chon={chon}
+        canManage
         onAdd={openCreate}
         onEdit={(item) => setFormState({ mode: 'edit', item })}
         onDelete={(items) => setDeleteTarget({ items })}

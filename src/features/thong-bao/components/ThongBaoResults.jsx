@@ -5,13 +5,12 @@ import ThongBaoTable from './ThongBaoTable';
 export default function ThongBaoResults({
   danhSach,
   chon = null,
+  canManage = false,
   onAdd = undefined,
   onEdit = undefined,
   onDelete = undefined,
   onPageChange,
 }) {
-  const canManage = Boolean(chon);
-
   if (danhSach.isError) return <ThongBaoError onRetry={() => danhSach.refetch()} />;
   if (danhSach.isPending) return <ThongBaoLoading showControls={canManage} />;
   if (danhSach.totalElements === 0) return <ThongBaoEmpty onAdd={onAdd} />;

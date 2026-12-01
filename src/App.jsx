@@ -29,7 +29,6 @@ import HomePage from './features/shared/pages/HomePage';
 import NotFoundPage from './features/shared/pages/NotFoundPage';
 import TongQuanPage from './features/shared/pages/TongQuanPage';
 import QuanLyThongBaoPage from './features/thong-bao/pages/QuanLyThongBaoPage';
-import ThongBaoPage from './features/thong-bao/pages/ThongBaoPage';
 import { ROLES } from './utils/auth';
 
 function RootLayout() {
@@ -75,7 +74,7 @@ const router = createBrowserRouter([
             element: <RoleRoute allowedRoles={[ROLES.NHAN_VIEN, ROLES.ADMIN]} />,
             children: [
               { path: 'nhan-vien', element: <Navigate to="/admin" replace /> },
-              { path: 'thong-bao', element: <ThongBaoPage /> },
+              { path: 'thong-bao', element: <Navigate to="/admin/thong-bao" replace /> },
             ],
           },
           {
