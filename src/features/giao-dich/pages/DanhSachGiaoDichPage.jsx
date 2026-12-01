@@ -8,7 +8,9 @@ import {
   GiaoDichError,
   GiaoDichLoading,
 } from '../components/GiaoDichListStates';
+import XoaGiaoDichModal from '../components/XoaGiaoDichModal';
 import useDanhSachGiaoDich from '../hooks/useDanhSachGiaoDich';
+import useXoaGiaoDich from '../hooks/useXoaGiaoDich';
 import styles from './DanhSachGiaoDichPage.module.css';
 
 export default function DanhSachGiaoDichPage() {
@@ -29,6 +31,7 @@ export default function DanhSachGiaoDichPage() {
     isError,
     refetch,
   } = useDanhSachGiaoDich();
+  const xoa = useXoaGiaoDich();
 
   const handleSearch = (e) => {
     search(e);
@@ -63,7 +66,7 @@ export default function DanhSachGiaoDichPage() {
           <h2 className={styles.cardTitle}>Quản lý giao dịch</h2>
           <span className={styles.cardCount}>{`${totalElements} giao dịch`}</span>
         </div>
-        <GiaoDichTable items={items} />
+        <GiaoDichTable items={items} onDelete={xoa.openConfirm} />
         {totalPages > 1 && (
           <div className={styles.pagination}>
             <Pagination
@@ -107,6 +110,14 @@ export default function DanhSachGiaoDichPage() {
       />
 
       <div className={styles.card}>{renderContent()}</div>
+
+      <XoaGiaoDichModal
+        isOpen={Boolean(xoa.selected)}
+        maGd={xoa.selected?.maGd}
+        isDeleting={xoa.isDeleting}
+        onClose={xoa.closeConfirm}
+        onConfirm={xoa.confirmDelete}
+      />
     </div>
   );
 }

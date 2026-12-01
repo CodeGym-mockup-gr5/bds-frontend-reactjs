@@ -8,37 +8,47 @@ import { GIAO_DICH_LIST_PATH, GIAO_DICH_QUERY_KEY } from '../constants/giaoDichO
 const MSG_XOA_THANH_CONG = 'Xóa thành công';
 const MSG_LOI_CHUNG = 'Đã xảy ra lỗi, vui lòng thử lại.';
 
-export default function useXoaGiaoDich(id) {
+/**
+ * Delete flow shared by the list and the detail page.
+ * `quayVeDanhSach` sends the user back to the list after a successful delete (detail page only).
+ */
+export default function useXoaGiaoDich({ quayVeDanhSach = false } = {}) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { showToast } = useAuth();
-  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
+  const [selected, setSelected] = useState(null);
 
   const mutation = useMutation({
-    mutationFn: () => deleteGiaoDich(id),
+    mutationFn: (id) => deleteGiaoDich(id),
     onSuccess: (response) => {
-      setIsConfirmOpen(false);
-      // Drop the deleted detail instead of refetching it (it would now return 404), refresh the lists.
+      setSelected(null);
+      // Drop cached details (a deleted one would now return 404), then refresh the lists.
       queryClient.removeQueries({ queryKey: [GIAO_DICH_QUERY_KEY, 'detail'] });
       queryClient.invalidateQueries({ queryKey: [GIAO_DICH_QUERY_KEY] });
       showToast(response?.message || MSG_XOA_THANH_CONG, 'success');
-      navigate(GIAO_DICH_LIST_PATH, { replace: true });
+      if (quayVeDanhSach) {
+        navigate(GIAO_DICH_LIST_PATH, { replace: true });
+      }
     },
     onError: (error) => {
-      setIsConfirmOpen(false);
+      setSelected(null);
       showToast(error.response?.data?.message || MSG_LOI_CHUNG, 'error');
     },
   });
 
   return {
-    isConfirmOpen,
+    selected,
     isDeleting: mutation.isPending,
-    openConfirm: () => setIsConfirmOpen(true),
+    openConfirm: (giaoDich) => setSelected({ id: giaoDich.id, maGd: giaoDich.maGd }),
     closeConfirm: () => {
       if (!mutation.isPending) {
-        setIsConfirmOpen(false);
+        setSelected(null);
       }
     },
-    confirmDelete: () => mutation.mutate(),
+    confirmDelete: () => {
+      if (selected?.id) {
+        mutation.mutate(selected.id);
+      }
+    },
   };
 }

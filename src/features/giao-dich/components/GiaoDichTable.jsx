@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import TableActionButton from '../../../components/TableActionButton';
 import { formatCurrency, formatDate } from '../../../utils/format';
 import { EMPTY_VALUE, giaoDichDetailPath } from '../constants/giaoDichOptions';
 import { formatMaVaTen, formatTyLeHoaHong } from '../utils/giaoDichFormat';
@@ -10,6 +11,9 @@ import styles from './GiaoDichTable.module.css';
  * Only the property detail page exists so far; the other links are added when those pages are built.
  * A null object means the record was soft-deleted, so the cell shows a dash.
  */
+const LY_DO_KHONG_XOA =
+  'Chỉ xóa được giao dịch chưa thành công; nhân viên chỉ xóa được giao dịch đang xử lý của mình';
+
 const LINK_TARGETS = {
   nhanVien: null,
   khachHang: null,
@@ -30,7 +34,9 @@ function LinkCell({ value, label, title, buildTo }) {
   );
 }
 
-export default function GiaoDichTable({ items }) {
+export default function GiaoDichTable({ items, onDelete }) {
+  const navigate = useNavigate();
+
   return (
     <div className={styles.tableWrapper}>
       <table className={styles.table}>
@@ -46,9 +52,7 @@ export default function GiaoDichTable({ items }) {
             <th className={styles.th}>Ngày GD</th>
             <th className={`${styles.th} ${styles.right}`}>Tỉ lệ HH</th>
             <th className={styles.th}>Tình trạng</th>
-            <th className={styles.th}>
-              <span className={styles.srOnly}>Thao tác</span>
-            </th>
+            <th className={styles.th}>Thao tác</th>
           </tr>
         </thead>
         <tbody>
@@ -98,14 +102,25 @@ export default function GiaoDichTable({ items }) {
                 <GiaoDichStatusBadge tinhTrang={gd.tinhTrang} />
               </td>
               <td className={styles.td}>
-                {/* SRS 5.8.2 access: Menu -> Giao dịch -> Xem thêm */}
-                <Link
-                  className={styles.link}
-                  to={giaoDichDetailPath(gd.id)}
-                  aria-label={`Xem thêm giao dịch ${gd.maGd}`}
-                >
-                  Xem thêm
-                </Link>
+                <div className={styles.actions}>
+                  <TableActionButton
+                    icon="file"
+                    label="Chi tiết"
+                    onClick={() => navigate(giaoDichDetailPath(gd.id))}
+                    ariaLabel={`Xem chi tiết giao dịch ${gd.maGd}`}
+                  />
+                  {/* Disabled rather than hidden so the columns stay aligned; the span carries the reason. */}
+                  <span title={gd.coTheXoa ? undefined : LY_DO_KHONG_XOA}>
+                    <TableActionButton
+                      icon="trash"
+                      label="Xóa"
+                      variant="danger"
+                      onClick={() => onDelete?.(gd)}
+                      disabled={!gd.coTheXoa || !onDelete}
+                      ariaLabel={`Xóa giao dịch ${gd.maGd}`}
+                    />
+                  </span>
+                </div>
               </td>
             </tr>
           ))}

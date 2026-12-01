@@ -72,7 +72,7 @@ export default function ChiTietGiaoDichPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { giaoDich, isPending, isNotFound, isError, refetch } = useChiTietGiaoDich(id);
-  const xoa = useXoaGiaoDich(id);
+  const xoa = useXoaGiaoDich({ quayVeDanhSach: true });
 
   const backButton = (
     <button
@@ -121,7 +121,11 @@ export default function ChiTietGiaoDichPage() {
         <div className={styles.actions}>
           {backButton}
           {giaoDich.coTheXoa && (
-            <button type="button" className={styles.deleteButton} onClick={xoa.openConfirm}>
+            <button
+              type="button"
+              className={styles.deleteButton}
+              onClick={() => xoa.openConfirm(giaoDich)}
+            >
               Xóa
             </button>
           )}
@@ -155,8 +159,8 @@ export default function ChiTietGiaoDichPage() {
       </div>
 
       <XoaGiaoDichModal
-        isOpen={xoa.isConfirmOpen}
-        maGd={giaoDich.maGd}
+        isOpen={Boolean(xoa.selected)}
+        maGd={xoa.selected?.maGd}
         isDeleting={xoa.isDeleting}
         onClose={xoa.closeConfirm}
         onConfirm={xoa.confirmDelete}
