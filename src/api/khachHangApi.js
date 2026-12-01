@@ -25,9 +25,27 @@ export async function getDanhSachKhachHang(params = {}) {
   return response.data;
 }
 
+export async function getChiTietKhachHang(id) {
+  const response = await axiosClient.get(`/khach-hang/${id}`);
+  return response.data;
+}
+
+export async function updateKhachHang(id, payload) {
+  const response = await axiosClient.put(`/khach-hang/${id}`, payload);
+  return response.data;
+}
+
+export async function deleteKhachHang(id) {
+  const response = await axiosClient.delete(`/khach-hang/${id}`);
+  return response.data;
+}
+
 export default {
   getProfileKhachHang,
   updateProfileKhachHang,
   yeuCauDangTinBan,
   getDanhSachKhachHang,
+  getChiTietKhachHang,
+  updateKhachHang,
+  deleteKhachHang,
 };
