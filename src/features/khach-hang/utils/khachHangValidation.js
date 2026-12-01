@@ -1,6 +1,8 @@
 const NAME_REGEX = /^[\p{L} ]+$/u;
 const PHONE_REGEX = /^0\d{9}$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/;
+const CCCD_REGEX = /^\d{12}$/;
+const USERNAME_REGEX = /^[A-Za-z0-9._-]+$/;
 
 export const UPDATE_KHACH_HANG_FIELDS = [
   'hoTen',
@@ -11,6 +13,31 @@ export const UPDATE_KHACH_HANG_FIELDS = [
   'email',
   'laKhMua',
 ];
+
+export const CREATE_KHACH_HANG_FIELDS = [
+  'hoTen',
+  'ngaySinh',
+  'gioiTinh',
+  'diaChi',
+  'soDienThoai',
+  'email',
+  'soCccd',
+  'tenDangNhap',
+  'laKhMua',
+];
+
+export const CREATE_KHACH_HANG_INITIAL_VALUES = {
+  hoTen: '',
+  ngaySinh: '',
+  gioiTinh: '',
+  diaChi: '',
+  soDienThoai: '',
+  email: '',
+  soCccd: '',
+  tenDangNhap: '',
+  laKhMua: true,
+  laKhBan: false,
+};
 
 function isPastDate(dateText) {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateText || '').trim());
@@ -101,6 +128,48 @@ export function validateUpdateKhachHangForm(values, options = {}) {
   const errors = {};
   UPDATE_KHACH_HANG_FIELDS.forEach((field) => {
     const message = validateUpdateKhachHangField(field, values[field], values, options);
+    if (message) {
+      errors[field] = message;
+    }
+  });
+  return errors;
+}
+
+export function validateCreateKhachHangField(name, value, allValues = {}) {
+  const text = typeof value === 'string' ? value.trim() : '';
+
+  if (name === 'soCccd') {
+    if (!text) return 'Xin mời nhập đầy đủ thông tin';
+    if (!CCCD_REGEX.test(text)) return 'Số CCCD gồm đúng 12 chữ số';
+    return '';
+  }
+
+  if (name === 'tenDangNhap') {
+    if (!text) return '';
+    if (text.length < 4 || text.length > 50) return 'Tên đăng nhập từ 4 đến 50 ký tự';
+    if (!USERNAME_REGEX.test(text)) {
+      return 'Tên đăng nhập chỉ gồm chữ, số, dấu chấm, gạch ngang, gạch dưới';
+    }
+    return '';
+  }
+
+  if (name === 'email') {
+    const hasUsername = Boolean(String(allValues.tenDangNhap || '').trim());
+    if (!text) {
+      return hasUsername ? 'Vui lòng nhập email khi tạo tài khoản đăng nhập' : '';
+    }
+    if (text.length > 254) return 'Email tối đa 254 ký tự';
+    if (!EMAIL_REGEX.test(text)) return 'Email không hợp lệ!';
+    return '';
+  }
+
+  return validateUpdateKhachHangField(name, value, allValues);
+}
+
+export function validateCreateKhachHangForm(values) {
+  const errors = {};
+  CREATE_KHACH_HANG_FIELDS.forEach((field) => {
+    const message = validateCreateKhachHangField(field, values[field], values);
     if (message) {
       errors[field] = message;
     }

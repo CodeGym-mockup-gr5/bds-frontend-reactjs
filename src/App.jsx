@@ -20,6 +20,7 @@ import HoTroPage from './features/ho-tro/pages/HoTroPage';
 import ChiTietKhachHangPage from './features/khach-hang/pages/ChiTietKhachHangPage';
 import DanhSachKhachHangPage from './features/khach-hang/pages/DanhSachKhachHangPage';
 import SuaKhachHangPage from './features/khach-hang/pages/SuaKhachHangPage';
+import ThemKhachHangPage from './features/khach-hang/pages/ThemKhachHangPage';
 import DanhSachNhanVienPage from './features/nhan-vien/pages/DanhSachNhanVienPage';
 import ThemNhanVienPage from './features/nhan-vien/pages/ThemNhanVienPage';
 import SuaNhanVienPage from './features/nhan-vien/pages/SuaNhanVienPage';
@@ -141,6 +142,11 @@ const router = createBrowserRouter([
                 index: true,
                 element: <DanhSachKhachHangPage />,
                 handle: { breadcrumb: ['Khách hàng', 'Danh sách'] },
+              },
+              {
+                path: 'them-moi',
+                element: <ThemKhachHangPage />,
+                handle: { breadcrumb: ['Khách hàng', 'Thêm mới'] },
               },
               {
                 path: ':id',
