@@ -11,7 +11,7 @@ const ADMIN_MENU_ITEMS = [
     to: '/admin/nhan-vien',
     roles: ADMIN_ONLY,
   },
-  { key: 'thong-bao', label: 'Thông báo', icon: 'bell', to: '/admin/thong-bao', roles: ADMIN_ONLY },
+  { key: 'thong-bao', label: 'Thông báo', icon: 'bell', to: '/admin/thong-bao', roles: ALL_STAFF },
   { key: 'khach-hang', label: 'Khách hàng', icon: 'user', to: null, roles: ALL_STAFF },
   { key: 'bat-dong-san', label: 'Bất động sản', icon: 'home', to: null, roles: ALL_STAFF },
   { key: 'nhu-cau', label: 'Nhu cầu', icon: 'search', to: null, roles: ALL_STAFF },

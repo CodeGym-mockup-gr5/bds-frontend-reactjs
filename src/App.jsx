@@ -108,19 +108,19 @@ const router = createBrowserRouter([
             ],
           },
           {
-            element: <RoleRoute allowedRoles={[ROLES.ADMIN]} />,
+            path: 'admin/thong-bao',
+            element: <AdminLayout />,
             children: [
               {
-                path: 'admin/thong-bao',
-                element: <AdminLayout />,
-                children: [
-                  {
-                    index: true,
-                    element: <QuanLyThongBaoPage />,
-                    handle: { breadcrumb: ['Thông báo', 'Danh sách'] },
-                  },
-                ],
+                index: true,
+                element: <QuanLyThongBaoPage />,
+                handle: { breadcrumb: ['Thông báo', 'Danh sách'] },
               },
+            ],
+          },
+          {
+            element: <RoleRoute allowedRoles={[ROLES.ADMIN]} />,
+            children: [
               {
                 path: 'admin/nhan-vien',
                 element: <AdminLayout />,

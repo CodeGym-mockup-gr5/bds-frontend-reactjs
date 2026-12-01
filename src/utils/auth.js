@@ -14,7 +14,7 @@ export const ROLES = {
   KHACH_HANG: 'KHACH_HANG',
 };
 
-const ADMIN_ONLY_PATHS = ['/admin/nhan-vien', '/admin/thong-bao', '/admin/thong-ke'];
+const ADMIN_ONLY_PATHS = ['/admin/nhan-vien', '/admin/thong-ke'];
 
 export function getToken() {
   try {
