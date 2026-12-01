@@ -122,7 +122,7 @@ export default function AccountDropdown({
   if (showWorkspaceLink && isAdmin) {
     menuLinks.push({ to: '/admin', label: 'Khu vực quản trị', icon: 'workspace' });
   } else if (showWorkspaceLink && isNhanVien) {
-    menuLinks.push({ to: '/nhan-vien', label: 'Khu vực nhân viên', icon: 'workspace' });
+    menuLinks.push({ to: '/admin', label: 'Khu vực nhân viên', icon: 'workspace' });
   }
   if (isKhachHang) {
     menuLinks.push({ to: '/tin-dang-cua-toi', label: 'Tin đăng của tôi', icon: 'posts' });

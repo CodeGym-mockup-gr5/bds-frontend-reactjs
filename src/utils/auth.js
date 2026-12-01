@@ -14,6 +14,8 @@ export const ROLES = {
   KHACH_HANG: 'KHACH_HANG',
 };
 
+const ADMIN_ONLY_PATHS = ['/admin/nhan-vien', '/admin/thong-bao', '/admin/thong-ke'];
+
 export function getToken() {
   try {
     return sessionStorage.getItem(TOKEN_KEY);
@@ -114,8 +116,8 @@ export function hasAnyRole(user, allowedRoles = []) {
 }
 
 export function getDefaultRouteByUser(user) {
-  if (hasAnyRole(user, [ROLES.ADMIN])) {
-    return '/admin/nhan-vien';
+  if (hasAnyRole(user, [ROLES.ADMIN, ROLES.NHAN_VIEN])) {
+    return '/admin';
   }
   return '/';
 }
@@ -124,8 +126,11 @@ export function canAccessRoute(user, path) {
   if (!path || typeof path !== 'string' || path === '/dang-nhap') {
     return false;
   }
-  if (path === '/admin' || path.startsWith('/admin/')) {
+  if (ADMIN_ONLY_PATHS.some((prefix) => path === prefix || path.startsWith(`${prefix}/`))) {
     return hasAnyRole(user, [ROLES.ADMIN]);
+  }
+  if (path === '/admin' || path.startsWith('/admin/')) {
+    return hasAnyRole(user, [ROLES.ADMIN, ROLES.NHAN_VIEN]);
   }
   if (path === '/nhan-vien' || path.startsWith('/nhan-vien/')) {
     return hasAnyRole(user, [ROLES.NHAN_VIEN, ROLES.ADMIN]);

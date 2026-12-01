@@ -11,7 +11,7 @@ export default function HomePage() {
 
   if (isAuthLoading) return null;
 
-  if (hasRole([ROLES.ADMIN])) {
+  if (hasRole([ROLES.ADMIN, ROLES.NHAN_VIEN])) {
     return <Navigate to="/admin" replace />;
   }
 
