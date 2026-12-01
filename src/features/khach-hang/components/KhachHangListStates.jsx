@@ -34,10 +34,12 @@ export function KhachHangEmptyData({ onAddNew }) {
       <p className={styles.stateDesc}>
         Bắt đầu bằng việc thêm hồ sơ khách hàng mới vào hệ thống REALIA.
       </p>
-      <button type="button" className={styles.primaryButton} onClick={onAddNew}>
-        <PlusIcon size={16} />
-        <span>Thêm khách hàng</span>
-      </button>
+      {onAddNew && (
+        <button type="button" className={styles.primaryButton} onClick={onAddNew}>
+          <PlusIcon size={16} />
+          <span>Thêm khách hàng</span>
+        </button>
+      )}
     </div>
   );
 }

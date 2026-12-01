@@ -3,7 +3,6 @@ import useAuth from '../../../hooks/useAuth';
 import { ROLES } from '../../../utils/auth';
 import scrollToTop from '../../../utils/scrollUtils';
 import KhachHangFilterCard from '../components/KhachHangFilterCard';
-import { PlusIcon } from '../components/KhachHangIcons';
 import {
   KhachHangEmptyData,
   KhachHangEmptySearch,
@@ -41,10 +40,6 @@ export default function DanhSachKhachHangPage() {
     refetch,
   } = useDanhSachKhachHang();
 
-  const handleAddNew = () => {
-    navigate('/admin/khach-hang/them-moi');
-  };
-
   const handleViewDetail = (item) => {
     navigate(`/admin/khach-hang/${item.id}`);
   };
@@ -76,7 +71,7 @@ export default function DanhSachKhachHangPage() {
       if (isFiltered) {
         return <KhachHangEmptySearch onReset={handleResetFilters} />;
       }
-      return <KhachHangEmptyData onAddNew={handleAddNew} />;
+      return <KhachHangEmptyData />;
     }
 
     return (
@@ -116,10 +111,6 @@ export default function DanhSachKhachHangPage() {
       <div className={styles.card}>
         <div className={styles.cardHeader}>
           <h2 className={styles.cardTitle}>Danh sách khách hàng</h2>
-          <button type="button" className={styles.addButton} onClick={handleAddNew}>
-            <PlusIcon size={16} />
-            <span>Thêm khách hàng</span>
-          </button>
         </div>
         {renderContent()}
       </div>

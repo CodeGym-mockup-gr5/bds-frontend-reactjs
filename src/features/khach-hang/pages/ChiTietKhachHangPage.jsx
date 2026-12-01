@@ -2,14 +2,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import useAuth from '../../../hooks/useAuth';
 import { ROLES } from '../../../utils/auth';
 import { formatDate, formatPhone } from '../../../utils/format';
-import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  DocumentSearchIcon,
-  EditIcon,
-  HomeIcon,
-  TrashIcon,
-} from '../components/KhachHangIcons';
+import { ArrowLeftIcon, EditIcon, TrashIcon } from '../components/KhachHangIcons';
 import { KhachHangError, KhachHangLoading } from '../components/KhachHangListStates';
 import XoaKhachHangModal from '../components/XoaKhachHangModal';
 import useChiTietKhachHang from '../hooks/useChiTietKhachHang';
@@ -171,42 +164,6 @@ export default function ChiTietKhachHangPage() {
           </div>
         </dl>
       </section>
-
-      {(khachHang.laKhMua || khachHang.laKhBan) && (
-        <div className={styles.navGrid}>
-          {khachHang.laKhMua && (
-            <div className={styles.navCard}>
-              <div className={styles.navIconBox}>
-                <DocumentSearchIcon size={20} />
-              </div>
-              <h3 className={styles.navTitle}>{`Nhu cầu của ${maKh}`}</h3>
-              <p className={styles.navDesc}>
-                Xem và quản lý các nhu cầu mua bất động sản của khách hàng này.
-              </p>
-              <Link to={`/admin/nhu-cau?khachHangId=${khachHang.id}`} className={styles.navButton}>
-                <span>Xem danh sách nhu cầu</span>
-                <ArrowRightIcon size={16} />
-              </Link>
-            </div>
-          )}
-
-          {khachHang.laKhBan && (
-            <div className={styles.navCard}>
-              <div className={styles.navIconBox}>
-                <HomeIcon size={20} />
-              </div>
-              <h3 className={styles.navTitle}>{`Bất động sản của ${maKh}`}</h3>
-              <p className={styles.navDesc}>
-                Xem và quản lý danh sách tin đăng bất động sản thuộc sở hữu của khách hàng này.
-              </p>
-              <Link to={`/bat-dong-san?khachHangId=${khachHang.id}`} className={styles.navButton}>
-                <span>Xem danh sách bất động sản</span>
-                <ArrowRightIcon size={16} />
-              </Link>
-            </div>
-          )}
-        </div>
-      )}
 
       <XoaKhachHangModal
         khachHang={selectedKhachHang}

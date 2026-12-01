@@ -51,7 +51,8 @@ export default function XoaKhachHangModal({ khachHang, isDeleting, onClose, onCo
         </div>
 
         <p className={styles.warningText}>
-          Hồ sơ khách hàng sẽ được ẩn khỏi danh sách nhưng vẫn giữ lịch sử giao dịch liên quan.
+          Nhu cầu và bất động sản đang bán của khách sẽ bị xóa theo. Khách đã có giao dịch hoặc bất
+          động sản đã bán thì không thể xóa.
         </p>
       </div>
     </Modal>
