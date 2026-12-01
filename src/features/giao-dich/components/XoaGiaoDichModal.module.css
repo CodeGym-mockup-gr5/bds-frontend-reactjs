@@ -1,0 +1,58 @@
+.question {
+  margin: 0 0 var(--space-8);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line-height);
+  color: var(--color-neutral-900);
+}
+
+.code {
+  margin: 0;
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line-height);
+  font-weight: 600;
+  color: var(--color-primary-600);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-12);
+}
+
+.cancelButton,
+.deleteButton {
+  height: 40px;
+  padding: 0 var(--space-20);
+  border-radius: var(--radius-full);
+  font-size: var(--text-body-size);
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.cancelButton {
+  background-color: var(--color-white);
+  color: var(--color-neutral-900);
+  border: 1px solid var(--color-neutral-200);
+}
+
+.cancelButton:hover {
+  background-color: var(--color-neutral-100);
+}
+
+.deleteButton {
+  background-color: var(--color-danger-600);
+  color: var(--color-white);
+  border: none;
+}
+
+.deleteButton:hover {
+  filter: brightness(0.92);
+}
+
+.cancelButton:disabled,
+.deleteButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

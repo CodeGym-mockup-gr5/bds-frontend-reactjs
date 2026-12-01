@@ -1,5 +1,11 @@
 export const GIAO_DICH_QUERY_KEY = 'danh-sach-giao-dich';
 
+export const GIAO_DICH_LIST_PATH = '/admin/giao-dich';
+
+export function giaoDichDetailPath(id) {
+  return `${GIAO_DICH_LIST_PATH}/${id}`;
+}
+
 export const GIAO_DICH_PAGE_SIZE = 10;
 
 export const TU_KHOA_MAX_LENGTH = 100;

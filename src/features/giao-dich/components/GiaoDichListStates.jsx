@@ -56,14 +56,16 @@ export function GiaoDichEmptyData() {
   );
 }
 
-export function GiaoDichError({ onRetry }) {
+export function GiaoDichError({
+  onRetry,
+  title = 'Không tải được danh sách giao dịch',
+  description = 'Đã có lỗi kết nối hoặc máy chủ. Từ khóa của bạn vẫn được giữ nguyên.',
+}) {
   return (
     <div className={styles.stateContainer} role="alert">
       <AlertIcon className={styles.errorIcon} size={48} />
-      <p className={styles.title}>Không tải được danh sách giao dịch</p>
-      <p className={styles.description}>
-        Đã có lỗi kết nối hoặc máy chủ. Từ khóa của bạn vẫn được giữ nguyên.
-      </p>
+      <p className={styles.title}>{title}</p>
+      <p className={styles.description}>{description}</p>
       <button type="button" className={styles.primaryButton} onClick={onRetry}>
         Thử lại
       </button>

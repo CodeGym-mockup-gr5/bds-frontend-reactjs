@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { formatCurrency, formatDate } from '../../../utils/format';
-import { EMPTY_VALUE } from '../constants/giaoDichOptions';
+import { EMPTY_VALUE, giaoDichDetailPath } from '../constants/giaoDichOptions';
 import { formatMaVaTen, formatTyLeHoaHong } from '../utils/giaoDichFormat';
 import GiaoDichStatusBadge from './GiaoDichStatusBadge';
 import styles from './GiaoDichTable.module.css';
@@ -46,6 +46,9 @@ export default function GiaoDichTable({ items }) {
             <th className={styles.th}>Ngày GD</th>
             <th className={`${styles.th} ${styles.right}`}>Tỉ lệ HH</th>
             <th className={styles.th}>Tình trạng</th>
+            <th className={styles.th}>
+              <span className={styles.srOnly}>Thao tác</span>
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -93,6 +96,16 @@ export default function GiaoDichTable({ items }) {
               </td>
               <td className={styles.td}>
                 <GiaoDichStatusBadge tinhTrang={gd.tinhTrang} />
+              </td>
+              <td className={styles.td}>
+                {/* SRS 5.8.2 access: Menu -> Giao dịch -> Xem thêm */}
+                <Link
+                  className={styles.link}
+                  to={giaoDichDetailPath(gd.id)}
+                  aria-label={`Xem thêm giao dịch ${gd.maGd}`}
+                >
+                  Xem thêm
+                </Link>
               </td>
             </tr>
           ))}
