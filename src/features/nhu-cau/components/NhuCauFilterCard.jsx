@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import Icon from '../../../components/Icon';
 import { LOAI_BDS_FILTER_OPTIONS, VI_TRI_FILTER_OPTIONS } from '../constants/nhuCauOptions';
 import { SearchIcon, WarningIcon } from './NhuCauIcons';
 import styles from './NhuCauFilterCard.module.css';
@@ -24,8 +25,16 @@ function FilterSelect({ id, label, name, value, options, onChange }) {
   );
 }
 
-export default function NhuCauFilterCard({ filter, dienTichError = '', onChange, onSubmit }) {
+export default function NhuCauFilterCard({
+  filter,
+  dienTichError = '',
+  showKeyword = false,
+  onChange,
+  onSubmit,
+  onReset = undefined,
+}) {
   const baseId = useId();
+  const keywordId = `${baseId}-tu-khoa`;
   const dienTichId = `${baseId}-dien-tich`;
   const errorId = `${dienTichId}-error`;
 
@@ -36,12 +45,26 @@ export default function NhuCauFilterCard({ filter, dienTichError = '', onChange,
 
   return (
     <form
-      className={styles.card}
+      className={showKeyword ? `${styles.card} ${styles.cardWithKeyword}` : styles.card}
       role="search"
       aria-label="Lọc nhu cầu"
       onSubmit={handleSubmit}
       noValidate
     >
+      {showKeyword && (
+        <label htmlFor={keywordId} className={styles.field}>
+          <span className={styles.label}>Mã NC hoặc mã KH</span>
+          <input
+            id={keywordId}
+            name="q"
+            type="text"
+            placeholder="VD: NC001, KH001"
+            value={filter.q}
+            className={styles.control}
+            onChange={(event) => onChange('q', event.target.value)}
+          />
+        </label>
+      )}
       <FilterSelect
         id={`${baseId}-loai-bds`}
         label="Loại bất động sản"
@@ -88,10 +111,18 @@ export default function NhuCauFilterCard({ filter, dienTichError = '', onChange,
           </span>
         )}
       </div>
-      <button type="submit" className={styles.submitButton}>
-        <SearchIcon className={styles.buttonIcon} />
-        Tìm kiếm
-      </button>
+      <div className={styles.actions}>
+        <button type="submit" className={styles.submitButton}>
+          <SearchIcon className={styles.buttonIcon} />
+          Tìm kiếm
+        </button>
+        {onReset && (
+          <button type="button" className={styles.resetButton} onClick={onReset}>
+            <Icon name="reset" className={styles.buttonIcon} />
+            Đặt lại
+          </button>
+        )}
+      </div>
     </form>
   );
 }

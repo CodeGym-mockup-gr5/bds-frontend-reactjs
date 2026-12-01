@@ -1,0 +1,102 @@
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  transition: opacity 0.15s ease;
+}
+
+.updating {
+  opacity: 0.6;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line-height);
+}
+
+.th {
+  padding: var(--space-12) var(--space-16);
+  font-size: var(--text-label-size);
+  font-weight: var(--text-label-weight);
+  color: var(--color-neutral-600);
+  border-bottom: 1px solid var(--color-neutral-200);
+  white-space: nowrap;
+}
+
+.td {
+  padding: var(--space-16);
+  vertical-align: middle;
+  border-bottom: 1px solid var(--color-neutral-100);
+  color: var(--color-neutral-900);
+  white-space: nowrap;
+}
+
+.tr:hover {
+  background-color: var(--color-neutral-50);
+}
+
+.trWithReason .td {
+  border-bottom: none;
+}
+
+.numeric {
+  text-align: right;
+}
+
+.codeCell {
+  color: var(--color-primary-600);
+  font-weight: 600;
+}
+
+.customerName {
+  display: block;
+  font-weight: 600;
+}
+
+.customerCode {
+  display: block;
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line-height);
+  color: var(--color-neutral-600);
+}
+
+.note {
+  display: block;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--color-neutral-600);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.reasonCell {
+  padding: var(--space-8) var(--space-16);
+  border-bottom: 1px solid var(--color-neutral-100);
+  background-color: color-mix(in srgb, var(--color-danger-600) 8%, var(--color-white));
+  color: var(--color-neutral-900);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line-height);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.reasonLabel {
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tableWrapper {
+    transition: none;
+  }
+}

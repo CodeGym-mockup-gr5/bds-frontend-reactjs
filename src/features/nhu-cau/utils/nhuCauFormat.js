@@ -1,5 +1,10 @@
-import { formatArea } from '../../../utils/format';
-import { EMPTY_TEXT, LOAI_BDS_LABELS, VI_TRI_LABELS } from '../constants/nhuCauOptions';
+import { formatArea, formatCurrency, formatGiaRutGon } from '../../../utils/format';
+import {
+  EMPTY_TEXT,
+  LOAI_BDS_LABELS,
+  NO_PRICE_TEXT,
+  VI_TRI_LABELS,
+} from '../constants/nhuCauOptions';
 
 function toLabel(labels, value) {
   if (!value) return EMPTY_TEXT;
@@ -26,4 +31,36 @@ export function formatDienTichRange(min, max) {
 export function formatGhiChu(value) {
   const text = typeof value === 'string' ? value.trim() : '';
   return text || EMPTY_TEXT;
+}
+
+const PRICE_UNIT_PATTERN = / (tỷ|triệu|đ)$/;
+
+function splitPriceUnit(text) {
+  const match = PRICE_UNIT_PATTERN.exec(text);
+  return match ? { value: text.slice(0, match.index), unit: match[1] } : { value: text, unit: '' };
+}
+
+export function formatKhoangGia(min, max) {
+  const minText = formatGiaRutGon(min);
+  const maxText = formatGiaRutGon(max);
+  if (!minText && !maxText) return NO_PRICE_TEXT;
+  if (!maxText) return `Từ ${minText}`;
+  if (!minText) return `Đến ${maxText}`;
+  if (Number(min) === Number(max) || minText === maxText) return minText;
+  const minPart = splitPriceUnit(minText);
+  const maxPart = splitPriceUnit(maxText);
+  if (minPart.unit && minPart.unit === maxPart.unit) {
+    return `${minPart.value}–${maxText}`;
+  }
+  return `${minText} – ${maxText}`;
+}
+
+export function formatKhoangGiaDayDu(min, max) {
+  const minText = formatCurrency(min);
+  const maxText = formatCurrency(max);
+  if (!minText && !maxText) return undefined;
+  if (!maxText) return `Từ ${minText}`;
+  if (!minText) return `Đến ${maxText}`;
+  if (minText === maxText) return minText;
+  return `${minText} – ${maxText}`;
 }

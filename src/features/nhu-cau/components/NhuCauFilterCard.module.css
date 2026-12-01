@@ -9,6 +9,10 @@
   box-shadow: var(--shadow-sm);
 }
 
+.cardWithKeyword {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+}
+
 .field {
   display: flex;
   flex-direction: column;
@@ -89,13 +93,20 @@
   height: var(--space-16);
 }
 
-.submitButton {
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-top: calc(var(--text-label-line-height) + var(--space-8));
+}
+
+.submitButton,
+.resetButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-8);
   min-height: var(--space-40);
-  margin-top: calc(var(--text-label-line-height) + var(--space-8));
   padding: 0 var(--space-24);
   border: none;
   border-radius: var(--radius-full);
@@ -116,7 +127,17 @@
   background-color: var(--color-primary-800);
 }
 
-.submitButton:focus-visible {
+.resetButton {
+  background-color: var(--color-neutral-100);
+  color: var(--color-neutral-900);
+}
+
+.resetButton:hover {
+  background-color: var(--color-neutral-200);
+}
+
+.submitButton:focus-visible,
+.resetButton:focus-visible {
   outline: 2px solid var(--color-primary-600);
   outline-offset: 2px;
 }
@@ -126,13 +147,26 @@
   height: var(--space-16);
 }
 
+@media (max-width: 1279px) {
+  .cardWithKeyword {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cardWithKeyword .actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    margin-top: 0;
+  }
+}
+
 @media (max-width: 767px) {
-  .card {
+  .card,
+  .cardWithKeyword {
     grid-template-columns: minmax(0, 1fr);
     padding: var(--space-16);
   }
 
-  .submitButton {
+  .actions {
     margin-top: 0;
   }
 }

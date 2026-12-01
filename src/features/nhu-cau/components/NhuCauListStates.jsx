@@ -38,16 +38,18 @@ export function NhuCauEmpty() {
   );
 }
 
-export function NhuCauNoResult({ onClearFilter }) {
+export function NhuCauNoResult({ onClearFilter = undefined }) {
   return (
     <div className={styles.panel}>
       <span className={styles.illustration}>
         <SearchIcon className={styles.illustrationIcon} />
       </span>
       <p className={styles.title}>Không tìm thấy thông tin.</p>
-      <button type="button" className={styles.secondaryButton} onClick={onClearFilter}>
-        Xóa bộ lọc
-      </button>
+      {onClearFilter && (
+        <button type="button" className={styles.secondaryButton} onClick={onClearFilter}>
+          Xóa bộ lọc
+        </button>
+      )}
     </div>
   );
 }

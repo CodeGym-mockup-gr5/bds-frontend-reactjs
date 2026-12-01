@@ -22,6 +22,7 @@ import ThemNhanVienPage from './features/nhan-vien/pages/ThemNhanVienPage';
 import SuaNhanVienPage from './features/nhan-vien/pages/SuaNhanVienPage';
 import SuaThongTinCaNhanPage from './features/nhan-vien/pages/SuaThongTinCaNhanPage';
 import DanhSachNhuCauPage from './features/nhu-cau/pages/DanhSachNhuCauPage';
+import QuanLyNhuCauPage from './features/nhu-cau/pages/QuanLyNhuCauPage';
 import AccountLayout from './features/shared/layout/AccountLayout';
 import AdminLayout from './features/shared/layout/AdminLayout';
 import Layout from './features/shared/layout/Layout';
@@ -114,6 +115,17 @@ const router = createBrowserRouter([
                 index: true,
                 element: <QuanLyThongBaoPage />,
                 handle: { breadcrumb: ['Thông báo', 'Danh sách'] },
+              },
+            ],
+          },
+          {
+            path: 'admin/nhu-cau',
+            element: <AdminLayout />,
+            children: [
+              {
+                index: true,
+                element: <QuanLyNhuCauPage />,
+                handle: { breadcrumb: ['Nhu cầu', 'Danh sách'] },
               },
             ],
           },
