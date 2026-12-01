@@ -1,0 +1,57 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
+
+.primaryButton,
+.dangerButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--space-40);
+  padding: 0 var(--space-20);
+  border-radius: var(--radius-full);
+  font-family: var(--font-family-base);
+  font-size: var(--text-label-size);
+  line-height: var(--text-label-line-height);
+  font-weight: var(--text-label-weight);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primaryButton {
+  border: none;
+  background-color: var(--color-primary-600);
+  color: var(--color-white);
+}
+
+.primaryButton:disabled,
+.dangerButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.primaryButton:hover:not(:disabled) {
+  background-color: var(--color-primary-700);
+}
+
+.primaryButton:active:not(:disabled) {
+  background-color: var(--color-primary-800);
+}
+
+.dangerButton {
+  border: 1px solid var(--color-danger-600);
+  background-color: var(--color-white);
+  color: var(--color-danger-600);
+}
+
+.dangerButton:hover:not(:disabled) {
+  background-color: var(--color-neutral-100);
+}
+
+.primaryButton:focus-visible,
+.dangerButton:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+}

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import TableActionButton from '../../../components/TableActionButton';
 import { formatDate } from '../../../utils/format';
+import toPlainText from '../utils/thongBaoText';
 import styles from './ThongBaoTable.module.css';
 
 function SelectAllCheckbox({ checkedCount, total, disabled, onChange }) {
@@ -26,15 +27,17 @@ function SelectAllCheckbox({ checkedCount, total, disabled, onChange }) {
 
 export default function ThongBaoTable({
   items,
-  selectedIds,
+  selectedIds = [],
   isUpdating = false,
   footer = null,
-  onToggleOne,
-  onToggleAll,
+  onToggleOne = undefined,
+  onToggleAll = undefined,
   onEdit = undefined,
   onDelete = undefined,
 }) {
   const checkedCount = items.filter((item) => selectedIds.includes(item.id)).length;
+  const isSelectable = Boolean(onToggleOne && onToggleAll);
+  const hasActions = Boolean(onEdit || onDelete);
 
   return (
     <div className={styles.card} aria-busy={isUpdating}>
@@ -42,14 +45,16 @@ export default function ThongBaoTable({
         <table className={`${styles.table} ${isUpdating ? styles.tableUpdating : ''}`}>
           <thead>
             <tr>
-              <th scope="col" className={styles.colCheck}>
-                <SelectAllCheckbox
-                  checkedCount={checkedCount}
-                  total={items.length}
-                  disabled={isUpdating}
-                  onChange={onToggleAll}
-                />
-              </th>
+              {isSelectable && (
+                <th scope="col" className={styles.colCheck}>
+                  <SelectAllCheckbox
+                    checkedCount={checkedCount}
+                    total={items.length}
+                    disabled={isUpdating}
+                    onChange={onToggleAll}
+                  />
+                </th>
+              )}
               <th scope="col" className={styles.colDate}>
                 Ngày
               </th>
@@ -57,9 +62,11 @@ export default function ThongBaoTable({
                 Tên thông báo
               </th>
               <th scope="col">Nội dung thông báo</th>
-              <th scope="col" className={styles.colActions}>
-                Hành động
-              </th>
+              {hasActions && (
+                <th scope="col" className={styles.colActions}>
+                  Hành động
+                </th>
+              )}
             </tr>
           </thead>
           <tbody>
@@ -67,40 +74,46 @@ export default function ThongBaoTable({
               const isSelected = selectedIds.includes(item.id);
               return (
                 <tr key={item.id} className={isSelected ? styles.rowSelected : undefined}>
-                  <td className={styles.colCheck}>
-                    <input
-                      type="checkbox"
-                      className={styles.checkbox}
-                      checked={isSelected}
-                      disabled={isUpdating}
-                      onChange={() => onToggleOne(item.id)}
-                      aria-label={`Chọn thông báo ${item.tenThongBao}`}
-                    />
-                  </td>
+                  {isSelectable && (
+                    <td className={styles.colCheck}>
+                      <input
+                        type="checkbox"
+                        className={styles.checkbox}
+                        checked={isSelected}
+                        disabled={isUpdating}
+                        onChange={() => onToggleOne(item.id)}
+                        aria-label={`Chọn thông báo ${item.tenThongBao}`}
+                      />
+                    </td>
+                  )}
                   <td className={styles.colDate}>{formatDate(item.ngay)}</td>
                   <td className={`${styles.colTitle} ${styles.titleCell}`}>{item.tenThongBao}</td>
                   <td className={styles.contentCell}>
-                    <span className={styles.clamp}>{item.noiDung}</span>
+                    <span className={styles.clamp}>{toPlainText(item.noiDung)}</span>
                   </td>
-                  <td className={styles.colActions}>
-                    <div className={styles.actions}>
-                      <TableActionButton
-                        icon="pencil"
-                        label="Sửa"
-                        onClick={() => onEdit(item)}
-                        disabled={!onEdit}
-                        ariaLabel={`Sửa thông báo ${item.tenThongBao}`}
-                      />
-                      <TableActionButton
-                        icon="trash"
-                        label="Xóa"
-                        variant="danger"
-                        onClick={() => onDelete(item)}
-                        disabled={!onDelete}
-                        ariaLabel={`Xóa thông báo ${item.tenThongBao}`}
-                      />
-                    </div>
-                  </td>
+                  {hasActions && (
+                    <td className={styles.colActions}>
+                      <div className={styles.actions}>
+                        {onEdit && (
+                          <TableActionButton
+                            icon="pencil"
+                            label="Sửa"
+                            onClick={() => onEdit(item)}
+                            ariaLabel={`Sửa thông báo ${item.tenThongBao}`}
+                          />
+                        )}
+                        {onDelete && (
+                          <TableActionButton
+                            icon="trash"
+                            label="Xóa"
+                            variant="danger"
+                            onClick={() => onDelete(item)}
+                            ariaLabel={`Xóa thông báo ${item.tenThongBao}`}
+                          />
+                        )}
+                      </div>
+                    </td>
+                  )}
                 </tr>
               );
             })}

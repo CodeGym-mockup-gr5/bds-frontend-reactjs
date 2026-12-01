@@ -1,8 +1,6 @@
 import { Fragment } from 'react';
 import { Link, useMatches } from 'react-router-dom';
 import Icon from '../../../../components/Icon';
-import useAuth from '../../../../hooks/useAuth';
-import { ROLES } from '../../../../utils/auth';
 import headerStyles from '../Header.module.css';
 import AdminAccountMenu from './AdminAccountMenu';
 import styles from './AdminTopbar.module.css';
@@ -14,8 +12,6 @@ function getBreadcrumb(matches) {
 
 export default function AdminTopbar() {
   const breadcrumb = getBreadcrumb(useMatches());
-  const { hasRole } = useAuth();
-  const thongBaoPath = hasRole([ROLES.ADMIN]) ? '/admin/thong-bao' : '/thong-bao';
 
   return (
     <header className={styles.topbar}>
@@ -36,7 +32,7 @@ export default function AdminTopbar() {
 
       <div className={styles.actions}>
         <Link
-          to={thongBaoPath}
+          to="/admin/thong-bao"
           className={headerStyles.notificationButton}
           aria-label="Thông báo"
           title="Thông báo"

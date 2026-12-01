@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import Icon from '../../../components/Icon';
 import useAuth from '../../../hooks/useAuth';
 import { ROLES, hasAnyRole } from '../../../utils/auth';
+import TongQuanThongBao from '../components/TongQuanThongBao';
 import { getMenuItemsForUser } from '../layout/admin/adminMenu';
 import styles from './TongQuanPage.module.css';
 
@@ -30,21 +31,25 @@ export default function TongQuanPage() {
         <p className={styles.subtitle}>Vai trò: {vaiTroLabel}</p>
       </div>
 
-      <ul className={styles.grid}>
-        {menuItems.map((item) => (
-          <li key={item.key}>
-            {item.to ? (
-              <Link to={item.to} className={styles.card}>
-                <ShortcutContent item={item} />
-              </Link>
-            ) : (
-              <div className={`${styles.card} ${styles.cardDisabled}`} aria-disabled="true">
-                <ShortcutContent item={item} />
-              </div>
-            )}
-          </li>
-        ))}
-      </ul>
+      <div className={styles.layout}>
+        <TongQuanThongBao />
+
+        <ul className={styles.grid} aria-label="Lối tắt">
+          {menuItems.map((item) => (
+            <li key={item.key}>
+              {item.to ? (
+                <Link to={item.to} className={styles.card}>
+                  <ShortcutContent item={item} />
+                </Link>
+              ) : (
+                <div className={`${styles.card} ${styles.cardDisabled}`} aria-disabled="true">
+                  <ShortcutContent item={item} />
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
