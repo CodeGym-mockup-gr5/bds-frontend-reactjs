@@ -29,6 +29,7 @@ import HomePage from './features/shared/pages/HomePage';
 import NotFoundPage from './features/shared/pages/NotFoundPage';
 import TongQuanPage from './features/shared/pages/TongQuanPage';
 import QuanLyThongBaoPage from './features/thong-bao/pages/QuanLyThongBaoPage';
+import ThongKePage from './features/thong-ke/pages/ThongKePage';
 import { ROLES } from './utils/auth';
 
 function RootLayout() {
@@ -138,6 +139,17 @@ const router = createBrowserRouter([
                     path: ':id/sua',
                     element: <SuaNhanVienPage />,
                     handle: { breadcrumb: ['Nhân viên', 'Chỉnh sửa'] },
+                  },
+                ],
+              },
+              {
+                path: 'admin/thong-ke',
+                element: <AdminLayout />,
+                children: [
+                  {
+                    index: true,
+                    element: <ThongKePage />,
+                    handle: { breadcrumb: ['Thống kê'] },
                   },
                 ],
               },
