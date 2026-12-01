@@ -14,8 +14,7 @@ export default function ThongKeFormulaNote({ thang }) {
       </p>
       <p className={styles.line}>{periodSummary}</p>
       <p className={styles.caption}>
-        Giá gốc lưu bằng VNĐ. Giá/m² là thông tin phụ, tự tính từ giá và diện tích, không dùng để
-        tính thu nhập.
+        Giá/m² là thông tin tham khảo, tự tính từ giá và diện tích, không dùng để tính thu nhập.
       </p>
     </aside>
   );

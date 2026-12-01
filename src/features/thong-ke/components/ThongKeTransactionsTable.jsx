@@ -1,21 +1,24 @@
+import Icon from '../../../components/Icon';
 import Pagination from '../../../components/Pagination';
-import {
-  formatMillionVnd,
-  formatPercent,
-  formatTransactionCount,
-  formatTransactionDate,
-  getTableRangeText,
-} from '../utils/thongKeFormat';
+import { formatDate, formatMillionVnd, formatNumber, formatPercent } from '../../../utils/format';
+import { getTableRangeText } from '../utils/thongKeFormat';
 import styles from './ThongKeTransactionsTable.module.css';
 
 const SKELETON_ROWS = Array.from({ length: 8 }, (_, index) => `row-${index + 1}`);
 
 function getPeriodTitle(nam, thang, totalElements) {
-  const countText = `${formatTransactionCount(totalElements)} giao dịch`;
+  const countText = `${formatNumber(totalElements) || '0'} giao dịch`;
   if (thang !== null) {
     return `Tháng ${thang}/${nam} · ${countText}`;
   }
   return `Năm ${nam} · ${countText}`;
+}
+
+function getPeriodTotalLabel(nam, thang) {
+  if (thang !== null) {
+    return `Tổng tháng ${thang}/${nam}`;
+  }
+  return `Tổng năm ${nam}`;
 }
 
 export default function ThongKeTransactionsTable({
@@ -28,22 +31,41 @@ export default function ThongKeTransactionsTable({
   totalPages,
   tongGiaCaTrang,
   tongLoiNhuanTrang,
+  tongGiaCaKy,
+  tongLoiNhuanKy,
   isLoading,
   isFetchingPage,
+  isOverviewError,
   isError,
   isCurrentMonthSelected,
   onPageChange,
+  onRetry,
   onGoToCurrentMonth,
   onSelectFullYear,
 }) {
   if (isError) {
+    if (isOverviewError) {
+      return (
+        <section className={`${styles.card} ${styles.stateCard}`}>
+          <p className={styles.stateDash}>—</p>
+          <h2 className={styles.stateTitle}>Chưa có dữ liệu để hiển thị</h2>
+          <p className={styles.stateText}>
+            Bảng giao dịch sẽ được cập nhật sau khi tải lại thành công.
+          </p>
+        </section>
+      );
+    }
+
     return (
-      <section className={`${styles.card} ${styles.stateCard}`}>
-        <p className={styles.stateDash}>—</p>
-        <h2 className={styles.stateTitle}>Chưa có dữ liệu để hiển thị</h2>
-        <p className={styles.stateText}>
-          Bảng giao dịch sẽ được cập nhật sau khi tải lại thành công.
-        </p>
+      <section className={`${styles.card} ${styles.stateCard}`} role="alert">
+        <span className={styles.errorIcon}>
+          <Icon name="warning" size={28} />
+        </span>
+        <h2 className={styles.stateTitle}>Không thể tải danh sách giao dịch</h2>
+        <p className={styles.stateText}>Vui lòng kiểm tra kết nối và thử lại.</p>
+        <button type="button" className={styles.primaryButton} onClick={onRetry}>
+          Thử lại
+        </button>
       </section>
     );
   }
@@ -116,7 +138,7 @@ export default function ThongKeTransactionsTable({
             {items.map((item) => (
               <tr key={item.id}>
                 <td className={styles.codeCell}>{item.maGiaoDich}</td>
-                <td className={styles.dateCell}>{formatTransactionDate(item.ngayGiaoDich)}</td>
+                <td className={styles.dateCell}>{formatDate(item.ngayGiaoDich) || '—'}</td>
                 <td title={item.diaChi || undefined}>{item.viTriBds}</td>
                 <td className={`${styles.alignRight} ${styles.numCell}`}>
                   {formatMillionVnd(item.giaCa)}
@@ -143,6 +165,20 @@ export default function ThongKeTransactionsTable({
                 {formatMillionVnd(tongLoiNhuanTrang)}
               </td>
             </tr>
+            {totalPages > 1 && (
+              <tr className={styles.periodTotalRow}>
+                <td colSpan={3} className={styles.periodTotalLabel}>
+                  {getPeriodTotalLabel(nam, thang)}
+                </td>
+                <td className={`${styles.alignRight} ${styles.numCell}`}>
+                  {formatMillionVnd(tongGiaCaKy)}
+                </td>
+                <td className={`${styles.alignRight} ${styles.numCell}`}>—</td>
+                <td className={`${styles.alignRight} ${styles.summaryProfitCell}`}>
+                  {formatMillionVnd(tongLoiNhuanKy)}
+                </td>
+              </tr>
+            )}
           </tfoot>
         </table>
       </div>

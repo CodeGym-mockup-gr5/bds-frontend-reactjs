@@ -120,6 +120,23 @@
   color: var(--color-primary-600);
 }
 
+.periodTotalRow td {
+  border-top: 1px solid var(--color-neutral-100);
+  background-color: var(--color-primary-50);
+  font-weight: var(--text-h3-weight);
+}
+
+.periodTotalLabel {
+  color: var(--color-primary-600);
+}
+
+.errorIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-danger-600);
+}
+
 .footer {
   display: flex;
   flex-wrap: wrap;

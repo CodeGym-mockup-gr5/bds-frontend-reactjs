@@ -52,7 +52,7 @@ export default function useThongKe() {
   const initialPeriod = getCurrentVietnamPeriod();
 
   const [nam, setNam] = useState(initialPeriod.nam);
-  const [thang, setThang] = useState(null);
+  const [thang, setThang] = useState(initialPeriod.thang);
   const [page, setPage] = useState(0);
 
   const overviewQuery = useQuery({
@@ -86,9 +86,14 @@ export default function useThongKe() {
   const yearOptions = buildYearOptions(overviewData?.danhSachNam, nam, currentPeriod.nam);
   const bieuDoTheoThang = buildTwelveMonths(overviewData?.bieuDoTheoThang);
 
-  const isLoadingOverview = overviewQuery.isPending || overviewQuery.isFetching;
-  const isLoadingPage = page > 0 && (pageQuery.isPending || pageQuery.isPlaceholderData);
-  const isError = overviewQuery.isError || (page > 0 && pageQuery.isError);
+  const isOverviewLoading = overviewQuery.isPending || (overviewQuery.isFetching && !overviewData);
+  const isBackgroundFetching = Boolean(overviewData) && overviewQuery.isFetching;
+  const isOverviewError = overviewQuery.isError && !overviewData && !overviewQuery.isFetching;
+
+  const isTableLoading =
+    page > 0 ? pageQuery.isPending || (pageQuery.isFetching && !pageData) : isOverviewLoading;
+  const isTableFetching = page > 0 ? pageQuery.isFetching && !isTableLoading : isBackgroundFetching;
+  const isTableError = page > 0 ? pageQuery.isError && !pageQuery.isFetching : isOverviewError;
 
   const handleYearChange = (nextYear) => {
     setNam(Number(nextYear));
@@ -107,13 +112,16 @@ export default function useThongKe() {
     setPage(0);
   };
 
-  const handleRetry = () => {
-    if (overviewQuery.isError) {
-      overviewQuery.refetch();
-    }
-    if (page > 0 && pageQuery.isError) {
+  const handleRetryOverview = () => {
+    overviewQuery.refetch();
+  };
+
+  const handleRetryTable = () => {
+    if (page > 0) {
       pageQuery.refetch();
+      return;
     }
+    overviewQuery.refetch();
   };
 
   return {
@@ -125,24 +133,27 @@ export default function useThongKe() {
     currentPeriod,
     yearOptions,
     soGiaoDichThanhCong: Number(overviewData?.soGiaoDichThanhCong) || 0,
-    tongThuNhap: overviewData?.tongThuNhap ?? 0,
+    tongThuNhap: overviewData?.tongThuNhap ?? null,
     bieuDoTheoThang,
     items,
     totalElements,
     totalPages,
-    tongGiaCaTrang: pagedPayload?.tongGiaCaTrang ?? 0,
-    tongLoiNhuanTrang: pagedPayload?.tongLoiNhuanTrang ?? 0,
-    tongGiaCaKy: pagedPayload?.tongGiaCaKy ?? 0,
-    tongLoiNhuanKy: pagedPayload?.tongLoiNhuanKy ?? 0,
-    isLoading: isLoadingOverview,
-    isLoadingTable: isLoadingOverview || isLoadingPage,
-    isFetchingPage: page > 0 && pageQuery.isFetching,
-    isError,
+    tongGiaCaTrang: pagedPayload?.tongGiaCaTrang ?? null,
+    tongLoiNhuanTrang: pagedPayload?.tongLoiNhuanTrang ?? null,
+    tongGiaCaKy: pagedPayload?.tongGiaCaKy ?? overviewData?.tongGiaCaKy ?? null,
+    tongLoiNhuanKy: pagedPayload?.tongLoiNhuanKy ?? overviewData?.tongLoiNhuanKy ?? null,
+    isOverviewLoading,
+    isBackgroundFetching,
+    isOverviewError,
+    isTableLoading,
+    isTableFetching,
+    isTableError,
     isCurrentMonthSelected: nam === currentPeriod.nam && thang === currentPeriod.thang,
     handleYearChange,
     handleMonthChange,
     handleGoToCurrentMonth,
     setPage,
-    handleRetry,
+    handleRetryOverview,
+    handleRetryTable,
   };
 }

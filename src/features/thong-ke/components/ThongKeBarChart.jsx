@@ -1,24 +1,23 @@
 import Icon from '../../../components/Icon';
+import { formatNumber } from '../../../utils/format';
 import { THANG_TRONG_NAM } from '../constants/thongKeOptions';
-import {
-  formatTransactionCount,
-  getChartScaleMax,
-  getChartYAxisTicks,
-} from '../utils/thongKeFormat';
+import { getChartScaleMax, getChartYAxisTicks } from '../utils/thongKeFormat';
 import styles from './ThongKeBarChart.module.css';
 
 const SKELETON_HEIGHTS = [24, 42, 60, 78, 24, 42, 60, 78, 24, 42, 60, 78];
 
 function getChartFooterText(nam, thang, items, totalInYear) {
   if (thang === null) {
-    return `Hiển thị cả năm ${nam} · Tổng ${formatTransactionCount(totalInYear)} giao dịch thành công.`;
+    const formattedTotal = formatNumber(totalInYear) || '0';
+    return `Hiển thị cả năm ${nam} · Tổng ${formattedTotal} giao dịch thành công.`;
   }
   const selectedItem = items.find((item) => item.thang === thang);
   const selectedCount = selectedItem ? selectedItem.soGiaoDichThanhCong : 0;
   if (selectedCount <= 0) {
     return `Tháng ${thang} đang được chọn · Chưa có giao dịch thành công trong tháng này.`;
   }
-  return `Tháng ${thang} đang được chọn · ${formatTransactionCount(selectedCount)} giao dịch thành công trong tháng ${thang}/${nam}.`;
+  const formattedCount = formatNumber(selectedCount) || '0';
+  return `Tháng ${thang} đang được chọn · ${formattedCount} giao dịch thành công trong tháng ${thang}/${nam}.`;
 }
 
 export default function ThongKeBarChart({
@@ -26,6 +25,7 @@ export default function ThongKeBarChart({
   thang,
   items,
   isLoading,
+  isFetching,
   isError,
   onSelectMonth,
   onRetry,
@@ -75,7 +75,10 @@ export default function ThongKeBarChart({
   };
 
   return (
-    <section className={styles.card} aria-label={`Biểu đồ số lượng giao dịch năm ${nam}`}>
+    <section
+      className={`${styles.card} ${isFetching ? styles.cardUpdating : ''}`}
+      aria-label={`Biểu đồ số lượng giao dịch năm ${nam}`}
+    >
       <div className={styles.header}>
         <div className={styles.headingGroup}>
           <h2 className={styles.title}>{`Số lượng giao dịch năm ${nam}`}</h2>
@@ -126,7 +129,7 @@ export default function ThongKeBarChart({
                   <span
                     className={`${styles.valueLabel} ${isSelected ? styles.valueLabelActive : ''}`}
                   >
-                    {count > 0 ? formatTransactionCount(count) : '–'}
+                    {count > 0 ? formatNumber(count) : '–'}
                   </span>
                   <span className={styles.barTrack}>
                     {count > 0 && (

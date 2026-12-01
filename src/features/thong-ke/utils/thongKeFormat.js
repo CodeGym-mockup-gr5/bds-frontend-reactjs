@@ -1,35 +1,3 @@
-import { formatDate, formatNumber, groupThousands } from '../../../utils/format';
-import { VND_PER_MILLION } from '../constants/thongKeOptions';
-
-const MAX_MILLION_FRACTION_DIGITS = 2;
-
-function toValidNumber(value) {
-  if (value === null || value === undefined || value === '' || typeof value === 'boolean') {
-    return null;
-  }
-  const num = typeof value === 'number' ? value : Number(String(value).trim());
-  return Number.isFinite(num) ? num : null;
-}
-
-function trimTrailingZeros(text) {
-  let end = text.length;
-  while (end > 0 && text[end - 1] === '0') {
-    end -= 1;
-  }
-  return text.slice(0, end);
-}
-
-function formatVietnameseDecimal(number, maxFractionDigits) {
-  const [integerPart, fractionPart = ''] = Math.abs(number).toFixed(maxFractionDigits).split('.');
-  const trimmedFraction = trimTrailingZeros(fractionPart);
-  const isZero = !Number(integerPart) && !trimmedFraction;
-  const sign = number < 0 && !isZero ? '-' : '';
-  const groupedInteger = groupThousands(integerPart);
-  return trimmedFraction
-    ? `${sign}${groupedInteger},${trimmedFraction}`
-    : `${sign}${groupedInteger}`;
-}
-
 export function getCurrentVietnamPeriod() {
   try {
     const parts = new Intl.DateTimeFormat('en-CA', {
@@ -49,32 +17,6 @@ export function getCurrentVietnamPeriod() {
   }
   const now = new Date();
   return { nam: now.getFullYear(), thang: now.getMonth() + 1 };
-}
-
-export function formatMillionVnd(vndValue) {
-  const num = toValidNumber(vndValue);
-  if (num === null) {
-    return '0';
-  }
-  const millions = num / VND_PER_MILLION;
-  return formatVietnameseDecimal(millions, MAX_MILLION_FRACTION_DIGITS);
-}
-
-export function formatPercent(rateValue) {
-  const num = toValidNumber(rateValue);
-  if (num === null) {
-    return '—';
-  }
-  return `${formatVietnameseDecimal(num, MAX_MILLION_FRACTION_DIGITS)}%`;
-}
-
-export function formatTransactionCount(count) {
-  const num = toValidNumber(count);
-  return num === null ? '0' : formatNumber(num);
-}
-
-export function formatTransactionDate(dateValue) {
-  return formatDate(dateValue) || '—';
 }
 
 export function getPeriodLabel(nam, thang) {

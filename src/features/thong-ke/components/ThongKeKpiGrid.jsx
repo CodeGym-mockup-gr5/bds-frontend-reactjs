@@ -1,4 +1,5 @@
-import { formatMillionVnd, formatTransactionCount, getPeriodLabel } from '../utils/thongKeFormat';
+import { formatMillionVnd, formatNumber } from '../../../utils/format';
+import { getPeriodLabel } from '../utils/thongKeFormat';
 import styles from './ThongKeKpiGrid.module.css';
 
 function getCountCaption(nam, thang, count, isLoading, isError) {
@@ -34,15 +35,17 @@ export default function ThongKeKpiGrid({
   soGiaoDichThanhCong,
   tongThuNhap,
   isLoading,
+  isFetching,
   isError,
 }) {
   const showPlaceholder = isLoading || isError;
-  const countDisplay = showPlaceholder ? '—' : formatTransactionCount(soGiaoDichThanhCong);
+  const countDisplay = showPlaceholder ? '—' : formatNumber(soGiaoDichThanhCong) || '0';
   const incomeDisplay = showPlaceholder ? '—' : formatMillionVnd(tongThuNhap);
+  const cardClass = isFetching ? `${styles.card} ${styles.cardUpdating}` : styles.card;
 
   return (
     <section className={styles.grid} aria-label="Chỉ số tổng quan">
-      <article className={styles.card}>
+      <article className={cardClass}>
         <p className={styles.label}>Số giao dịch thành công</p>
         <p className={styles.valueNeutral}>{countDisplay}</p>
         <p className={styles.caption}>
@@ -50,7 +53,7 @@ export default function ThongKeKpiGrid({
         </p>
       </article>
 
-      <article className={styles.card}>
+      <article className={cardClass}>
         <p className={styles.label}>Tổng thu nhập</p>
         <p className={styles.valuePrimary}>{incomeDisplay}</p>
         <p className={styles.caption}>

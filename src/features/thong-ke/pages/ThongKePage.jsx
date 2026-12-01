@@ -24,16 +24,21 @@ export default function ThongKePage() {
     totalPages,
     tongGiaCaTrang,
     tongLoiNhuanTrang,
-    isLoading,
-    isLoadingTable,
-    isFetchingPage,
-    isError,
+    tongGiaCaKy,
+    tongLoiNhuanKy,
+    isOverviewLoading,
+    isBackgroundFetching,
+    isOverviewError,
+    isTableLoading,
+    isTableFetching,
+    isTableError,
     isCurrentMonthSelected,
     handleYearChange,
     handleMonthChange,
     handleGoToCurrentMonth,
     setPage,
-    handleRetry,
+    handleRetryOverview,
+    handleRetryTable,
   } = useThongKe();
 
   const handlePageChange = (nextPage) => {
@@ -41,7 +46,7 @@ export default function ThongKePage() {
     scrollToTop();
   };
 
-  const showFormulaNote = !isLoading && !isError && totalElements > 0;
+  const showFormulaNote = !isOverviewLoading && !isOverviewError && soGiaoDichThanhCong > 0;
 
   return (
     <section className={styles.page} aria-labelledby={titleId}>
@@ -58,8 +63,9 @@ export default function ThongKePage() {
         nam={nam}
         thang={thang}
         yearOptions={yearOptions}
-        isLoading={isLoading}
-        isError={isError}
+        isLoading={isOverviewLoading}
+        isFetching={isBackgroundFetching}
+        isError={isOverviewError}
         isCurrentMonthSelected={isCurrentMonthSelected}
         onYearChange={handleYearChange}
         onMonthChange={handleMonthChange}
@@ -71,18 +77,20 @@ export default function ThongKePage() {
         thang={thang}
         soGiaoDichThanhCong={soGiaoDichThanhCong}
         tongThuNhap={tongThuNhap}
-        isLoading={isLoading}
-        isError={isError}
+        isLoading={isOverviewLoading}
+        isFetching={isBackgroundFetching}
+        isError={isOverviewError}
       />
 
       <ThongKeBarChart
         nam={nam}
         thang={thang}
         items={bieuDoTheoThang}
-        isLoading={isLoading}
-        isError={isError}
+        isLoading={isOverviewLoading}
+        isFetching={isBackgroundFetching}
+        isError={isOverviewError}
         onSelectMonth={handleMonthChange}
-        onRetry={handleRetry}
+        onRetry={handleRetryOverview}
       />
 
       <ThongKeTransactionsTable
@@ -95,11 +103,15 @@ export default function ThongKePage() {
         totalPages={totalPages}
         tongGiaCaTrang={tongGiaCaTrang}
         tongLoiNhuanTrang={tongLoiNhuanTrang}
-        isLoading={isLoadingTable}
-        isFetchingPage={isFetchingPage}
-        isError={isError}
+        tongGiaCaKy={tongGiaCaKy}
+        tongLoiNhuanKy={tongLoiNhuanKy}
+        isLoading={isTableLoading}
+        isFetchingPage={isTableFetching}
+        isOverviewError={isOverviewError}
+        isError={isTableError}
         isCurrentMonthSelected={isCurrentMonthSelected}
         onPageChange={handlePageChange}
+        onRetry={handleRetryTable}
         onGoToCurrentMonth={handleGoToCurrentMonth}
         onSelectFullYear={() => handleMonthChange('')}
       />
