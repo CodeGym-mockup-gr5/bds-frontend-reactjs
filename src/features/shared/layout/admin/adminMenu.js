@@ -1,11 +1,27 @@
+import { ROLES, hasAnyRole } from '../../../../utils/auth';
+
+const ALL_STAFF = [ROLES.ADMIN, ROLES.NHAN_VIEN];
+const ADMIN_ONLY = [ROLES.ADMIN];
+
 const ADMIN_MENU_ITEMS = [
-  { key: 'nhan-vien', label: 'Nhân viên', icon: 'users', to: '/admin/nhan-vien' },
-  { key: 'thong-bao', label: 'Thông báo', icon: 'bell', to: '/admin/thong-bao' },
-  { key: 'khach-hang', label: 'Khách hàng', icon: 'user', to: null },
-  { key: 'bat-dong-san', label: 'Bất động sản', icon: 'home', to: null },
-  { key: 'nhu-cau', label: 'Nhu cầu', icon: 'search', to: null },
-  { key: 'giao-dich', label: 'Giao dịch', icon: 'swap', to: null },
-  { key: 'bieu-mau', label: 'Biểu mẫu', icon: 'file', to: null },
-  { key: 'thong-ke', label: 'Thống kê', icon: 'chart', to: null },
+  {
+    key: 'nhan-vien',
+    label: 'Nhân viên',
+    icon: 'users',
+    to: '/admin/nhan-vien',
+    roles: ADMIN_ONLY,
+  },
+  { key: 'thong-bao', label: 'Thông báo', icon: 'bell', to: '/admin/thong-bao', roles: ADMIN_ONLY },
+  { key: 'khach-hang', label: 'Khách hàng', icon: 'user', to: null, roles: ALL_STAFF },
+  { key: 'bat-dong-san', label: 'Bất động sản', icon: 'home', to: null, roles: ALL_STAFF },
+  { key: 'nhu-cau', label: 'Nhu cầu', icon: 'search', to: null, roles: ALL_STAFF },
+  { key: 'giao-dich', label: 'Giao dịch', icon: 'swap', to: null, roles: ALL_STAFF },
+  { key: 'bieu-mau', label: 'Biểu mẫu', icon: 'file', to: null, roles: ALL_STAFF },
+  { key: 'thong-ke', label: 'Thống kê', icon: 'chart', to: null, roles: ADMIN_ONLY },
 ];
+
+export function getMenuItemsForUser(user) {
+  return ADMIN_MENU_ITEMS.filter((item) => hasAnyRole(user, item.roles));
+}
+
 export default ADMIN_MENU_ITEMS;

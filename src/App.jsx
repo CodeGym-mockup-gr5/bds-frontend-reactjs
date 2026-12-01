@@ -27,6 +27,7 @@ import AdminLayout from './features/shared/layout/AdminLayout';
 import Layout from './features/shared/layout/Layout';
 import HomePage from './features/shared/pages/HomePage';
 import NotFoundPage from './features/shared/pages/NotFoundPage';
+import TongQuanPage from './features/shared/pages/TongQuanPage';
 import QuanLyThongBaoPage from './features/thong-bao/pages/QuanLyThongBaoPage';
 import ThongBaoPage from './features/thong-bao/pages/ThongBaoPage';
 import { ROLES } from './utils/auth';
@@ -73,13 +74,9 @@ const router = createBrowserRouter([
           {
             element: <RoleRoute allowedRoles={[ROLES.NHAN_VIEN, ROLES.ADMIN]} />,
             children: [
-              { path: 'nhan-vien', element: <HomePage /> },
+              { path: 'nhan-vien', element: <Navigate to="/admin" replace /> },
               { path: 'thong-bao', element: <ThongBaoPage /> },
             ],
-          },
-          {
-            element: <RoleRoute allowedRoles={[ROLES.ADMIN]} />,
-            children: [{ path: 'admin', element: <Navigate to="/admin/nhan-vien" replace /> }],
           },
           {
             element: <RoleRoute allowedRoles={[ROLES.KHACH_HANG, ROLES.NHAN_VIEN, ROLES.ADMIN]} />,
@@ -97,37 +94,53 @@ const router = createBrowserRouter([
         ],
       },
       {
-        element: <RoleRoute allowedRoles={[ROLES.ADMIN]} />,
+        element: <RoleRoute allowedRoles={[ROLES.ADMIN, ROLES.NHAN_VIEN]} />,
         children: [
           {
-            path: 'admin/thong-bao',
+            path: 'admin',
             element: <AdminLayout />,
             children: [
               {
                 index: true,
-                element: <QuanLyThongBaoPage />,
-                handle: { breadcrumb: ['Thông báo', 'Danh sách'] },
+                element: <TongQuanPage />,
+                handle: { breadcrumb: ['Tổng quan'] },
               },
             ],
           },
           {
-            path: 'admin/nhan-vien',
-            element: <AdminLayout />,
+            element: <RoleRoute allowedRoles={[ROLES.ADMIN]} />,
             children: [
               {
-                index: true,
-                element: <DanhSachNhanVienPage />,
-                handle: { breadcrumb: ['Nhân viên', 'Danh sách'] },
+                path: 'admin/thong-bao',
+                element: <AdminLayout />,
+                children: [
+                  {
+                    index: true,
+                    element: <QuanLyThongBaoPage />,
+                    handle: { breadcrumb: ['Thông báo', 'Danh sách'] },
+                  },
+                ],
               },
               {
-                path: 'them-moi',
-                element: <ThemNhanVienPage />,
-                handle: { breadcrumb: ['Nhân viên', 'Thêm mới'] },
-              },
-              {
-                path: ':id/sua',
-                element: <SuaNhanVienPage />,
-                handle: { breadcrumb: ['Nhân viên', 'Chỉnh sửa'] },
+                path: 'admin/nhan-vien',
+                element: <AdminLayout />,
+                children: [
+                  {
+                    index: true,
+                    element: <DanhSachNhanVienPage />,
+                    handle: { breadcrumb: ['Nhân viên', 'Danh sách'] },
+                  },
+                  {
+                    path: 'them-moi',
+                    element: <ThemNhanVienPage />,
+                    handle: { breadcrumb: ['Nhân viên', 'Thêm mới'] },
+                  },
+                  {
+                    path: ':id/sua',
+                    element: <SuaNhanVienPage />,
+                    handle: { breadcrumb: ['Nhân viên', 'Chỉnh sửa'] },
+                  },
+                ],
               },
             ],
           },
