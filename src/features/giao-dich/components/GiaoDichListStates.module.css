@@ -1,0 +1,153 @@
+.stateContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-48) var(--space-24);
+  min-height: 280px;
+}
+
+.mutedIcon {
+  color: var(--color-neutral-400);
+  margin-bottom: var(--space-16);
+}
+
+.errorIcon {
+  color: var(--color-danger-600);
+  margin-bottom: var(--space-16);
+}
+
+.title {
+  font-size: var(--text-h3-size);
+  line-height: var(--text-h3-line-height);
+  font-weight: var(--text-h3-weight);
+  color: var(--color-neutral-900);
+  margin: 0 0 var(--space-8);
+}
+
+.description {
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line-height);
+  color: var(--color-neutral-600);
+  margin: 0 0 var(--space-24);
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 40px;
+  padding: 0 var(--space-24);
+  border-radius: var(--radius-full);
+  font-size: var(--text-body-size);
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.primaryButton {
+  background-color: var(--color-primary-600);
+  color: var(--color-white);
+  border: none;
+}
+
+.primaryButton:hover {
+  background-color: var(--color-primary-700);
+}
+
+.secondaryButton {
+  background-color: var(--color-white);
+  color: var(--color-neutral-900);
+  border: 1px solid var(--color-neutral-200);
+}
+
+.secondaryButton:hover {
+  background-color: var(--color-neutral-100);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.skeletonContainer {
+  padding: var(--space-8) 0;
+}
+
+.skeletonTitle {
+  width: 160px;
+  height: 20px;
+  background-color: var(--color-neutral-200);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-24);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.skeletonRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-16) 0;
+  border-bottom: 1px solid var(--color-neutral-100);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.skeletonBar {
+  height: 16px;
+  background-color: var(--color-neutral-200);
+  border-radius: var(--radius-sm);
+}
+
+.code {
+  width: 60px;
+}
+
+.desc {
+  width: 160px;
+}
+
+.staff {
+  width: 70px;
+}
+
+.buyer,
+.seller {
+  width: 140px;
+}
+
+.bds {
+  width: 70px;
+}
+
+.money {
+  width: 120px;
+}
+
+.date {
+  width: 80px;
+}
+
+.status {
+  width: 90px;
+  margin-left: auto;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}

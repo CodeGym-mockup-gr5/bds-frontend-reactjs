@@ -15,7 +15,13 @@ const ADMIN_MENU_ITEMS = [
   { key: 'khach-hang', label: 'Khách hàng', icon: 'user', to: null, roles: ALL_STAFF },
   { key: 'bat-dong-san', label: 'Bất động sản', icon: 'home', to: null, roles: ALL_STAFF },
   { key: 'nhu-cau', label: 'Nhu cầu', icon: 'search', to: null, roles: ALL_STAFF },
-  { key: 'giao-dich', label: 'Giao dịch', icon: 'swap', to: null, roles: ALL_STAFF },
+  {
+    key: 'giao-dich',
+    label: 'Giao dịch',
+    icon: 'swap',
+    to: '/admin/giao-dich',
+    roles: ALL_STAFF,
+  },
   { key: 'bieu-mau', label: 'Biểu mẫu', icon: 'file', to: null, roles: ALL_STAFF },
   { key: 'thong-ke', label: 'Thống kê', icon: 'chart', to: null, roles: ADMIN_ONLY },
 ];
