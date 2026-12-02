@@ -17,7 +17,9 @@ import QuenMatKhauPage from './features/auth/pages/QuenMatKhauPage';
 import DangTinPage from './features/bat-dong-san/pages/DangTinPage';
 import TinDangCuaToiPage from './features/bat-dong-san/pages/TinDangCuaToiPage';
 import HoTroPage from './features/ho-tro/pages/HoTroPage';
+import ChiTietKhachHangPage from './features/khach-hang/pages/ChiTietKhachHangPage';
 import DanhSachKhachHangPage from './features/khach-hang/pages/DanhSachKhachHangPage';
+import SuaKhachHangPage from './features/khach-hang/pages/SuaKhachHangPage';
 import DanhSachNhanVienPage from './features/nhan-vien/pages/DanhSachNhanVienPage';
 import ThemNhanVienPage from './features/nhan-vien/pages/ThemNhanVienPage';
 import SuaNhanVienPage from './features/nhan-vien/pages/SuaNhanVienPage';
@@ -139,6 +141,21 @@ const router = createBrowserRouter([
                 index: true,
                 element: <DanhSachKhachHangPage />,
                 handle: { breadcrumb: ['Khách hàng', 'Danh sách'] },
+              },
+              {
+                path: ':id',
+                element: <ChiTietKhachHangPage />,
+                handle: { breadcrumb: ['Khách hàng', 'Chi tiết'] },
+              },
+              {
+                element: <RoleRoute allowedRoles={[ROLES.ADMIN]} />,
+                children: [
+                  {
+                    path: ':id/sua',
+                    element: <SuaKhachHangPage />,
+                    handle: { breadcrumb: ['Khách hàng', 'Chỉnh sửa'] },
+                  },
+                ],
               },
             ],
           },
