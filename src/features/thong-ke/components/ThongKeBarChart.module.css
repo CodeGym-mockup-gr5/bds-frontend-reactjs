@@ -1,0 +1,280 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-24);
+  background-color: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: opacity 0.15s ease;
+}
+
+.cardUpdating {
+  opacity: 0.65;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.headingGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-h3-size);
+  line-height: var(--text-h3-line-height);
+  font-weight: var(--text-h3-weight);
+  color: var(--color-neutral-900);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line-height);
+  color: var(--color-neutral-600);
+}
+
+.legend {
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line-height);
+  font-weight: var(--text-label-weight);
+  color: var(--color-primary-600);
+}
+
+.chartBody {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-12);
+  padding-top: var(--space-12);
+}
+
+.yAxis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 176px;
+  padding-bottom: var(--space-24);
+  text-align: right;
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line-height);
+  color: var(--color-neutral-600);
+  font-variant-numeric: tabular-nums;
+}
+
+.yTick {
+  min-width: var(--space-24);
+}
+
+.plotArea {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.gridLines {
+  position: absolute;
+  inset: 0 0 var(--space-24) 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.gridLine {
+  width: 100%;
+  border-top: 1px dashed var(--color-neutral-100);
+}
+
+.barsRow {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.barButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: var(--font-family-base);
+  cursor: pointer;
+}
+
+.barButton:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.valueLabel {
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line-height);
+  color: var(--color-neutral-600);
+  font-variant-numeric: tabular-nums;
+}
+
+.valueLabelActive {
+  font-weight: var(--text-label-weight);
+  color: var(--color-primary-600);
+}
+
+.barTrack {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 132px;
+}
+
+.bar {
+  width: 28px;
+  max-width: 100%;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  transition:
+    background-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.barActive {
+  background-color: var(--color-primary-600);
+}
+
+.barMuted {
+  background-color: var(--color-neutral-600);
+}
+
+.barEmpty {
+  background-color: transparent;
+}
+
+.barButton:hover .barActive {
+  background-color: var(--color-primary-700);
+}
+
+.barButton:hover .barMuted {
+  opacity: 0.85;
+}
+
+.monthLabel {
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line-height);
+  color: var(--color-neutral-600);
+}
+
+.monthLabelActive {
+  font-weight: var(--text-label-weight);
+  color: var(--color-primary-600);
+}
+
+.footerText {
+  margin: 0;
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line-height);
+  color: var(--color-neutral-600);
+}
+
+.skeletonBars {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-12);
+  height: 176px;
+  padding-top: var(--space-8);
+}
+
+.skeletonCol {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.skeletonBar {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-neutral-100);
+}
+
+.stateCard {
+  align-items: center;
+  justify-content: center;
+  min-height: 224px;
+  text-align: center;
+}
+
+.errorIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-danger-600);
+}
+
+.stateTitle {
+  margin: 0;
+  font-size: var(--text-h3-size);
+  line-height: var(--text-h3-line-height);
+  font-weight: var(--text-h3-weight);
+  color: var(--color-neutral-900);
+}
+
+.stateText {
+  margin: 0;
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line-height);
+  color: var(--color-neutral-600);
+}
+
+.retryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-40);
+  padding: 0 var(--space-24);
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-600);
+  color: var(--color-white);
+  font-family: var(--font-family-base);
+  font-size: var(--text-label-size);
+  line-height: var(--text-label-line-height);
+  font-weight: var(--text-label-weight);
+  cursor: pointer;
+}
+
+.retryButton:hover {
+  background-color: var(--color-primary-700);
+}
+
+.retryButton:active {
+  background-color: var(--color-primary-800);
+}
+
+.retryButton:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .card {
+    padding: var(--space-16);
+  }
+
+  .barsRow {
+    gap: var(--space-4);
+  }
+
+  .bar {
+    width: 16px;
+  }
+}

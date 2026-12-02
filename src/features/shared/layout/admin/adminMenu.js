@@ -29,7 +29,7 @@ const ADMIN_MENU_ITEMS = [
   },
   { key: 'giao-dich', label: 'Giao dịch', icon: 'swap', to: null, roles: ALL_STAFF },
   { key: 'bieu-mau', label: 'Biểu mẫu', icon: 'file', to: null, roles: ALL_STAFF },
-  { key: 'thong-ke', label: 'Thống kê', icon: 'chart', to: null, roles: ADMIN_ONLY },
+  { key: 'thong-ke', label: 'Thống kê', icon: 'chart', to: '/admin/thong-ke', roles: ADMIN_ONLY },
 ];
 
 export function getMenuItemsForUser(user) {

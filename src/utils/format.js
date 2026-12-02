@@ -149,3 +149,24 @@ export function formatPhone(value) {
   const match = PHONE_PATTERN.exec(text);
   return match ? `${match[1]} ${match[2]} ${match[3]}` : text;
 }
+
+export function formatVietnameseDecimal(value, maxFractionDigits = MAX_AREA_FRACTION_DIGITS) {
+  const number = toNumber(value);
+  return number === null ? '' : formatDecimal(number, maxFractionDigits);
+}
+
+export function formatMillionVnd(value) {
+  const number = toNumber(value);
+  if (number === null) {
+    return '—';
+  }
+  return formatDecimal(number / ONE_MILLION, MAX_AREA_FRACTION_DIGITS);
+}
+
+export function formatPercent(value) {
+  const number = toNumber(value);
+  if (number === null) {
+    return '—';
+  }
+  return `${formatDecimal(number, MAX_AREA_FRACTION_DIGITS)}%`;
+}
