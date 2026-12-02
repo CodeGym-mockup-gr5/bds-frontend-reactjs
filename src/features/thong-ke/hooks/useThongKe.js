@@ -58,12 +58,13 @@ export default function useThongKe() {
   const overviewQuery = useQuery({
     queryKey: [THONG_KE_QUERY_KEY, 'overview', userKey, nam, thang],
     queryFn: () => getThongKe(buildQueryParams(nam, thang, 0)),
+    enabled: Boolean(userKey),
   });
 
   const pageQuery = useQuery({
     queryKey: [THONG_KE_QUERY_KEY, 'transactions', userKey, nam, thang, page],
     queryFn: () => getChiTietGiaoDichThongKe(buildQueryParams(nam, thang, page)),
-    enabled: page > 0,
+    enabled: Boolean(userKey) && page > 0,
     placeholderData: keepPreviousData,
   });
 

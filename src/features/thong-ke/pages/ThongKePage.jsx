@@ -1,5 +1,4 @@
-import { useId } from 'react';
-import scrollToTop from '../../../utils/scrollUtils';
+import { useId, useRef } from 'react';
 import ThongKeBarChart from '../components/ThongKeBarChart';
 import ThongKeFilterCard from '../components/ThongKeFilterCard';
 import ThongKeFormulaNote from '../components/ThongKeFormulaNote';
@@ -10,6 +9,7 @@ import styles from './ThongKePage.module.css';
 
 export default function ThongKePage() {
   const titleId = useId();
+  const tableRef = useRef(null);
   const {
     nam,
     thang,
@@ -43,7 +43,7 @@ export default function ThongKePage() {
 
   const handlePageChange = (nextPage) => {
     setPage(nextPage);
-    scrollToTop();
+    tableRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const showFormulaNote = !isOverviewLoading && !isOverviewError && soGiaoDichThanhCong > 0;
@@ -93,28 +93,30 @@ export default function ThongKePage() {
         onRetry={handleRetryOverview}
       />
 
-      <ThongKeTransactionsTable
-        nam={nam}
-        thang={thang}
-        items={items}
-        displayedPage={displayedPage}
-        pageSize={pageSize}
-        totalElements={totalElements}
-        totalPages={totalPages}
-        tongGiaCaTrang={tongGiaCaTrang}
-        tongLoiNhuanTrang={tongLoiNhuanTrang}
-        tongGiaCaKy={tongGiaCaKy}
-        tongLoiNhuanKy={tongLoiNhuanKy}
-        isLoading={isTableLoading}
-        isFetchingPage={isTableFetching}
-        isOverviewError={isOverviewError}
-        isError={isTableError}
-        isCurrentMonthSelected={isCurrentMonthSelected}
-        onPageChange={handlePageChange}
-        onRetry={handleRetryTable}
-        onGoToCurrentMonth={handleGoToCurrentMonth}
-        onSelectFullYear={() => handleMonthChange('')}
-      />
+      <div ref={tableRef} className={styles.tableAnchor}>
+        <ThongKeTransactionsTable
+          nam={nam}
+          thang={thang}
+          items={items}
+          displayedPage={displayedPage}
+          pageSize={pageSize}
+          totalElements={totalElements}
+          totalPages={totalPages}
+          tongGiaCaTrang={tongGiaCaTrang}
+          tongLoiNhuanTrang={tongLoiNhuanTrang}
+          tongGiaCaKy={tongGiaCaKy}
+          tongLoiNhuanKy={tongLoiNhuanKy}
+          isLoading={isTableLoading}
+          isFetchingPage={isTableFetching}
+          isOverviewError={isOverviewError}
+          isError={isTableError}
+          isCurrentMonthSelected={isCurrentMonthSelected}
+          onPageChange={handlePageChange}
+          onRetry={handleRetryTable}
+          onGoToCurrentMonth={handleGoToCurrentMonth}
+          onSelectFullYear={() => handleMonthChange('')}
+        />
+      </div>
 
       {showFormulaNote && <ThongKeFormulaNote thang={thang} />}
     </section>

@@ -24,3 +24,7 @@
   line-height: var(--text-body-line-height);
   color: var(--color-neutral-600);
 }
+
+.tableAnchor {
+  scroll-margin-top: var(--space-24);
+}
