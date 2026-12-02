@@ -1,7 +1,9 @@
 const ISO_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 const PHONE_PATTERN = /^(\d{4})(\d{3})(\d{3})$/;
 const MAX_AREA_FRACTION_DIGITS = 2;
-const VND_PER_MILLION = 1000000;
+const MAX_SHORT_PRICE_FRACTION_DIGITS = 2;
+const ONE_BILLION = 1000000000;
+const ONE_MILLION = 1000000;
 
 function isEmpty(value) {
   return value === null || value === undefined || (typeof value === 'string' && !value.trim());
@@ -89,6 +91,25 @@ export function formatCurrency(value) {
   return number === null ? '' : `${formatInteger(number)} đ`;
 }
 
+export function formatGiaRutGon(value) {
+  if (value === null || value === undefined) {
+    return null;
+  }
+  const number = toNumber(value);
+  if (number === null) {
+    return null;
+  }
+  const absolute = Math.abs(number);
+  const roundedMillions = Math.round(absolute / 10000) / 100;
+  if (absolute >= ONE_BILLION || roundedMillions >= 1000) {
+    return `${formatDecimal(number / ONE_BILLION, MAX_SHORT_PRICE_FRACTION_DIGITS)} tỷ`;
+  }
+  if (absolute >= ONE_MILLION) {
+    return `${formatDecimal(number / ONE_MILLION, MAX_SHORT_PRICE_FRACTION_DIGITS)} triệu`;
+  }
+  return formatCurrency(number);
+}
+
 export function formatNumber(value) {
   const number = toNumber(value);
   return number === null ? '' : formatInteger(number);
@@ -139,7 +160,7 @@ export function formatMillionVnd(value) {
   if (number === null) {
     return '—';
   }
-  return formatDecimal(number / VND_PER_MILLION, MAX_AREA_FRACTION_DIGITS);
+  return formatDecimal(number / ONE_MILLION, MAX_AREA_FRACTION_DIGITS);
 }
 
 export function formatPercent(value) {

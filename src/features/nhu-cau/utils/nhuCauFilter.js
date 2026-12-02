@@ -45,3 +45,16 @@ export function getPageItems(currentPage, totalPages) {
     totalPages - 1,
   ];
 }
+
+export const EMPTY_NOI_BO_FILTER = { ...EMPTY_FILTER, q: '' };
+
+export function hasActiveNoiBoFilter(filter) {
+  return Boolean(filter.q || hasActiveFilter(filter));
+}
+
+export function buildNhuCauNoiBoParams(filter, trangThai, page) {
+  const params = buildNhuCauParams(filter, page);
+  if (filter.q) params.q = filter.q;
+  if (trangThai) params.trangThai = trangThai;
+  return params;
+}
