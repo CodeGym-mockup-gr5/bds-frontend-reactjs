@@ -17,12 +17,14 @@ import {
 import {
   NhuCauPhuHopBdsEmpty,
   NhuCauPhuHopBdsError,
+  NhuCauPhuHopBdsInlineError,
+  NhuCauPhuHopBdsOwnerMismatch,
   NhuCauPhuHopBdsSkeleton,
 } from './NhuCauPhuHopBdsStates';
 import styles from './NhuCauPhuHopBdsTable.module.css';
 
-function getHeaderStatus(totalElements, isTableLoading, isError) {
-  if (isError) {
+function getHeaderStatus(totalElements, isTableLoading, isError, hasData) {
+  if (isError && !hasData) {
     return 'Tải dữ liệu thất bại';
   }
   if (isTableLoading) {
@@ -48,6 +50,8 @@ function getScoreBadgeClass(score) {
 }
 
 export default function NhuCauPhuHopBdsTable({
+  batDongSan,
+  isOwnerMismatch = false,
   items,
   page,
   pageSize,
@@ -64,18 +68,24 @@ export default function NhuCauPhuHopBdsTable({
   onSortChange,
   onRetry,
   onBack,
+  onOpenOwnerRoute,
 }) {
-  const showEmpty = !isTableLoading && !isError && items.length === 0;
-  const showRows = !isTableLoading && !isError && items.length > 0;
+  const hasData = items.length > 0;
+  const showEmpty = !isOwnerMismatch && !isTableLoading && !isError && !hasData;
+  const showFullError = !isOwnerMismatch && !isTableLoading && isError && !hasData;
+  const showInlineError = !isOwnerMismatch && !isTableLoading && isError && hasData;
+  const showRows = !isOwnerMismatch && !isTableLoading && hasData;
 
   return (
     <section className={styles.card} aria-label="Danh sách nhu cầu phù hợp">
       <div className={styles.cardHeader}>
         <div className={styles.headerLeft}>
           <h2 className={styles.cardTitle}>Danh sách nhu cầu phù hợp</h2>
-          <span className={styles.headerMeta} role="status">
-            {getHeaderStatus(totalElements, isTableLoading, isError)}
-          </span>
+          {!isOwnerMismatch && (
+            <span className={styles.headerMeta} role="status">
+              {getHeaderStatus(totalElements, isTableLoading, isError, hasData)}
+            </span>
+          )}
         </div>
 
         <select
@@ -83,7 +93,7 @@ export default function NhuCauPhuHopBdsTable({
           aria-label="Sắp xếp nhu cầu phù hợp"
           value={sort}
           onChange={(event) => onSortChange(event.target.value)}
-          disabled={isTableLoading || isError}
+          disabled={isOwnerMismatch || isTableLoading || showFullError}
         >
           {NHU_CAU_PHU_HOP_SORT_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
@@ -93,78 +103,93 @@ export default function NhuCauPhuHopBdsTable({
         </select>
       </div>
 
-      <div className={styles.scroller} aria-busy={isTableLoading}>
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th>Mã NC</th>
-              <th>Khách hàng</th>
-              <th>Loại BĐS</th>
-              <th>Vị trí</th>
-              <th className={styles.alignRight}>Diện tích</th>
-              <th className={styles.alignRight}>Ngân sách</th>
-              <th>Ghi chú</th>
-              <th>Điểm phù hợp &amp; Lý do</th>
-            </tr>
-          </thead>
+      {showInlineError && (
+        <NhuCauPhuHopBdsInlineError errorMessage={errorMessage} onRetry={onRetry} />
+      )}
 
-          {showRows && (
-            <tbody className={isFetching ? styles.bodyUpdating : ''}>
-              {items.map((item) => {
-                const { nhuCau, diemPhuHop, lyDo = [] } = item;
-                const priceTooltip = formatKhoangGiaDayDu(nhuCau.giaMin, nhuCau.giaMax);
-                return (
-                  <tr key={nhuCau.id}>
-                    <td className={styles.codeCell}>{nhuCau.maNc}</td>
-                    <td>
-                      <Link
-                        to={`/admin/khach-hang/${nhuCau.khachHangId}`}
-                        className={styles.khLink}
+      {isOwnerMismatch ? (
+        <NhuCauPhuHopBdsOwnerMismatch
+          batDongSan={batDongSan}
+          onOpenOwnerRoute={onOpenOwnerRoute}
+          onBack={onBack}
+        />
+      ) : (
+        <div className={styles.scroller} aria-busy={isTableLoading}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th>Mã NC</th>
+                <th>Khách hàng</th>
+                <th>Loại BĐS</th>
+                <th>Vị trí</th>
+                <th className={styles.alignRight}>Diện tích</th>
+                <th className={styles.alignRight}>Ngân sách</th>
+                <th>Ghi chú</th>
+                <th>Điểm phù hợp &amp; Lý do</th>
+              </tr>
+            </thead>
+
+            {showRows && (
+              <tbody className={isFetching ? styles.bodyUpdating : ''}>
+                {items.map((item) => {
+                  const { nhuCau, diemPhuHop, lyDo = [] } = item;
+                  const priceTooltip = formatKhoangGiaDayDu(nhuCau.giaMin, nhuCau.giaMax);
+                  return (
+                    <tr key={nhuCau.id}>
+                      <td className={styles.codeCell}>{nhuCau.maNc}</td>
+                      <td>
+                        <Link
+                          to={`/admin/khach-hang/${nhuCau.khachHangId}`}
+                          className={styles.khLink}
+                        >
+                          {nhuCau.tenKhachHang || '—'}
+                        </Link>
+                        {nhuCau.maKh && <span className={styles.khCode}>{nhuCau.maKh}</span>}
+                      </td>
+                      <td className={styles.nowrapCell}>{formatLoaiBds(nhuCau.loaiBds)}</td>
+                      <td className={styles.nowrapCell}>{formatViTri(nhuCau.viTri)}</td>
+                      <td className={`${styles.alignRight} ${styles.numericCell}`}>
+                        {formatDienTichRange(nhuCau.dienTichMin, nhuCau.dienTichMax)}
+                      </td>
+                      <td
+                        className={`${styles.alignRight} ${styles.priceCell}`}
+                        title={priceTooltip}
                       >
-                        {nhuCau.tenKhachHang || '—'}
-                      </Link>
-                      {nhuCau.maKh && <span className={styles.khCode}>{nhuCau.maKh}</span>}
-                    </td>
-                    <td className={styles.nowrapCell}>{formatLoaiBds(nhuCau.loaiBds)}</td>
-                    <td className={styles.nowrapCell}>{formatViTri(nhuCau.viTri)}</td>
-                    <td className={`${styles.alignRight} ${styles.numericCell}`}>
-                      {formatDienTichRange(nhuCau.dienTichMin, nhuCau.dienTichMax)}
-                    </td>
-                    <td className={`${styles.alignRight} ${styles.priceCell}`} title={priceTooltip}>
-                      {formatKhoangGia(nhuCau.giaMin, nhuCau.giaMax)}
-                    </td>
-                    <td className={styles.noteCell}>{formatGhiChu(nhuCau.ghiChu)}</td>
-                    <td className={styles.scoreCell}>
-                      <span className={getScoreBadgeClass(diemPhuHop)}>
-                        {`${diemPhuHop}/100 điểm`}
-                      </span>
-                      {lyDo.length > 0 && (
-                        <ul className={styles.reasonList}>
-                          {lyDo.map((reason) => {
-                            const label = TIEU_CHI_LABELS[reason.tieuChi] || reason.tieuChi;
-                            return (
-                              <li key={reason.tieuChi} className={styles.reasonItem}>
-                                <span className={styles.reasonMetric}>
-                                  {`${label} (${reason.diem}/${reason.diemToiDa}):`}
-                                </span>{' '}
-                                <span>{reason.moTa}</span>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          )}
-        </table>
+                        {formatKhoangGia(nhuCau.giaMin, nhuCau.giaMax)}
+                      </td>
+                      <td className={styles.noteCell}>{formatGhiChu(nhuCau.ghiChu)}</td>
+                      <td className={styles.scoreCell}>
+                        <span className={getScoreBadgeClass(diemPhuHop)}>
+                          {`${diemPhuHop}/100 điểm`}
+                        </span>
+                        {lyDo.length > 0 && (
+                          <ul className={styles.reasonList}>
+                            {lyDo.map((reason) => {
+                              const label = TIEU_CHI_LABELS[reason.tieuChi] || reason.tieuChi;
+                              return (
+                                <li key={reason.tieuChi} className={styles.reasonItem}>
+                                  <span className={styles.reasonMetric}>
+                                    {`${label} (${reason.diem}/${reason.diemToiDa}):`}
+                                  </span>{' '}
+                                  <span>{reason.moTa}</span>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            )}
+          </table>
 
-        {isTableLoading && <NhuCauPhuHopBdsSkeleton />}
-      </div>
+          {isTableLoading && <NhuCauPhuHopBdsSkeleton />}
+        </div>
+      )}
 
-      {isError && (
+      {showFullError && (
         <NhuCauPhuHopBdsError
           errorStatus={errorStatus}
           errorMessage={errorMessage}

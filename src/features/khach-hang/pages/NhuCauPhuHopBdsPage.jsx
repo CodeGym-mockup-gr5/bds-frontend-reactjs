@@ -31,10 +31,14 @@ export default function NhuCauPhuHopBdsPage() {
     refetch,
   } = useNhuCauPhuHopBds(batDongSanId);
 
-  const listPath = `/admin/khach-hang/${id}/bat-dong-san`;
+  const ownerId = batDongSan?.khachHangId ? String(batDongSan.khachHangId) : null;
+  const isOwnerMismatch = Boolean(ownerId && ownerId !== String(id));
+  const effectiveKhachHangId = ownerId || id;
+  const listPath = `/admin/khach-hang/${effectiveKhachHangId}/bat-dong-san`;
+  const ownerMatchingPath = `/admin/khach-hang/${effectiveKhachHangId}/bat-dong-san/${batDongSanId}/nhu-cau-phu-hop`;
 
   const handleBack = () => {
-    if (location.key !== 'default') {
+    if (!isOwnerMismatch && location.key !== 'default') {
       navigate(-1);
       return;
     }
@@ -49,7 +53,7 @@ export default function NhuCauPhuHopBdsPage() {
   return (
     <div className={styles.page}>
       <NhuCauPhuHopBdsHeader
-        khachHangId={id}
+        khachHangId={effectiveKhachHangId}
         batDongSan={batDongSan}
         isInitialLoading={isInitialLoading}
         onBack={handleBack}
@@ -57,6 +61,8 @@ export default function NhuCauPhuHopBdsPage() {
 
       <div ref={tableRef} className={styles.tableAnchor}>
         <NhuCauPhuHopBdsTable
+          batDongSan={batDongSan}
+          isOwnerMismatch={isOwnerMismatch}
           items={items}
           page={page}
           pageSize={pageSize}
@@ -73,6 +79,7 @@ export default function NhuCauPhuHopBdsPage() {
           onSortChange={handleSortChange}
           onRetry={refetch}
           onBack={() => navigate(listPath)}
+          onOpenOwnerRoute={() => navigate(ownerMatchingPath, { replace: true })}
         />
       </div>
     </div>

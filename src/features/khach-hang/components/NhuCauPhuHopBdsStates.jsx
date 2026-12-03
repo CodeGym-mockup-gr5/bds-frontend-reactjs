@@ -83,3 +83,40 @@ export function NhuCauPhuHopBdsError({ errorStatus, errorMessage, onRetry, onBac
     </div>
   );
 }
+
+export function NhuCauPhuHopBdsInlineError({ errorMessage, onRetry }) {
+  return (
+    <div className={styles.inlineErrorBanner} role="alert">
+      <div className={styles.inlineErrorContent}>
+        <Icon name="warning" size={18} />
+        <span>{errorMessage || 'Không thể cập nhật dữ liệu mới. Đang giữ danh sách hiện có.'}</span>
+      </div>
+      <button type="button" className={styles.inlineRetryButton} onClick={onRetry}>
+        Thử lại
+      </button>
+    </div>
+  );
+}
+
+export function NhuCauPhuHopBdsOwnerMismatch({ batDongSan, onOpenOwnerRoute, onBack }) {
+  const ownerCode = batDongSan?.maKh || 'chủ sở hữu';
+  return (
+    <div className={styles.stateBox} role="alert">
+      <div className={`${styles.stateIconCircle} ${styles.warningCircle}`}>
+        <Icon name="warning" size={24} />
+      </div>
+      <h3 className={styles.stateTitle}>Bất động sản không thuộc khách hàng trên đường dẫn</h3>
+      <p className={styles.stateDesc}>
+        {`${batDongSan?.maBds || 'Bất động sản này'} thuộc về ${ownerCode}. Vui lòng mở đúng trang của khách hàng sở hữu để tiếp tục.`}
+      </p>
+      <div className={styles.stateActions}>
+        <button type="button" className={styles.primaryStateButton} onClick={onOpenOwnerRoute}>
+          {`Chuyển tới ${ownerCode}`}
+        </button>
+        <button type="button" className={styles.stateButton} onClick={onBack}>
+          {`Danh sách BĐS của ${ownerCode}`}
+        </button>
+      </div>
+    </div>
+  );
+}

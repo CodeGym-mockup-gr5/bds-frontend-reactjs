@@ -267,8 +267,37 @@
   color: var(--color-neutral-600);
 }
 
-.stateButton {
+.stateActions {
   margin-top: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-12);
+}
+
+.primaryStateButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 var(--space-20);
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-600);
+  color: var(--color-white);
+  font-family: inherit;
+  font-size: var(--text-body-size);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.primaryStateButton:hover {
+  background-color: var(--color-primary-700);
+}
+
+.stateButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -289,6 +318,43 @@
   background-color: var(--color-neutral-200);
 }
 
+.inlineErrorBanner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  margin-bottom: var(--space-16);
+  border: 1px solid var(--color-danger-600);
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary-50);
+}
+
+.inlineErrorContent {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-danger-600);
+  font-size: var(--text-body-size);
+  font-weight: 500;
+}
+
+.inlineRetryButton {
+  min-height: 36px;
+  padding: 0 var(--space-16);
+  border: 1px solid var(--color-danger-600);
+  border-radius: var(--radius-full);
+  background-color: var(--color-white);
+  color: var(--color-danger-600);
+  font-family: inherit;
+  font-size: var(--text-caption-size);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primaryStateButton:focus-visible,
+.inlineRetryButton:focus-visible,
 .stateButton:focus-visible,
 .sortSelect:focus-visible,
 .pageSizeSelect:focus-visible,
