@@ -19,7 +19,13 @@ const ADMIN_MENU_ITEMS = [
     to: '/admin/khach-hang',
     roles: ALL_STAFF,
   },
-  { key: 'bat-dong-san', label: 'Bất động sản', icon: 'home', to: null, roles: ALL_STAFF },
+  {
+    key: 'bat-dong-san',
+    label: 'Bất động sản',
+    icon: 'home',
+    to: '/admin/bat-dong-san',
+    roles: ALL_STAFF,
+  },
   {
     key: 'nhu-cau',
     label: 'Nhu cầu',

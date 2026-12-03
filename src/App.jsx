@@ -15,6 +15,7 @@ import DoiMatKhauPage from './features/auth/pages/DoiMatKhauPage';
 import LoginPage from './features/auth/pages/LoginPage';
 import QuenMatKhauPage from './features/auth/pages/QuenMatKhauPage';
 import DangTinPage from './features/bat-dong-san/pages/DangTinPage';
+import QuanLyBatDongSanPage from './features/bat-dong-san/pages/QuanLyBatDongSanPage';
 import TinDangCuaToiPage from './features/bat-dong-san/pages/TinDangCuaToiPage';
 import HoTroPage from './features/ho-tro/pages/HoTroPage';
 import ChiTietKhachHangPage from './features/khach-hang/pages/ChiTietKhachHangPage';
@@ -121,6 +122,17 @@ const router = createBrowserRouter([
                 index: true,
                 element: <QuanLyThongBaoPage />,
                 handle: { breadcrumb: ['Thông báo', 'Danh sách'] },
+              },
+            ],
+          },
+          {
+            path: 'admin/bat-dong-san',
+            element: <AdminLayout />,
+            children: [
+              {
+                index: true,
+                element: <QuanLyBatDongSanPage />,
+                handle: { breadcrumb: ['Bất động sản', 'Danh sách'] },
               },
             ],
           },
