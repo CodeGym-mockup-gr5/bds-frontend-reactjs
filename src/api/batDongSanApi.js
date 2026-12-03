@@ -1,4 +1,5 @@
 import axiosClient from './axiosClient';
+import { cleanParams } from '../utils/queryParams';
 
 export async function searchBatDongSan(params) {
   const response = await axiosClient.get('/bat-dong-san', { params });
@@ -16,25 +17,15 @@ export async function getChiTietBatDongSan(id) {
 }
 
 export async function getBatDongSanCuaKhachHang(khachHangId, params = {}) {
-  const cleanParams = Object.fromEntries(
-    Object.entries(params).filter(
-      ([, value]) => value !== '' && value !== null && value !== undefined,
-    ),
-  );
   const response = await axiosClient.get(`/khach-hang/${khachHangId}/bat-dong-san`, {
-    params: cleanParams,
+    params: cleanParams(params),
   });
   return response.data;
 }
 
 export async function getNhuCauPhuHopTheoBatDongSan(batDongSanId, params = {}) {
-  const cleanParams = Object.fromEntries(
-    Object.entries(params).filter(
-      ([, value]) => value !== '' && value !== null && value !== undefined,
-    ),
-  );
   const response = await axiosClient.get(`/bat-dong-san/${batDongSanId}/nhu-cau-phu-hop`, {
-    params: cleanParams,
+    params: cleanParams(params),
   });
   return response.data;
 }

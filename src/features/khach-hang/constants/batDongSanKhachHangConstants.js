@@ -1,10 +1,13 @@
 import {
   HUONG_OPTIONS,
+  LOAI_BDS_OPTIONS,
   VI_TRI_OPTIONS,
   getOptionLabel,
 } from '../../bat-dong-san/constants/batDongSanOptions';
 
 export const BAT_DONG_SAN_KHACH_HANG_QUERY_KEY = 'batDongSanKhachHang';
+
+export const NHU_CAU_KHACH_HANG_QUERY_KEY = 'nhuCauKhachHang';
 
 export const NHU_CAU_KHACH_HANG_SUMMARY_QUERY_KEY = 'nhuCauKhachHangSummary';
 
@@ -33,14 +36,8 @@ export const TINH_TRANG_FILTERS = [
   { value: 'DA_BAN', label: 'Đã bán', countKey: 'daBan' },
 ];
 
-export const LOAI_BDS_LABELS = {
-  DAT: 'Đất nền',
-  NHA_O: 'Nhà ở',
-  CAN_HO: 'Căn hộ',
-};
-
 export function formatLoaiBds(loaiBds) {
-  return LOAI_BDS_LABELS[loaiBds] || loaiBds || '—';
+  return getOptionLabel(LOAI_BDS_OPTIONS, loaiBds) || loaiBds || '—';
 }
 
 export function formatViTriHuong(viTri, huong) {

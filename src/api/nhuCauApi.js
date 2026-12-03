@@ -1,4 +1,5 @@
 import axiosClient from './axiosClient';
+import { cleanParams } from '../utils/queryParams';
 
 export async function getNhuCauCuaToi(params) {
   const response = await axiosClient.get('/khach-hang/me/nhu-cau', { params });
@@ -6,13 +7,8 @@ export async function getNhuCauCuaToi(params) {
 }
 
 export async function getNhuCauCuaKhachHang(khachHangId, params = {}) {
-  const cleanParams = Object.fromEntries(
-    Object.entries(params).filter(
-      ([, value]) => value !== '' && value !== null && value !== undefined,
-    ),
-  );
   const response = await axiosClient.get(`/khach-hang/${khachHangId}/nhu-cau`, {
-    params: cleanParams,
+    params: cleanParams(params),
   });
   return response.data;
 }
