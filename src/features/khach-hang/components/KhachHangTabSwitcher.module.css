@@ -10,9 +10,11 @@
 
 .tab {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   min-height: 36px;
+  min-width: 84px;
   padding: 0 var(--space-16);
   border-radius: var(--radius-full);
   color: var(--color-neutral-900);
@@ -21,6 +23,16 @@
   text-decoration: none;
   white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tab::after {
+  content: attr(data-label);
+  height: 0;
+  visibility: hidden;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+  font-weight: 600;
 }
 
 .tab:hover {

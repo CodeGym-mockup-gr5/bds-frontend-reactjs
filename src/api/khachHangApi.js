@@ -60,6 +60,11 @@ export async function duyetKhachHang(id) {
   return response.data;
 }
 
+export async function tuChoiKhachHang(id, lyDo) {
+  const response = await axiosClient.put(`/khach-hang/${id}/tu-choi`, { lyDo });
+  return response.data;
+}
+
 export default {
   getProfileKhachHang,
   updateProfileKhachHang,
@@ -71,4 +76,5 @@ export default {
   deleteKhachHang,
   getDanhSachKhachHangChoDuyet,
   duyetKhachHang,
+  tuChoiKhachHang,
 };

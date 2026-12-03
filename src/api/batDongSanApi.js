@@ -58,6 +58,29 @@ export async function uploadHinhAnhBatDongSan(file, { onProgress = null, signal 
   return response.data;
 }
 
+export async function getDanhSachBatDongSanQuanLy(params = {}) {
+  const searchParams = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    if (value === undefined || value === null || value === '') return;
+    if (Array.isArray(value)) {
+      value.forEach((item) => {
+        if (item !== undefined && item !== null && item !== '') {
+          searchParams.append(key, String(item));
+        }
+      });
+      return;
+    }
+    searchParams.append(key, String(value));
+  });
+  const response = await axiosClient.get('/bat-dong-san/quan-ly', { params: searchParams });
+  return response.data;
+}
+
+export async function deleteBatDongSan(id) {
+  const response = await axiosClient.delete(`/bat-dong-san/${id}`);
+  return response.data;
+}
+
 export default {
   searchBatDongSan,
   getBatDongSanMoiDang,
@@ -66,4 +89,6 @@ export default {
   getNhuCauPhuHopTheoBatDongSan,
   createBatDongSan,
   uploadHinhAnhBatDongSan,
+  getDanhSachBatDongSanQuanLy,
+  deleteBatDongSan,
 };

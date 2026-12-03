@@ -6,6 +6,7 @@ import { EmptyUsersIcon } from '../components/KhachHangIcons';
 import { KhachHangError, KhachHangLoading } from '../components/KhachHangListStates';
 import KhachHangPagination from '../components/KhachHangPagination';
 import KhachHangTabSwitcher from '../components/KhachHangTabSwitcher';
+import TuChoiKhachHangModal from '../components/TuChoiKhachHangModal';
 import useDanhSachChoDuyet from '../hooks/useDanhSachChoDuyet';
 import useDuyetKhachHang from '../hooks/useDuyetKhachHang';
 import styles from './DuyetKhachHangPage.module.css';
@@ -26,14 +27,26 @@ export default function DuyetKhachHangPage() {
     refetch,
   } = useDanhSachChoDuyet();
 
-  const { selectedKhachHang, isApproving, openApproveModal, closeApproveModal, confirmApprove } =
-    useDuyetKhachHang({
-      onApproved: () => {
-        if (items.length === 1 && page > 0) {
-          setPage((prev) => Math.max(0, prev - 1));
-        }
-      },
-    });
+  const {
+    selectedKhachHang,
+    isApproving,
+    openApproveModal,
+    closeApproveModal,
+    confirmApprove,
+    rejectedKhachHang,
+    isRejecting,
+    rejectFieldError,
+    clearRejectFieldError,
+    openRejectModal,
+    closeRejectModal,
+    confirmReject,
+  } = useDuyetKhachHang({
+    onApproved: () => {
+      if (items.length === 1 && page > 0) {
+        setPage((prev) => Math.max(0, prev - 1));
+      }
+    },
+  });
 
   const handleViewDetail = (item) => {
     navigate(`/admin/khach-hang/${item.id}`);
@@ -88,6 +101,7 @@ export default function DuyetKhachHangPage() {
           items={items}
           onViewDetail={handleViewDetail}
           onApprove={openApproveModal}
+          onReject={openRejectModal}
         />
 
         <KhachHangPagination
@@ -116,6 +130,15 @@ export default function DuyetKhachHangPage() {
         isApproving={isApproving}
         onClose={closeApproveModal}
         onConfirm={confirmApprove}
+      />
+
+      <TuChoiKhachHangModal
+        khachHang={rejectedKhachHang}
+        isRejecting={isRejecting}
+        serverError={rejectFieldError}
+        onClearServerError={clearRejectFieldError}
+        onClose={closeRejectModal}
+        onConfirm={confirmReject}
       />
     </div>
   );

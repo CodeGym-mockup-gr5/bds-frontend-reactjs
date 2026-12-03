@@ -2,21 +2,27 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import useAuth from '../../../hooks/useAuth';
 import { ROLES } from '../../../utils/auth';
 import { formatDate, formatPhone } from '../../../utils/format';
+import DuyetKhachHangModal from '../components/DuyetKhachHangModal';
 import {
+  AlertCircleIcon,
   ArrowLeftIcon,
   ArrowRightIcon,
+  CheckIcon,
   DocumentSearchIcon,
   EditIcon,
   HomeIcon,
   TrashIcon,
+  XIcon,
 } from '../components/KhachHangIcons';
 import { KhachHangError, KhachHangLoading } from '../components/KhachHangListStates';
+import TuChoiKhachHangModal from '../components/TuChoiKhachHangModal';
 import XoaKhachHangModal from '../components/XoaKhachHangModal';
 import {
   useBatDongSanKhachHangSummary,
   useNhuCauKhachHangSummary,
 } from '../hooks/useBatDongSanKhachHang';
 import useChiTietKhachHang from '../hooks/useChiTietKhachHang';
+import useDuyetKhachHang from '../hooks/useDuyetKhachHang';
 import useXoaKhachHang from '../hooks/useXoaKhachHang';
 import styles from './ChiTietKhachHangPage.module.css';
 
@@ -39,6 +45,20 @@ export default function ChiTietKhachHangPage() {
     useXoaKhachHang({
       onDeleted: () => navigate('/admin/khach-hang', { replace: true }),
     });
+  const {
+    selectedKhachHang: approveTarget,
+    isApproving,
+    openApproveModal,
+    closeApproveModal,
+    confirmApprove,
+    rejectedKhachHang,
+    isRejecting,
+    rejectFieldError,
+    clearRejectFieldError,
+    openRejectModal,
+    closeRejectModal,
+    confirmReject,
+  } = useDuyetKhachHang();
 
   if (isPending) {
     return (
@@ -66,6 +86,7 @@ export default function ChiTietKhachHangPage() {
 
   const maKh = khachHang.maKh || `KH${String(khachHang.id).padStart(3, '0')}`;
   const isChoDuyet = khachHang.laKhBan && khachHang.trangThaiDuyet === 'CHO_DUYET';
+  const isTuChoi = khachHang.laKhBan && khachHang.trangThaiDuyet === 'TU_CHOI';
   const nhuCauSummaryText =
     totalNhuCau !== null
       ? `Xem và quản lý các nhu cầu mua bất động sản của khách hàng này (${totalNhuCau} nhu cầu).`
@@ -76,6 +97,22 @@ export default function ChiTietKhachHangPage() {
 
   const handleViewNhuCauCuaKhachHang = () => {
     showToast(`Màn hình danh sách nhu cầu của ${maKh} chưa được tích hợp.`, 'success');
+  };
+
+  const renderStatusBadge = () => {
+    if (!khachHang.laKhBan) return null;
+    if (isChoDuyet) {
+      return <span className={styles.statusPending}>• Chờ duyệt</span>;
+    }
+    if (isTuChoi) {
+      return (
+        <span className={styles.statusRejected}>
+          <AlertCircleIcon size={14} />
+          <span>Bị từ chối</span>
+        </span>
+      );
+    }
+    return <span className={styles.statusApproved}>• Đã duyệt</span>;
   };
 
   return (
@@ -93,6 +130,26 @@ export default function ChiTietKhachHangPage() {
 
         {isAdmin && (
           <div className={styles.headerActions}>
+            {isChoDuyet && (
+              <>
+                <button
+                  type="button"
+                  className={styles.rejectButton}
+                  onClick={() => openRejectModal(khachHang)}
+                >
+                  <XIcon size={14} />
+                  <span>Từ chối</span>
+                </button>
+                <button
+                  type="button"
+                  className={styles.approveButton}
+                  onClick={() => openApproveModal(khachHang)}
+                >
+                  <CheckIcon size={14} />
+                  <span>Duyệt</span>
+                </button>
+              </>
+            )}
             <button
               type="button"
               className={styles.editButton}
@@ -118,12 +175,18 @@ export default function ChiTietKhachHangPage() {
           <h2 id="section-basic-info" className={styles.cardTitle}>
             Thông tin cơ bản
           </h2>
-          {khachHang.laKhBan && (
-            <span className={isChoDuyet ? styles.statusPending : styles.statusApproved}>
-              {isChoDuyet ? '• Chờ duyệt' : '• Đã duyệt'}
-            </span>
-          )}
+          {renderStatusBadge()}
         </div>
+
+        {isTuChoi && khachHang.lyDoTuChoi && (
+          <div className={styles.rejectionBox} role="alert">
+            <AlertCircleIcon size={18} className={styles.rejectionIcon} />
+            <p className={styles.rejectionText}>
+              <strong>Lý do từ chối: </strong>
+              <span>{khachHang.lyDoTuChoi}</span>
+            </p>
+          </div>
+        )}
 
         <dl className={styles.infoGrid}>
           <div className={styles.infoItem}>
@@ -224,6 +287,22 @@ export default function ChiTietKhachHangPage() {
         isDeleting={isDeleting}
         onClose={closeDeleteModal}
         onConfirm={confirmDelete}
+      />
+
+      <DuyetKhachHangModal
+        khachHang={approveTarget}
+        isApproving={isApproving}
+        onClose={closeApproveModal}
+        onConfirm={confirmApprove}
+      />
+
+      <TuChoiKhachHangModal
+        khachHang={rejectedKhachHang}
+        isRejecting={isRejecting}
+        serverError={rejectFieldError}
+        onClearServerError={clearRejectFieldError}
+        onClose={closeRejectModal}
+        onConfirm={confirmReject}
       />
     </div>
   );

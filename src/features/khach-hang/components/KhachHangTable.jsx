@@ -1,5 +1,5 @@
 import { formatPhone } from '../../../utils/format';
-import { EditIcon } from './KhachHangIcons';
+import { AlertCircleIcon, EditIcon } from './KhachHangIcons';
 import styles from './KhachHangTable.module.css';
 
 export default function KhachHangTable({ items, isAdmin = false, onViewDetail, onEdit }) {
@@ -19,6 +19,7 @@ export default function KhachHangTable({ items, isAdmin = false, onViewDetail, o
         <tbody>
           {items.map((item) => {
             const isChoDuyet = item.laKhBan && item.trangThaiDuyet === 'CHO_DUYET';
+            const isTuChoi = item.laKhBan && item.trangThaiDuyet === 'TU_CHOI';
             return (
               <tr key={item.id}>
                 <td>
@@ -36,6 +37,12 @@ export default function KhachHangTable({ items, isAdmin = false, onViewDetail, o
                     {item.laKhMua && <span className={styles.roleBadge}>Khách mua</span>}
                     {item.laKhBan && <span className={styles.roleBadge}>Khách bán</span>}
                     {isChoDuyet && <span className={styles.pendingBadge}>Chờ duyệt</span>}
+                    {isTuChoi && (
+                      <span className={styles.rejectedBadge}>
+                        <AlertCircleIcon size={12} />
+                        <span>Bị từ chối</span>
+                      </span>
+                    )}
                   </div>
                 </td>
                 <td className={styles.phoneCell}>

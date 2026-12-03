@@ -41,10 +41,13 @@
 
 .headerActions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-12);
 }
 
+.approveButton,
+.rejectButton,
 .editButton,
 .deleteButton {
   display: inline-flex;
@@ -61,6 +64,28 @@
   transition:
     background-color 0.15s ease,
     border-color 0.15s ease;
+}
+
+.approveButton {
+  border: none;
+  background-color: var(--color-primary-600);
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+.approveButton:hover {
+  background-color: var(--color-primary-700);
+}
+
+.rejectButton {
+  border: 1px solid var(--color-danger-600);
+  background-color: var(--color-white);
+  color: var(--color-danger-600);
+  font-weight: 600;
+}
+
+.rejectButton:hover {
+  background-color: var(--color-primary-50);
 }
 
 .editButton {
@@ -108,9 +133,11 @@
 }
 
 .statusApproved,
-.statusPending {
+.statusPending,
+.statusRejected {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-4);
   padding: var(--space-4) var(--space-12);
   border-radius: var(--radius-full);
   font-size: var(--text-caption-size);
@@ -127,6 +154,37 @@
   background-color: var(--color-neutral-50);
   color: var(--color-warning-500);
   border: 1px solid var(--color-warning-500);
+}
+
+.statusRejected {
+  background-color: var(--color-danger-600);
+  color: var(--color-white);
+  border: 1px solid var(--color-danger-600);
+}
+
+.rejectionBox {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  margin-bottom: var(--space-20);
+  border: 1px solid var(--color-danger-600);
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary-50);
+  color: var(--color-danger-600);
+}
+
+.rejectionIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.rejectionText {
+  margin: 0;
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line-height);
+  color: var(--color-neutral-900);
+  word-break: break-word;
 }
 
 .infoGrid {
@@ -251,6 +309,8 @@
   color: var(--color-white);
 }
 
+.approveButton:focus-visible,
+.rejectButton:focus-visible,
 .editButton:focus-visible,
 .deleteButton:focus-visible,
 .navButton:focus-visible,

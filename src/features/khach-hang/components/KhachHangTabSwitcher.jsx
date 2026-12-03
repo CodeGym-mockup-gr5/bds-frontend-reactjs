@@ -8,6 +8,7 @@ export default function KhachHangTabSwitcher({ activeTab = 'list' }) {
         to="/admin/khach-hang"
         className={`${styles.tab} ${activeTab === 'list' ? styles.tabActive : ''}`}
         aria-current={activeTab === 'list' ? 'page' : undefined}
+        data-label="Danh sách"
       >
         Danh sách
       </Link>
@@ -15,6 +16,7 @@ export default function KhachHangTabSwitcher({ activeTab = 'list' }) {
         to="/admin/khach-hang/cho-duyet"
         className={`${styles.tab} ${activeTab === 'approval' ? styles.tabActive : ''}`}
         aria-current={activeTab === 'approval' ? 'page' : undefined}
+        data-label="Duyệt"
       >
         Duyệt
       </Link>
