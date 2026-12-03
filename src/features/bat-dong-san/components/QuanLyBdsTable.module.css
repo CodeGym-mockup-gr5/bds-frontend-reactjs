@@ -55,14 +55,23 @@
   white-space: nowrap;
 }
 
-.actionsCol {
-  width: 260px;
+.table th.actionsCol {
+  width: 300px;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .actions {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-8);
+  white-space: nowrap;
+}
+
+.actions button {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .footer {
