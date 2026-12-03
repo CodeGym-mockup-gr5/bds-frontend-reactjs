@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Pagination from '../../../components/Pagination';
 import scrollToTop from '../../../utils/scrollUtils';
@@ -9,6 +10,7 @@ import {
   GiaoDichError,
   GiaoDichLoading,
 } from '../components/GiaoDichListStates';
+import ThemGiaoDichModal from '../components/ThemGiaoDichModal';
 import XoaGiaoDichModal from '../components/XoaGiaoDichModal';
 import { GIAO_DICH_LIST_PATH, GIAO_DICH_PAGE_SIZE } from '../constants/giaoDichOptions';
 import useDanhSachGiaoDich from '../hooks/useDanhSachGiaoDich';
@@ -44,6 +46,13 @@ export default function DanhSachGiaoDichPage() {
 
   const { selectedGiaoDich, isDeleting, openDeleteModal, closeDeleteModal, confirmDelete } =
     useXoaGiaoDich();
+  const [isThemOpen, setIsThemOpen] = useState(false);
+
+  // The new transaction is the newest one, so it shows at the top of the first page.
+  const handleCreated = () => {
+    setIsThemOpen(false);
+    setPage(0);
+  };
 
   const handleSearch = () => {
     if (search()) {
@@ -108,13 +117,7 @@ export default function DanhSachGiaoDichPage() {
             Theo dõi các giao dịch mua bán do trung tâm môi giới thực hiện.
           </p>
         </div>
-        {/* SRS 5.8.1: the button opens the create form, which is built in 5.8.3. */}
-        <button
-          type="button"
-          className={styles.addButton}
-          disabled
-          title="Chức năng thêm giao dịch đang được phát triển"
-        >
+        <button type="button" className={styles.addButton} onClick={() => setIsThemOpen(true)}>
           <span aria-hidden="true">+</span>
           <span>Thêm giao dịch</span>
         </button>
@@ -136,6 +139,12 @@ export default function DanhSachGiaoDichPage() {
         isDeleting={isDeleting}
         onClose={closeDeleteModal}
         onConfirm={confirmDelete}
+      />
+
+      <ThemGiaoDichModal
+        isOpen={isThemOpen}
+        onClose={() => setIsThemOpen(false)}
+        onCreated={handleCreated}
       />
     </div>
   );
