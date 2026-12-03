@@ -19,6 +19,7 @@ import TinDangCuaToiPage from './features/bat-dong-san/pages/TinDangCuaToiPage';
 import HoTroPage from './features/ho-tro/pages/HoTroPage';
 import ChiTietKhachHangPage from './features/khach-hang/pages/ChiTietKhachHangPage';
 import DanhSachKhachHangPage from './features/khach-hang/pages/DanhSachKhachHangPage';
+import DuyetKhachHangPage from './features/khach-hang/pages/DuyetKhachHangPage';
 import SuaKhachHangPage from './features/khach-hang/pages/SuaKhachHangPage';
 import ThemKhachHangPage from './features/khach-hang/pages/ThemKhachHangPage';
 import DanhSachNhanVienPage from './features/nhan-vien/pages/DanhSachNhanVienPage';
@@ -147,6 +148,16 @@ const router = createBrowserRouter([
                 path: 'them-moi',
                 element: <ThemKhachHangPage />,
                 handle: { breadcrumb: ['Khách hàng', 'Thêm mới'] },
+              },
+              {
+                element: <RoleRoute allowedRoles={[ROLES.ADMIN]} />,
+                children: [
+                  {
+                    path: 'cho-duyet',
+                    element: <DuyetKhachHangPage />,
+                    handle: { breadcrumb: ['Khách hàng', 'Chờ duyệt'] },
+                  },
+                ],
               },
               {
                 path: ':id',

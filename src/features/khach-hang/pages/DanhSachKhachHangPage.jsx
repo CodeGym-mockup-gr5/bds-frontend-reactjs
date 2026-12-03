@@ -11,6 +11,7 @@ import {
   KhachHangLoading,
 } from '../components/KhachHangListStates';
 import KhachHangPagination from '../components/KhachHangPagination';
+import KhachHangTabSwitcher from '../components/KhachHangTabSwitcher';
 import KhachHangTable from '../components/KhachHangTable';
 import useDanhSachKhachHang from '../hooks/useDanhSachKhachHang';
 import styles from './DanhSachKhachHangPage.module.css';
@@ -103,6 +104,7 @@ export default function DanhSachKhachHangPage() {
     <div className={styles.page}>
       <div className={styles.header}>
         <h1 className={styles.title}>Quản lý khách hàng</h1>
+        {isAdmin && <KhachHangTabSwitcher activeTab="list" />}
       </div>
 
       <KhachHangFilterCard

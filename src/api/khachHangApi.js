@@ -45,6 +45,21 @@ export async function deleteKhachHang(id) {
   return response.data;
 }
 
+export async function getDanhSachKhachHangChoDuyet(params = {}) {
+  const cleanParams = Object.fromEntries(
+    Object.entries(params).filter(
+      ([, value]) => value !== '' && value !== null && value !== undefined,
+    ),
+  );
+  const response = await axiosClient.get('/khach-hang/cho-duyet', { params: cleanParams });
+  return response.data;
+}
+
+export async function duyetKhachHang(id) {
+  const response = await axiosClient.put(`/khach-hang/${id}/duyet`);
+  return response.data;
+}
+
 export default {
   getProfileKhachHang,
   updateProfileKhachHang,
@@ -54,4 +69,6 @@ export default {
   createKhachHang,
   updateKhachHang,
   deleteKhachHang,
+  getDanhSachKhachHangChoDuyet,
+  duyetKhachHang,
 };

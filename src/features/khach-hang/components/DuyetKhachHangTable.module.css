@@ -1,0 +1,120 @@
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line-height);
+}
+
+.table th {
+  text-align: left;
+  padding: var(--space-12) var(--space-16);
+  border-bottom: 1px solid var(--color-neutral-200);
+  color: var(--color-neutral-600);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: var(--space-16);
+  border-bottom: 1px solid var(--color-neutral-100);
+  color: var(--color-neutral-900);
+  vertical-align: middle;
+}
+
+.table tbody tr:hover {
+  background-color: var(--color-neutral-50);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.codeLink,
+.nameLink {
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: var(--text-body-size);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.codeLink {
+  color: var(--color-primary-600);
+  white-space: nowrap;
+}
+
+.nameLink {
+  color: var(--color-neutral-900);
+  min-width: 160px;
+}
+
+.codeLink:hover,
+.nameLink:hover {
+  color: var(--color-primary-700);
+  text-decoration: underline;
+}
+
+.cccdCell,
+.phoneCell {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.emailCell {
+  color: var(--color-neutral-600);
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actionsHeader {
+  text-align: right;
+}
+
+.actionsCell {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.approveButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-height: 40px;
+  padding: 0 var(--space-20);
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-600);
+  color: var(--color-white);
+  font-family: inherit;
+  font-size: var(--text-body-size);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.approveButton:hover {
+  background-color: var(--color-primary-700);
+}
+
+.approveButton:active {
+  background-color: var(--color-primary-800);
+}
+
+.codeLink:focus-visible,
+.nameLink:focus-visible,
+.approveButton:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+}
