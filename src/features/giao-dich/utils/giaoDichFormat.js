@@ -12,5 +12,5 @@ export function formatTyLeHoaHong(value) {
 
 export function formatMaVaTen(ma, ten) {
   const parts = [ma, ten].filter((part) => typeof part === 'string' && part.trim());
-  return parts.length ? parts.join(' – ') : EMPTY_VALUE;
+  return parts.length ? parts.join(' · ') : EMPTY_VALUE;
 }

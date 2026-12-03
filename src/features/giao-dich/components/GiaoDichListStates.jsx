@@ -24,14 +24,14 @@ export function GiaoDichLoading() {
   );
 }
 
-export function GiaoDichEmptySearch({ tuKhoa, onClear }) {
+export function GiaoDichEmptySearch({ onClear }) {
   return (
     <div className={styles.stateContainer} role="status">
       <SearchXIcon className={styles.mutedIcon} size={48} />
       <p className={styles.title}>Không tìm thấy thông tin.</p>
-      <p className={styles.description}>{`Không có giao dịch nào khớp từ khóa “${tuKhoa}”.`}</p>
+      <p className={styles.description}>Không có giao dịch nào khớp với bộ lọc hiện tại.</p>
       <button type="button" className={styles.secondaryButton} onClick={onClear}>
-        Xóa từ khóa
+        Đặt lại bộ lọc
       </button>
     </div>
   );
@@ -52,7 +52,7 @@ export function GiaoDichError({ onRetry }) {
       <AlertIcon className={styles.errorIcon} size={48} />
       <p className={styles.title}>Không tải được danh sách giao dịch</p>
       <p className={styles.description}>
-        Đã có lỗi kết nối hoặc máy chủ. Từ khóa của bạn vẫn được giữ nguyên.
+        Đã có lỗi kết nối hoặc máy chủ. Bộ lọc của bạn vẫn được giữ nguyên.
       </p>
       <button type="button" className={styles.primaryButton} onClick={onRetry}>
         Thử lại

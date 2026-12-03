@@ -30,7 +30,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-8);
-  height: 40px;
+  height: var(--space-40);
   padding: 0 var(--space-20);
   background-color: var(--color-primary-600);
   color: var(--color-white);
@@ -81,8 +81,17 @@
   color: var(--color-neutral-600);
 }
 
-.pagination {
+.footer {
   display: flex;
-  justify-content: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
   margin-top: var(--space-16);
+}
+
+.footerText {
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line-height);
+  color: var(--color-neutral-600);
 }

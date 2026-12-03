@@ -1,6 +1,6 @@
 import Pagination from '../../../components/Pagination';
 import scrollToTop from '../../../utils/scrollUtils';
-import GiaoDichSearchCard from '../components/GiaoDichSearchCard';
+import GiaoDichFilterCard from '../components/GiaoDichFilterCard';
 import GiaoDichTable from '../components/GiaoDichTable';
 import {
   GiaoDichEmptyData,
@@ -9,17 +9,25 @@ import {
   GiaoDichLoading,
 } from '../components/GiaoDichListStates';
 import XoaGiaoDichModal from '../components/XoaGiaoDichModal';
+import { GIAO_DICH_PAGE_SIZE } from '../constants/giaoDichOptions';
 import useDanhSachGiaoDich from '../hooks/useDanhSachGiaoDich';
 import useXoaGiaoDich from '../hooks/useXoaGiaoDich';
 import styles from './DanhSachGiaoDichPage.module.css';
 
+function formatHienThi(page, count, totalElements) {
+  const from = page * GIAO_DICH_PAGE_SIZE + 1;
+  const to = page * GIAO_DICH_PAGE_SIZE + count;
+  return `Hiển thị ${from}–${to} trên ${totalElements} giao dịch`;
+}
+
 export default function DanhSachGiaoDichPage() {
   const {
-    draftTuKhoa,
-    setDraftTuKhoa,
-    tuKhoa,
+    draftFilter,
+    changeFilter,
+    khoangNgayError,
+    hasFilter,
     search,
-    clearSearch,
+    resetFilter,
     page,
     setPage,
     items,
@@ -35,9 +43,10 @@ export default function DanhSachGiaoDichPage() {
   const { selectedGiaoDich, isDeleting, openDeleteModal, closeDeleteModal, confirmDelete } =
     useXoaGiaoDich();
 
-  const handleSearch = (e) => {
-    search(e);
-    scrollToTop();
+  const handleSearch = () => {
+    if (search()) {
+      scrollToTop();
+    }
   };
 
   const handlePageChange = (newPage) => {
@@ -50,36 +59,36 @@ export default function DanhSachGiaoDichPage() {
       return <GiaoDichError onRetry={() => refetch()} />;
     }
 
-    if (isPending || isPlaceholderData) {
+    // Skeleton only on the first load; later pages keep the previous rows dimmed to avoid layout shift.
+    if (isPending) {
       return <GiaoDichLoading />;
     }
 
     if (totalElements === 0) {
-      return tuKhoa ? (
-        <GiaoDichEmptySearch tuKhoa={tuKhoa} onClear={clearSearch} />
-      ) : (
-        <GiaoDichEmptyData />
-      );
+      return hasFilter ? <GiaoDichEmptySearch onClear={resetFilter} /> : <GiaoDichEmptyData />;
     }
 
     return (
       <>
         <div className={styles.cardHeader}>
           <h2 className={styles.cardTitle}>{`${totalElements} giao dịch`}</h2>
-          <span className={styles.cardCount}>Mới nhất trước</span>
+          <span className={styles.cardCount}>Sắp xếp: Ngày giao dịch mới nhất</span>
         </div>
-        {/* SRS 5.8.2: the detail page is added in the next part, so Chi tiết stays disabled here. */}
-        <GiaoDichTable items={items} onDelete={openDeleteModal} />
-        {totalPages > 1 && (
-          <div className={styles.pagination}>
+        {/* SRS 5.8.2: the detail page is added in the next part, so the view button stays disabled here. */}
+        <GiaoDichTable items={items} onDelete={openDeleteModal} isUpdating={isPlaceholderData} />
+        <div className={styles.footer}>
+          <span className={styles.footerText}>
+            {formatHienThi(page, items.length, totalElements)}
+          </span>
+          {totalPages > 1 && (
             <Pagination
               page={page + 1}
               totalPages={totalPages}
               onChange={handlePageChange}
               disabled={isFetching}
             />
-          </div>
-        )}
+          )}
+        </div>
       </>
     );
   };
@@ -93,7 +102,7 @@ export default function DanhSachGiaoDichPage() {
             Theo dõi các giao dịch mua bán do trung tâm môi giới thực hiện.
           </p>
         </div>
-        {/* SRS 5.8.1: the Thêm button opens the create form, which is built in 5.8.3. */}
+        {/* SRS 5.8.1: the button opens the create form, which is built in 5.8.3. */}
         <button
           type="button"
           className={styles.addButton}
@@ -101,14 +110,16 @@ export default function DanhSachGiaoDichPage() {
           title="Chức năng thêm giao dịch đang được phát triển"
         >
           <span aria-hidden="true">+</span>
-          <span>Thêm</span>
+          <span>Thêm giao dịch</span>
         </button>
       </div>
 
-      <GiaoDichSearchCard
-        value={draftTuKhoa}
-        onChange={setDraftTuKhoa}
+      <GiaoDichFilterCard
+        filter={draftFilter}
+        khoangNgayError={khoangNgayError}
+        onChange={changeFilter}
         onSubmit={handleSearch}
+        onReset={resetFilter}
         disabled={isFetching && !isPlaceholderData}
       />
 

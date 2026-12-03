@@ -1,6 +1,17 @@
+/*
+ * overflow-x: auto turns the wrapper into the scroll container, so a sticky header would stick to
+ * the wrapper instead of the page. The wrapper scrolls both ways inside a fixed height instead,
+ * which keeps the header visible while scrolling 20 rows.
+ */
 .tableWrapper {
   width: 100%;
-  overflow-x: auto;
+  max-height: 70vh;
+  overflow: auto;
+}
+
+.updating {
+  opacity: 0.6;
+  transition: opacity 0.15s ease;
 }
 
 .table {
@@ -12,6 +23,10 @@
 }
 
 .th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: var(--color-white);
   padding: var(--space-12) var(--space-16);
   font-size: var(--text-label-size);
   font-weight: var(--text-label-weight);
@@ -32,10 +47,6 @@
   background-color: var(--color-neutral-50);
 }
 
-.right {
-  text-align: right;
-}
-
 .codeCell {
   color: var(--color-primary-600);
   font-weight: 600;
@@ -44,13 +55,54 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: var(--space-8);
+  gap: var(--space-4);
 }
 
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-32);
+  height: var(--space-32);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--color-neutral-600);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.iconButton:hover:not(:disabled) {
+  background-color: var(--color-neutral-100);
+  color: var(--color-neutral-900);
+}
+
+.iconButton.danger:hover:not(:disabled) {
+  color: var(--color-danger-600);
+}
+
+.iconButton:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+}
+
+.iconButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Customer names stay in body text colour like the Figma frame; property codes use the brand colour. */
 .link {
-  color: var(--color-primary-600);
+  color: var(--color-neutral-900);
   text-decoration: none;
-  font-weight: 500;
+}
+
+.codeLink {
+  color: var(--color-primary-600);
+  font-weight: 600;
 }
 
 .link:hover {

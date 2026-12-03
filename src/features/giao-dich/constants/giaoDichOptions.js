@@ -11,4 +11,18 @@ export const TINH_TRANG_GIAO_DICH = {
   THAT_BAI: { label: 'Thất bại', tone: 'danger' },
 };
 
+export const TINH_TRANG_FILTER_OPTIONS = [
+  { value: '', label: 'Tất cả tình trạng' },
+  ...Object.entries(TINH_TRANG_GIAO_DICH).map(([value, { label }]) => ({ value, label })),
+];
+
+export const EMPTY_FILTER = {
+  tuKhoa: '',
+  tinhTrang: '',
+  tuNgay: '',
+  denNgay: '',
+};
+
+export const MSG_KHOANG_NGAY = 'Đến ngày phải bằng hoặc sau Từ ngày';
+
 export const EMPTY_VALUE = '-';

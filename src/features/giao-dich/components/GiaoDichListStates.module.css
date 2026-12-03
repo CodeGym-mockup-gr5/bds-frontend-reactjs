@@ -38,7 +38,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-8);
-  height: 40px;
+  height: var(--space-40);
   padding: 0 var(--space-24);
   border-radius: var(--radius-full);
   font-size: var(--text-body-size);
@@ -86,7 +86,7 @@
 
 .skeletonTitle {
   width: 160px;
-  height: 20px;
+  height: var(--space-20);
   background-color: var(--color-neutral-200);
   border-radius: var(--radius-sm);
   margin-bottom: var(--space-24);
@@ -103,7 +103,7 @@
 }
 
 .skeletonBar {
-  height: 16px;
+  height: var(--space-16);
   background-color: var(--color-neutral-200);
   border-radius: var(--radius-sm);
 }
