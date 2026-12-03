@@ -6,14 +6,21 @@ import DuyetKhachHangModal from '../components/DuyetKhachHangModal';
 import {
   AlertCircleIcon,
   ArrowLeftIcon,
+  ArrowRightIcon,
   CheckIcon,
+  DocumentSearchIcon,
   EditIcon,
+  HomeIcon,
   TrashIcon,
   XIcon,
 } from '../components/KhachHangIcons';
 import { KhachHangError, KhachHangLoading } from '../components/KhachHangListStates';
 import TuChoiKhachHangModal from '../components/TuChoiKhachHangModal';
 import XoaKhachHangModal from '../components/XoaKhachHangModal';
+import {
+  useBatDongSanKhachHangSummary,
+  useNhuCauKhachHangSummary,
+} from '../hooks/useBatDongSanKhachHang';
 import useChiTietKhachHang from '../hooks/useChiTietKhachHang';
 import useDuyetKhachHang from '../hooks/useDuyetKhachHang';
 import useXoaKhachHang from '../hooks/useXoaKhachHang';
@@ -32,6 +39,8 @@ export default function ChiTietKhachHangPage() {
   const isAdmin = hasRole([ROLES.ADMIN]);
 
   const { khachHang, isPending, isError, refetch } = useChiTietKhachHang(id);
+  const { thongKe: bdsSummary } = useBatDongSanKhachHangSummary(khachHang?.id);
+  const { totalNhuCau } = useNhuCauKhachHangSummary(khachHang?.id);
   const { selectedKhachHang, isDeleting, openDeleteModal, closeDeleteModal, confirmDelete } =
     useXoaKhachHang({
       onDeleted: () => navigate('/admin/khach-hang', { replace: true }),
@@ -78,6 +87,14 @@ export default function ChiTietKhachHangPage() {
   const maKh = khachHang.maKh || `KH${String(khachHang.id).padStart(3, '0')}`;
   const isChoDuyet = khachHang.laKhBan && khachHang.trangThaiDuyet === 'CHO_DUYET';
   const isTuChoi = khachHang.laKhBan && khachHang.trangThaiDuyet === 'TU_CHOI';
+  const demandCountUnit = isAdmin ? 'nhu cầu' : 'nhu cầu đã duyệt';
+  const nhuCauSummaryText =
+    totalNhuCau !== null
+      ? `Xem và quản lý các nhu cầu mua bất động sản của khách hàng này (${totalNhuCau} ${demandCountUnit}).`
+      : 'Xem và quản lý các nhu cầu mua bất động sản của khách hàng này.';
+  const bdsSummaryText = bdsSummary
+    ? `Xem và quản lý danh sách tin đăng bất động sản thuộc sở hữu của khách hàng này (${bdsSummary.tatCa} BĐS).`
+    : 'Xem và quản lý danh sách tin đăng bất động sản thuộc sở hữu của khách hàng này.';
 
   const renderStatusBadge = () => {
     if (!khachHang.laKhBan) return null;
@@ -231,6 +248,36 @@ export default function ChiTietKhachHangPage() {
           </div>
         </dl>
       </section>
+
+      <div className={styles.navGrid}>
+        <section className={styles.navCard} aria-labelledby="section-customer-demands">
+          <div className={styles.navIconBox}>
+            <DocumentSearchIcon size={20} />
+          </div>
+          <h2 id="section-customer-demands" className={styles.navTitle}>
+            {`Nhu cầu của ${maKh}`}
+          </h2>
+          <p className={styles.navDesc}>{nhuCauSummaryText}</p>
+          <Link to={`/admin/khach-hang/${khachHang.id}/nhu-cau`} className={styles.navButton}>
+            <span>Xem danh sách nhu cầu</span>
+            <ArrowRightIcon size={16} />
+          </Link>
+        </section>
+
+        <section className={styles.navCard} aria-labelledby="section-customer-bds">
+          <div className={styles.navIconBox}>
+            <HomeIcon size={20} />
+          </div>
+          <h2 id="section-customer-bds" className={styles.navTitle}>
+            {`Bất động sản của ${maKh}`}
+          </h2>
+          <p className={styles.navDesc}>{bdsSummaryText}</p>
+          <Link to={`/admin/khach-hang/${khachHang.id}/bat-dong-san`} className={styles.navButton}>
+            <span>Xem danh sách bất động sản</span>
+            <ArrowRightIcon size={16} />
+          </Link>
+        </section>
+      </div>
 
       <XoaKhachHangModal
         khachHang={selectedKhachHang}

@@ -1,0 +1,140 @@
+.sortSelect {
+  height: 36px;
+  padding: 0 var(--space-12);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-full);
+  background-color: var(--color-white);
+  color: var(--color-neutral-900);
+  font-family: inherit;
+  font-size: var(--text-caption-size);
+  font-weight: var(--text-label-weight);
+  cursor: pointer;
+}
+
+.alignRight {
+  text-align: right;
+}
+
+.codeCell {
+  color: var(--color-primary-600);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.khLink {
+  display: block;
+  color: var(--color-neutral-900);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.khLink:hover {
+  color: var(--color-primary-600);
+  text-decoration: underline;
+}
+
+.khCode {
+  display: block;
+  margin-top: var(--space-4);
+  font-size: var(--text-caption-size);
+  color: var(--color-neutral-600);
+}
+
+.nowrapCell {
+  white-space: nowrap;
+}
+
+.numericCell {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.priceCell {
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--color-primary-600);
+  font-variant-numeric: tabular-nums;
+}
+
+.noteCell {
+  max-width: 180px;
+  color: var(--color-neutral-600);
+}
+
+.scoreCell {
+  min-width: 260px;
+}
+
+.scoreBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-50);
+  color: var(--color-primary-600);
+  font-size: var(--text-caption-size);
+  font-weight: 700;
+}
+
+.scoreHigh {
+  background-color: var(--color-neutral-50);
+  color: var(--color-success-600);
+  border: 1px solid var(--color-neutral-200);
+}
+
+.reasonList {
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.reasonItem {
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line-height);
+  color: var(--color-neutral-600);
+}
+
+.reasonMetric {
+  font-weight: 600;
+  color: var(--color-neutral-900);
+}
+
+.stateActions {
+  margin-top: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-12);
+}
+
+.primaryStateButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 var(--space-20);
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-600);
+  color: var(--color-white);
+  font-family: inherit;
+  font-size: var(--text-body-size);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.primaryStateButton:hover {
+  background-color: var(--color-primary-700);
+}
+
+.primaryStateButton:focus-visible,
+.sortSelect:focus-visible,
+.khLink:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+}

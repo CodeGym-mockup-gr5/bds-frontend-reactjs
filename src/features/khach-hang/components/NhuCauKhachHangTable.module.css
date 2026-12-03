@@ -1,0 +1,38 @@
+.alignRight {
+  text-align: right;
+}
+
+.codeCell {
+  color: var(--color-primary-600);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nowrapCell {
+  white-space: nowrap;
+}
+
+.numericCell {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.priceCell {
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--color-primary-600);
+  font-variant-numeric: tabular-nums;
+}
+
+.noteCell {
+  max-width: 220px;
+  color: var(--color-neutral-600);
+}
+
+.rejectReason {
+  margin: var(--space-4) 0 0;
+  max-width: 220px;
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line-height);
+  color: var(--color-danger-600);
+}

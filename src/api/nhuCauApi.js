@@ -1,7 +1,15 @@
 import axiosClient from './axiosClient';
+import { cleanParams } from '../utils/queryParams';
 
 export async function getNhuCauCuaToi(params) {
   const response = await axiosClient.get('/khach-hang/me/nhu-cau', { params });
+  return response.data;
+}
+
+export async function getNhuCauCuaKhachHang(khachHangId, params = {}) {
+  const response = await axiosClient.get(`/khach-hang/${khachHangId}/nhu-cau`, {
+    params: cleanParams(params),
+  });
   return response.data;
 }
 
@@ -27,6 +35,7 @@ export async function tuChoiNhuCau(id, lyDo) {
 
 export default {
   getNhuCauCuaToi,
+  getNhuCauCuaKhachHang,
   getDanhSachNhuCau,
   getThongKeTrangThaiNhuCau,
   duyetNhuCau,

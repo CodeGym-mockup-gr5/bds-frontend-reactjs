@@ -61,7 +61,9 @@
   font-size: var(--text-body-size);
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .approveButton {
@@ -251,6 +253,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-12);
+  height: 100%;
 }
 
 .navIconBox {
@@ -274,6 +277,7 @@
 
 .navDesc {
   margin: 0;
+  flex: 1;
   font-size: var(--text-body-size);
   line-height: var(--text-body-line-height);
   color: var(--color-neutral-600);
@@ -286,13 +290,18 @@
   gap: var(--space-8);
   min-height: 40px;
   padding: 0 var(--space-16);
+  border: 0;
   border-radius: var(--radius-full);
   background-color: var(--color-primary-50);
   color: var(--color-primary-600);
+  font-family: inherit;
   font-size: var(--text-body-size);
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .navButton:hover {

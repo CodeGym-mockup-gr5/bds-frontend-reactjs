@@ -19,9 +19,12 @@ import QuanLyBatDongSanPage from './features/bat-dong-san/pages/QuanLyBatDongSan
 import TinDangCuaToiPage from './features/bat-dong-san/pages/TinDangCuaToiPage';
 import DanhSachGiaoDichPage from './features/giao-dich/pages/DanhSachGiaoDichPage';
 import HoTroPage from './features/ho-tro/pages/HoTroPage';
+import BatDongSanKhachHangPage from './features/khach-hang/pages/BatDongSanKhachHangPage';
 import ChiTietKhachHangPage from './features/khach-hang/pages/ChiTietKhachHangPage';
 import DanhSachKhachHangPage from './features/khach-hang/pages/DanhSachKhachHangPage';
 import DuyetKhachHangPage from './features/khach-hang/pages/DuyetKhachHangPage';
+import NhuCauKhachHangPage from './features/khach-hang/pages/NhuCauKhachHangPage';
+import NhuCauPhuHopBdsPage from './features/khach-hang/pages/NhuCauPhuHopBdsPage';
 import SuaKhachHangPage from './features/khach-hang/pages/SuaKhachHangPage';
 import ThemKhachHangPage from './features/khach-hang/pages/ThemKhachHangPage';
 import DanhSachNhanVienPage from './features/nhan-vien/pages/DanhSachNhanVienPage';
@@ -187,6 +190,21 @@ const router = createBrowserRouter([
                 path: ':id',
                 element: <ChiTietKhachHangPage />,
                 handle: { breadcrumb: ['Khách hàng', 'Chi tiết'] },
+              },
+              {
+                path: ':id/nhu-cau',
+                element: <NhuCauKhachHangPage />,
+                handle: { breadcrumb: ['Khách hàng', 'Nhu cầu'] },
+              },
+              {
+                path: ':id/bat-dong-san',
+                element: <BatDongSanKhachHangPage />,
+                handle: { breadcrumb: ['Khách hàng', 'Bất động sản'] },
+              },
+              {
+                path: ':id/bat-dong-san/:batDongSanId/nhu-cau-phu-hop',
+                element: <NhuCauPhuHopBdsPage />,
+                handle: { breadcrumb: ['Khách hàng', 'Bất động sản', 'Nhu cầu phù hợp'] },
               },
               {
                 element: <RoleRoute allowedRoles={[ROLES.ADMIN]} />,
