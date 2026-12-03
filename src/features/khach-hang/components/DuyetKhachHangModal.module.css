@@ -1,0 +1,115 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.description {
+  margin: 0;
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line-height);
+  color: var(--color-neutral-600);
+}
+
+.summaryList {
+  margin: 0;
+  padding: var(--space-16);
+  background-color: var(--color-neutral-50);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.summaryRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+
+.summaryLabel {
+  font-size: var(--text-label-size);
+  color: var(--color-neutral-600);
+  white-space: nowrap;
+}
+
+.summaryValue {
+  margin: 0;
+  font-size: var(--text-body-size);
+  font-weight: 600;
+  color: var(--color-neutral-900);
+  text-align: right;
+  word-break: break-word;
+}
+
+.codeValue {
+  color: var(--color-primary-700);
+}
+
+.tabularValue {
+  font-variant-numeric: tabular-nums;
+}
+
+.noteText {
+  margin: 0;
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line-height);
+  color: var(--color-neutral-600);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.cancelButton,
+.confirmButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-height: var(--space-40);
+  padding: 0 var(--space-20);
+  border-radius: var(--radius-full);
+  font-family: var(--font-family-base);
+  font-size: var(--text-label-size);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.cancelButton {
+  border: 1px solid var(--color-neutral-200);
+  background-color: transparent;
+  color: var(--color-neutral-900);
+  font-weight: 500;
+}
+
+.cancelButton:hover:not(:disabled) {
+  background-color: var(--color-neutral-100);
+}
+
+.confirmButton {
+  border: none;
+  background-color: var(--color-primary-600);
+  color: var(--color-white);
+}
+
+.confirmButton:hover:not(:disabled) {
+  background-color: var(--color-primary-700);
+}
+
+.cancelButton:focus-visible,
+.confirmButton:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+}
+
+.cancelButton:disabled,
+.confirmButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
