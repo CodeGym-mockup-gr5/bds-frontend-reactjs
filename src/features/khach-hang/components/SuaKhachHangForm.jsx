@@ -1,5 +1,7 @@
 import { useId } from 'react';
 import useSuaKhachHangForm from '../hooks/useSuaKhachHangForm';
+import KhachHangFormField from './KhachHangFormField';
+import XoaCccdConfirmModal from './XoaCccdConfirmModal';
 import { AlertCircleIcon, CheckIcon, LockIcon } from './KhachHangIcons';
 import styles from './SuaKhachHangForm.module.css';
 
@@ -29,81 +31,20 @@ function LockedField({ label, value }) {
   );
 }
 
-function FormInputField({
-  label,
-  name,
-  type = 'text',
-  value,
-  placeholder = '',
-  required = false,
-  maxLength = undefined,
-  disabled = false,
-  error = '',
-  showErrorIcon = true,
-  fullWidth = false,
-  onChange,
-  onBlur,
-}) {
-  const fieldId = useId();
-  const errorId = `${fieldId}-error`;
-  const hasError = Boolean(error);
-
-  return (
-    <div className={`${styles.field} ${fullWidth ? styles.colFull : ''}`}>
-      <label htmlFor={fieldId} className={styles.labelBlock}>
-        <span className={styles.labelRow}>
-          <span className={styles.labelText}>
-            {label}
-            {required && (
-              <span className={styles.requiredMark} aria-hidden="true">
-                {' *'}
-              </span>
-            )}
-          </span>
-          {hasError && (
-            <span id={errorId} className={styles.errorCaption} role="alert">
-              {error}
-            </span>
-          )}
-        </span>
-        <span className={styles.inputWrapper}>
-          <input
-            id={fieldId}
-            name={name}
-            type={type}
-            value={value}
-            placeholder={placeholder}
-            maxLength={maxLength}
-            disabled={disabled}
-            aria-invalid={hasError}
-            aria-describedby={hasError ? errorId : undefined}
-            onChange={(event) => onChange(name, event.target.value)}
-            onBlur={(event) => onBlur(name, event.target.value)}
-            className={`${styles.input} ${hasError ? styles.inputError : ''} ${
-              hasError && showErrorIcon ? styles.inputWithIcon : ''
-            }`}
-          />
-          {hasError && showErrorIcon && (
-            <span className={styles.inputErrorIcon} aria-hidden="true">
-              <AlertCircleIcon size={16} />
-            </span>
-          )}
-        </span>
-      </label>
-    </div>
-  );
-}
-
 export default function SuaKhachHangForm({ khachHang, onSuccess }) {
   const {
     values,
     errors,
     generalError,
     hasAccount,
+    isCccdRequired,
+    isConfirmXoaCccdOpen,
     isSubmitting,
     handleFieldChange,
     handleFieldBlur,
     handleSubmit,
+    handleConfirmXoaCccd,
+    handleCancelXoaCccd,
   } = useSuaKhachHangForm({ khachHang, onSuccess });
 
   const namId = useId();
@@ -122,14 +63,11 @@ export default function SuaKhachHangForm({ khachHang, onSuccess }) {
       )}
 
       <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Thông tin định danh (Không thể chỉnh sửa)</h2>
+        <h2 className={styles.sectionTitle}>Mã khách hàng (Không thể chỉnh sửa)</h2>
         <div className={styles.grid2Col}>
           <LockedField label="Mã khách hàng" value={khachHang?.maKh} />
-          <LockedField label="Số CCCD" value={khachHang?.soCccd} />
         </div>
-        <p className={styles.helperText}>
-          Mã khách hàng và Số CCCD được cố định, không thể chỉnh sửa.
-        </p>
+        <p className={styles.helperText}>Mã khách hàng do hệ thống cấp, không thể chỉnh sửa.</p>
       </section>
 
       <hr className={styles.separator} />
@@ -137,7 +75,7 @@ export default function SuaKhachHangForm({ khachHang, onSuccess }) {
       <section className={styles.section}>
         <h2 className={styles.sectionTitle}>Thông tin cá nhân & liên hệ</h2>
         <div className={styles.grid2Col}>
-          <FormInputField
+          <KhachHangFormField
             label="Họ và tên"
             name="hoTen"
             value={values.hoTen}
@@ -150,7 +88,7 @@ export default function SuaKhachHangForm({ khachHang, onSuccess }) {
             onBlur={handleFieldBlur}
           />
 
-          <FormInputField
+          <KhachHangFormField
             label="Ngày sinh"
             name="ngaySinh"
             type="date"
@@ -196,7 +134,7 @@ export default function SuaKhachHangForm({ khachHang, onSuccess }) {
             </div>
           </div>
 
-          <FormInputField
+          <KhachHangFormField
             label="Số điện thoại"
             name="soDienThoai"
             type="tel"
@@ -209,7 +147,7 @@ export default function SuaKhachHangForm({ khachHang, onSuccess }) {
             onBlur={handleFieldBlur}
           />
 
-          <FormInputField
+          <KhachHangFormField
             label="Email"
             name="email"
             type="email"
@@ -223,7 +161,21 @@ export default function SuaKhachHangForm({ khachHang, onSuccess }) {
             onBlur={handleFieldBlur}
           />
 
-          <FormInputField
+          <KhachHangFormField
+            label="Số CCCD"
+            name="soCccd"
+            value={values.soCccd}
+            placeholder="VD: 048095001234"
+            maxLength={12}
+            required={isCccdRequired}
+            disabled={isSubmitting}
+            error={errors.soCccd}
+            helperText="Khách bán bắt buộc có CCCD. Khách chỉ mua để trống sẽ xóa CCCD."
+            onChange={handleFieldChange}
+            onBlur={handleFieldBlur}
+          />
+
+          <KhachHangFormField
             label="Địa chỉ"
             name="diaChi"
             value={values.diaChi}
@@ -302,6 +254,13 @@ export default function SuaKhachHangForm({ khachHang, onSuccess }) {
           <span>{isSubmitting ? 'Đang lưu...' : 'Lưu thay đổi'}</span>
         </button>
       </div>
+
+      <XoaCccdConfirmModal
+        isOpen={isConfirmXoaCccdOpen}
+        soCccd={khachHang?.soCccd}
+        onCancel={handleCancelXoaCccd}
+        onConfirm={handleConfirmXoaCccd}
+      />
     </form>
   );
 }

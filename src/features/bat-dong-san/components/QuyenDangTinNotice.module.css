@@ -32,6 +32,7 @@
 }
 
 .title {
+  overflow-wrap: anywhere;
   font-size: var(--text-body-lg-size);
   line-height: var(--text-body-lg-line-height);
   font-weight: var(--text-h3-weight);
@@ -59,10 +60,10 @@
 }
 
 .actionButton {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  text-decoration: none;
   min-height: var(--space-40);
   padding: 0 var(--space-20);
   border: 1px solid var(--color-primary-600);
@@ -72,7 +73,6 @@
   font-family: inherit;
   font-size: var(--text-body-size);
   font-weight: var(--text-label-weight);
-  text-decoration: none;
   cursor: pointer;
   transition: background-color 0.2s ease;
 }

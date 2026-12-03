@@ -4,6 +4,7 @@
   font-size: var(--text-body-size);
   line-height: var(--text-body-line-height);
   color: var(--color-neutral-900);
+  overflow-wrap: anywhere;
 }
 
 .actions {
@@ -74,4 +75,12 @@
 .confirmButton:disabled {
   background-color: var(--color-primary-disabled);
   cursor: not-allowed;
+}
+
+.note {
+  margin: var(--space-8) 0 0;
+  font-family: var(--font-family-base);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line-height);
+  color: var(--color-neutral-600);
 }

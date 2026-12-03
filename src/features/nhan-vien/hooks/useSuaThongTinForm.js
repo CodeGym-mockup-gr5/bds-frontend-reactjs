@@ -1,41 +1,66 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   buildProfileFormValues,
-  canEditKhachHangHoTen,
-  canEditKhachHangIdentity,
+  canEditKhachHangDinhDanh,
   getEditableFields,
   validateAllProfileFields,
   validateProfileField,
 } from '../utils/profileValidation';
 
-function hasChangedAnyResubmitField(values, profile) {
-  const hoTenChanged = values.hoTen.trim() !== String(profile?.hoTen || '').trim();
-  const phoneChanged = values.soDienThoai.trim() !== String(profile?.soDienThoai || '').trim();
-  const emailChanged =
-    values.email.trim().toLowerCase() !==
-    String(profile?.email || '')
-      .trim()
-      .toLowerCase();
-  const cccdChanged = values.soCccd.trim() !== String(profile?.soCccd || '').trim();
-  return hoTenChanged || phoneChanged || emailChanged || cccdChanged;
+function buildKhachHangPayload(values, profile, canEditDinhDanh) {
+  const source = canEditDinhDanh ? values : profile;
+  const soCccd = String(source?.soCccd || '').trim();
+  return {
+    hoTen: values.hoTen.trim(),
+    ngaySinh: values.ngaySinh || null,
+    gioiTinh: values.gioiTinh || null,
+    diaChi: values.diaChi.trim() || null,
+    soDienThoai: String(source?.soDienThoai || '').trim(),
+    email: String(source?.email || '').trim() || null,
+    soCccd: soCccd || null,
+  };
+}
+
+function hasUnsavedChanges(values, initialValues) {
+  return Object.keys(initialValues).some(
+    (key) => String(values[key] ?? '').trim() !== String(initialValues[key] ?? '').trim(),
+  );
+}
+
+function buildNhanVienPayload(values) {
+  return {
+    hoTen: values.hoTen.trim(),
+    ngaySinh: values.ngaySinh,
+    gioiTinh: values.gioiTinh,
+    diaChi: values.diaChi.trim(),
+  };
 }
 
 export default function useSuaThongTinForm({
   profile,
   isKhachHang = false,
   onSubmitProfile,
-  onResubmitSeller = null,
   onShowToast,
 }) {
-  const canEditHoTen = canEditKhachHangHoTen(profile, isKhachHang);
-  const canEditIdentity = canEditKhachHangIdentity(profile, isKhachHang);
-  const isRejectedSeller = Boolean(
-    isKhachHang && profile?.laKhBan && profile?.trangThaiDuyet === 'TU_CHOI',
-  );
+  const canEditDinhDanh = canEditKhachHangDinhDanh(profile, isKhachHang);
+  const isKhBan = Boolean(isKhachHang && profile?.laKhBan);
+  const fieldRefs = useRef({});
   const [values, setValues] = useState(() => buildProfileFormValues(profile, { isKhachHang }));
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState('');
-  const [isResubmitConfirmOpen, setIsResubmitConfirmOpen] = useState(false);
+
+  const registerFieldRef = (name) => (element) => {
+    fieldRefs.current[name] = element;
+  };
+
+  const showFieldError = (name, message) => {
+    setErrors((prev) => ({ ...prev, [name]: message }));
+    const element = fieldRefs.current[name];
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      element.focus({ preventScroll: true });
+    }
+  };
 
   const handleChange = (name, value) => {
     setValues((prev) => ({ ...prev, [name]: value }));
@@ -50,10 +75,7 @@ export default function useSuaThongTinForm({
   };
 
   const handleBlur = (name, value) => {
-    const message = validateProfileField(name, value, {
-      isKhachHang,
-      isCccdRequired: isRejectedSeller,
-    });
+    const message = validateProfileField(name, value, { isKhachHang, isKhBan });
     setErrors((prev) => {
       if (!message) {
         if (!prev[name]) return prev;
@@ -69,83 +91,41 @@ export default function useSuaThongTinForm({
     setValues(buildProfileFormValues(profile, { isKhachHang }));
     setErrors({});
     setServerError('');
-    setIsResubmitConfirmOpen(false);
   };
 
-  const buildPayload = () => {
-    if (!isKhachHang) {
-      return {
-        hoTen: values.hoTen.trim(),
-        ngaySinh: values.ngaySinh,
-        gioiTinh: values.gioiTinh,
-        diaChi: values.diaChi.trim(),
-      };
+  const handleServerError = (error) => {
+    const responseData = error?.response?.data;
+    const backendErrors = responseData?.errors;
+    const editableFields = getEditableFields(isKhachHang, canEditDinhDanh);
+
+    if (Array.isArray(backendErrors) && backendErrors.length > 0) {
+      const mappedErrors = {};
+      const unmatched = [];
+      backendErrors.forEach((item) => {
+        if (item?.field && editableFields.includes(item.field)) {
+          mappedErrors[item.field] = item.message;
+        } else if (item?.message) {
+          unmatched.push(item.message);
+        }
+      });
+      if (Object.keys(mappedErrors).length > 0) {
+        setErrors(mappedErrors);
+      }
+      if (unmatched.length > 0) {
+        setServerError(unmatched.join('. '));
+      }
+      return;
     }
 
-    return {
-      hoTen: canEditHoTen ? values.hoTen.trim() : profile?.hoTen || '',
-      ngaySinh: values.ngaySinh || null,
-      gioiTinh: values.gioiTinh || null,
-      diaChi: values.diaChi.trim() || null,
-      soDienThoai: canEditIdentity ? values.soDienThoai.trim() : profile?.soDienThoai || '',
-      email: canEditIdentity ? values.email.trim().toLowerCase() || null : profile?.email || null,
-      soCccd: canEditIdentity ? values.soCccd.trim() || null : profile?.soCccd || null,
-    };
-  };
-
-  const executeSave = async ({ resubmit = false } = {}) => {
-    try {
-      const responseData = await onSubmitProfile(buildPayload());
-      if (resubmit && onResubmitSeller) {
-        await onResubmitSeller();
-        setIsResubmitConfirmOpen(false);
-        if (onShowToast) {
-          onShowToast('Đã cập nhật thông tin và gửi lại yêu cầu duyệt đăng tin bán', 'success');
-        }
-        return;
-      }
-
-      if (onShowToast) {
-        onShowToast(responseData?.message || 'Cập nhật thông tin cá nhân thành công', 'success');
-      }
-    } catch (error) {
-      setIsResubmitConfirmOpen(false);
-      const responseData = error?.response?.data;
-      const backendErrors = responseData?.errors;
-      const editableFields = getEditableFields(isKhachHang, canEditIdentity, canEditHoTen);
-
-      if (Array.isArray(backendErrors) && backendErrors.length > 0) {
-        const mappedErrors = {};
-        const unmatched = [];
-        backendErrors.forEach((item) => {
-          if (item?.field && editableFields.includes(item.field)) {
-            mappedErrors[item.field] = item.message;
-          } else if (item?.message) {
-            unmatched.push(item.message);
-          }
-        });
-        if (Object.keys(mappedErrors).length > 0) {
-          setErrors(mappedErrors);
-        }
-        if (unmatched.length > 0) {
-          setServerError(unmatched.join('. '));
-        }
-        return;
-      }
-
-      const fallbackMessage =
-        responseData?.message || 'Không thể cập nhật thông tin cá nhân lúc này';
-      setServerError(fallbackMessage);
-    }
+    setServerError(responseData?.message || 'Không thể cập nhật thông tin cá nhân lúc này');
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     const validationErrors = validateAllProfileFields(values, {
       isKhachHang,
-      canEditIdentity,
-      canEditHoTen,
-      isCccdRequired: isRejectedSeller,
+      canEditDinhDanh,
+      isKhBan,
     });
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
@@ -153,48 +133,39 @@ export default function useSuaThongTinForm({
       return;
     }
 
-    if (isRejectedSeller && !hasChangedAnyResubmitField(values, profile)) {
-      setServerError(
-        'Vui lòng chỉnh sửa ít nhất một thông tin (Họ tên, SĐT, Email hoặc Số CCCD) trước khi gửi duyệt lại.',
-      );
-      return;
-    }
-
     setErrors({});
     setServerError('');
 
-    if (isRejectedSeller) {
-      setIsResubmitConfirmOpen(true);
-      return;
+    const payload = isKhachHang
+      ? buildKhachHangPayload(values, profile, canEditDinhDanh)
+      : buildNhanVienPayload(values);
+
+    try {
+      const responseData = await onSubmitProfile(payload);
+      if (onShowToast) {
+        onShowToast(responseData?.message || 'Cập nhật thông tin cá nhân thành công', 'success');
+      }
+    } catch (error) {
+      handleServerError(error);
     }
-
-    await executeSave();
-  };
-
-  const closeResubmitConfirm = () => {
-    setIsResubmitConfirmOpen(false);
-  };
-
-  const confirmResubmit = async () => {
-    await executeSave({ resubmit: true });
   };
 
   const errorCount = Object.keys(errors).length;
+  const isDirty = hasUnsavedChanges(values, buildProfileFormValues(profile, { isKhachHang }));
 
   return {
     values,
     errors,
     errorCount,
     serverError,
-    canEditHoTen,
-    canEditIdentity,
-    isRejectedSeller,
-    isResubmitConfirmOpen,
+    canEditDinhDanh,
+    isKhBan,
+    isDirty,
+    registerFieldRef,
+    showFieldError,
     handleChange,
     handleBlur,
     handleReset,
     handleSubmit,
-    closeResubmitConfirm,
-    confirmResubmit,
   };
 }

@@ -27,6 +27,7 @@ const PHONE_REGEX = /^0[0-9]{9}$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/;
 const CCCD_REGEX = /^[0-9]{12}$/;
 const USERNAME_REGEX = /^[A-Za-z0-9._-]+$/;
+const MSG_CAN_CCCD = 'Vui lòng bổ sung số CCCD trước khi gửi yêu cầu';
 
 function validateRegisterField(name, value, values) {
   const raw = typeof value === 'string' ? value : '';
@@ -61,7 +62,7 @@ function validateRegisterField(name, value, values) {
   }
 
   if (name === 'soCccd') {
-    if (!trimmed) return '';
+    if (!trimmed) return values.muonDangTinBan ? MSG_CAN_CCCD : '';
     if (!CCCD_REGEX.test(trimmed)) return 'Số CCCD gồm đúng 12 chữ số';
     return '';
   }
@@ -110,6 +111,12 @@ export default function useRegisterForm(onRegistered = null) {
   const handleFieldChange = (name, nextValue) => {
     setValues((prev) => ({ ...prev, [name]: nextValue }));
     setGeneralError('');
+    if (name === 'muonDangTinBan') {
+      if (!nextValue) {
+        setFieldErrors((prev) => (prev.soCccd === MSG_CAN_CCCD ? { ...prev, soCccd: '' } : prev));
+      }
+      return;
+    }
     setFieldErrors((prev) => {
       if (!prev[name] && !(name === 'matKhau' && prev.xacNhanMatKhau)) {
         return prev;

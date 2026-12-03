@@ -3,7 +3,13 @@ import { QUYEN_DANG_TIN } from '../hooks/useQuyenDangTin';
 import { WarningIcon } from './DangTinIcons';
 import styles from './QuyenDangTinNotice.module.css';
 
-export default function QuyenDangTinNotice({ quyen, lyDoTuChoi = '', onOpenYeuCau, onRetry }) {
+export default function QuyenDangTinNotice({
+  quyen,
+  lyDoTuChoi = '',
+  profilePath,
+  onOpenYeuCau,
+  onRetry,
+}) {
   if (quyen === QUYEN_DANG_TIN.DA_DUYET) return null;
 
   if (quyen === QUYEN_DANG_TIN.DANG_TAI) {
@@ -29,14 +35,16 @@ export default function QuyenDangTinNotice({ quyen, lyDoTuChoi = '', onOpenYeuCa
       <div className={`${styles.notice} ${styles.noticeError}`} role="alert">
         <WarningIcon className={styles.errorIcon} />
         <div className={styles.body}>
-          <p className={styles.title}>Yêu cầu đăng tin bán đã bị từ chối</p>
-          <p className={styles.text}>
+          <p className={styles.title}>
             {lyDoTuChoi
-              ? `Lý do: ${lyDoTuChoi}. Vui lòng cập nhật lại thông tin cá nhân và gửi duyệt lại.`
-              : 'Vui lòng cập nhật lại thông tin cá nhân (CCCD, SĐT, Email) và gửi duyệt lại.'}
+              ? `Yêu cầu đăng tin bán đã bị từ chối: ${lyDoTuChoi}`
+              : 'Yêu cầu đăng tin bán đã bị từ chối'}
+          </p>
+          <p className={styles.text}>
+            Vui lòng cập nhật thông tin cá nhân rồi gửi lại yêu cầu để Admin duyệt.
           </p>
         </div>
-        <Link to="/thong-tin-ca-nhan" className={styles.actionButton}>
+        <Link to={profilePath} className={styles.actionButton}>
           Cập nhật thông tin cá nhân
         </Link>
       </div>

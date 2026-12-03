@@ -14,7 +14,6 @@ export default function SuaThongTinCaNhanPage() {
 
   const { profile, isLoading, isError, error, refetch, updateProfileAsync, isSubmitting } =
     isKhachHang ? khachHangProfile : nhanVienProfile;
-  const resubmitSellerAsync = isKhachHang ? khachHangProfile.resubmitSellerAsync : null;
 
   const formKey = profile
     ? [
@@ -27,7 +26,7 @@ export default function SuaThongTinCaNhanPage() {
         profile.email,
         profile.soCccd,
         profile.trangThaiDuyet,
-        profile.lyDoTuChoi,
+        profile.coTheSuaThongTinDinhDanh,
       ].join('|')
     : 'empty';
 
@@ -81,7 +80,6 @@ export default function SuaThongTinCaNhanPage() {
             isKhachHang={isKhachHang}
             isSubmitting={isSubmitting}
             onSubmitProfile={updateProfileAsync}
-            onResubmitSeller={resubmitSellerAsync}
             onShowToast={showToast}
           />
         )}

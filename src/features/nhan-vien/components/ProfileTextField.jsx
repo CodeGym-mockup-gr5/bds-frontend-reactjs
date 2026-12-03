@@ -14,6 +14,7 @@ export default function ProfileTextField({
   showErrorIcon = true,
   onChange,
   onBlur = null,
+  inputRef = null,
 }) {
   const inputId = useId();
   const errorId = useId();
@@ -32,6 +33,7 @@ export default function ProfileTextField({
         </span>
         <span className={styles.inputWrapper}>
           <input
+            ref={inputRef}
             id={inputId}
             name={name}
             type={type}

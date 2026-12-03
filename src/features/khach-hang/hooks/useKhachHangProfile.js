@@ -1,9 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import {
-  getProfileKhachHang,
-  updateProfileKhachHang,
-  yeuCauDangTinBan,
-} from '../../../api/khachHangApi';
+import { getProfileKhachHang, updateProfileKhachHang } from '../../../api/khachHangApi';
 
 export const KHACH_HANG_PROFILE_QUERY_KEY = ['khachHangProfile'];
 
@@ -29,14 +25,6 @@ export default function useKhachHangProfile({ enabled = true } = {}) {
     },
   });
 
-  const resubmitMutation = useMutation({
-    mutationFn: yeuCauDangTinBan,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: KHACH_HANG_PROFILE_QUERY_KEY });
-      queryClient.invalidateQueries({ queryKey: ['authMe'] });
-    },
-  });
-
   return {
     profile: profileQuery.data?.data || null,
     isLoading: profileQuery.isLoading,
@@ -44,7 +32,6 @@ export default function useKhachHangProfile({ enabled = true } = {}) {
     error: profileQuery.error,
     refetch: profileQuery.refetch,
     updateProfileAsync: updateMutation.mutateAsync,
-    resubmitSellerAsync: resubmitMutation.mutateAsync,
-    isSubmitting: updateMutation.isPending || resubmitMutation.isPending,
+    isSubmitting: updateMutation.isPending,
   };
 }
