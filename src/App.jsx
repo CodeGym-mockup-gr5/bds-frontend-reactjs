@@ -17,6 +17,8 @@ import QuenMatKhauPage from './features/auth/pages/QuenMatKhauPage';
 import DangTinPage from './features/bat-dong-san/pages/DangTinPage';
 import QuanLyBatDongSanPage from './features/bat-dong-san/pages/QuanLyBatDongSanPage';
 import TinDangCuaToiPage from './features/bat-dong-san/pages/TinDangCuaToiPage';
+import { LOAI_TRANG_PHAP_LY } from './features/chinh-sach/constants/chinhSachConfig';
+import ChinhSachDieuKhoanPage from './features/chinh-sach/pages/ChinhSachDieuKhoanPage';
 import ChiTietGiaoDichPage from './features/giao-dich/pages/ChiTietGiaoDichPage';
 import DanhSachGiaoDichPage from './features/giao-dich/pages/DanhSachGiaoDichPage';
 import HoTroPage from './features/ho-tro/pages/HoTroPage';
@@ -69,6 +71,14 @@ const router = createBrowserRouter([
           { path: 'bat-dong-san', element: <BatDongSanListPage /> },
           { path: 'bat-dong-san/:id', element: <BatDongSanDetailPage /> },
           { path: 'ho-tro', element: <HoTroPage /> },
+          {
+            path: 'dieu-khoan',
+            element: <ChinhSachDieuKhoanPage loaiTrang={LOAI_TRANG_PHAP_LY.DIEU_KHOAN} />,
+          },
+          {
+            path: 'chinh-sach-bao-mat',
+            element: <ChinhSachDieuKhoanPage loaiTrang={LOAI_TRANG_PHAP_LY.CHINH_SACH_BAO_MAT} />,
+          },
           {
             element: <RoleRoute allowedRoles={[ROLES.KHACH_HANG]} />,
             children: [

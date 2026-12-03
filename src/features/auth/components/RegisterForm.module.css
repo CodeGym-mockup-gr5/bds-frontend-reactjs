@@ -241,6 +241,16 @@
   cursor: pointer;
 }
 
+.checkboxInput:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+}
+
+.checkboxError {
+  outline: 1px solid var(--color-danger-600);
+  outline-offset: 1px;
+}
+
 .sellerHint {
   margin: 0;
   padding-left: calc(var(--space-24) + var(--space-4));
@@ -248,6 +258,41 @@
   font-size: var(--text-caption-size);
   line-height: var(--text-caption-line-height);
   color: var(--color-neutral-600);
+}
+
+.policyGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.policyLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  font-family: var(--font-family-base);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-body-line-height);
+  color: var(--color-neutral-600);
+  cursor: pointer;
+  user-select: none;
+}
+
+.policyLink {
+  color: var(--color-primary-600);
+  font-weight: var(--text-label-weight);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.policyLink:hover {
+  color: var(--color-primary-700);
+  text-decoration: underline;
+}
+
+.policyLink:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
 }
 
 .bottomRow {
