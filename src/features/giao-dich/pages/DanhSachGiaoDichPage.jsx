@@ -4,6 +4,7 @@ import Pagination from '../../../components/Pagination';
 import scrollToTop from '../../../utils/scrollUtils';
 import GiaoDichFilterCard from '../components/GiaoDichFilterCard';
 import GiaoDichFormModal from '../components/GiaoDichFormModal';
+import GiaoDichTabs from '../components/GiaoDichTabs';
 import GiaoDichTable from '../components/GiaoDichTable';
 import {
   GiaoDichEmptyData,
@@ -122,6 +123,8 @@ export default function DanhSachGiaoDichPage() {
           <span>Thêm giao dịch</span>
         </button>
       </div>
+
+      <GiaoDichTabs />
 
       <GiaoDichFilterCard
         filter={draftFilter}

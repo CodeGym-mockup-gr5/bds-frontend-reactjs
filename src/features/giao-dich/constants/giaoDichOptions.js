@@ -8,6 +8,18 @@ export const BDS_DA_CHON_QUERY_KEY = 'giao-dich-bds-da-chon';
 
 export const GIAO_DICH_LIST_PATH = '/admin/giao-dich';
 
+// SRS 5.8.5: suggested pairs of an approved demand and a property for sale.
+export const GOI_Y_QUERY_KEY = 'goi-y-giao-dich';
+export const GOI_Y_PATH = '/admin/giao-dich/goi-y';
+export const GOI_Y_PAGE_SIZE = 10;
+export const DIEM_TOI_THIEU = 60;
+export const DIEM_OPTIONS = [60, 70, 80, 90, 100];
+export const EMPTY_GOI_Y_FILTER = {
+  loaiBds: '',
+  viTri: '',
+  diemToiThieu: String(DIEM_TOI_THIEU),
+};
+
 // Q30: 20 rows per page, pagination is hidden when there are fewer rows.
 export const GIAO_DICH_PAGE_SIZE = 20;
 
