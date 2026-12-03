@@ -17,6 +17,7 @@ import QuenMatKhauPage from './features/auth/pages/QuenMatKhauPage';
 import DangTinPage from './features/bat-dong-san/pages/DangTinPage';
 import QuanLyBatDongSanPage from './features/bat-dong-san/pages/QuanLyBatDongSanPage';
 import TinDangCuaToiPage from './features/bat-dong-san/pages/TinDangCuaToiPage';
+import DanhSachGiaoDichPage from './features/giao-dich/pages/DanhSachGiaoDichPage';
 import HoTroPage from './features/ho-tro/pages/HoTroPage';
 import ChiTietKhachHangPage from './features/khach-hang/pages/ChiTietKhachHangPage';
 import DanhSachKhachHangPage from './features/khach-hang/pages/DanhSachKhachHangPage';
@@ -144,6 +145,17 @@ const router = createBrowserRouter([
                 index: true,
                 element: <QuanLyNhuCauPage />,
                 handle: { breadcrumb: ['Nhu cầu', 'Danh sách'] },
+              },
+            ],
+          },
+          {
+            path: 'admin/giao-dich',
+            element: <AdminLayout />,
+            children: [
+              {
+                index: true,
+                element: <DanhSachGiaoDichPage />,
+                handle: { breadcrumb: ['Giao dịch', 'Danh sách'] },
               },
             ],
           },
