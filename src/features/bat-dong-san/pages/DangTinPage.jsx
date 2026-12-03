@@ -52,6 +52,7 @@ export default function DangTinPage() {
         <form ref={form.formRef} className={styles.form} onSubmit={form.handleSubmit} noValidate>
           <QuyenDangTinNotice
             quyen={quyenDangTin.quyen}
+            lyDoTuChoi={quyenDangTin.lyDoTuChoi}
             onOpenYeuCau={quyenDangTin.openYeuCauModal}
             onRetry={() => quyenDangTin.refetchQuyen()}
           />

@@ -59,6 +59,9 @@
 }
 
 .actionButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
   min-height: var(--space-40);
   padding: 0 var(--space-20);
@@ -69,6 +72,7 @@
   font-family: inherit;
   font-size: var(--text-body-size);
   font-weight: var(--text-label-weight);
+  text-decoration: none;
   cursor: pointer;
   transition: background-color 0.2s ease;
 }

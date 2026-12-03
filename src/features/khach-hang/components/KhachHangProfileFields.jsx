@@ -10,6 +10,7 @@ function formatLoaiKhachHang(profile) {
 }
 
 function formatTrangThaiDangTin(profile) {
+  if (profile?.trangThaiDuyet === 'TU_CHOI') return 'Bị từ chối';
   if (profile?.trangThaiDuyet === 'CHO_DUYET') return 'Chờ duyệt';
   if (profile?.laKhBan) return 'Đã duyệt';
   return 'Chưa đăng ký bán';
@@ -17,7 +18,8 @@ function formatTrangThaiDangTin(profile) {
 
 export default function KhachHangProfileFields({
   profile,
-  canEditCccd = false,
+  canEditIdentity = false,
+  isCccdRequired = false,
   soCccdValue,
   soCccdError,
   disabled,
@@ -26,12 +28,17 @@ export default function KhachHangProfileFields({
 }) {
   return (
     <>
-      {canEditCccd ? (
+      {canEditIdentity ? (
         <ProfileTextField
           label="Số CCCD"
           name="soCccd"
-          placeholder="Nhập 12 chữ số CCCD (chỉ bổ sung một lần, sau khi lưu sẽ bị khóa)"
+          placeholder={
+            isCccdRequired
+              ? 'Nhập 12 chữ số CCCD chính xác để gửi duyệt lại'
+              : 'Nhập 12 chữ số CCCD (không bắt buộc với khách chỉ mua)'
+          }
           value={soCccdValue}
+          required={isCccdRequired}
           disabled={disabled}
           error={soCccdError}
           onChange={onChange}
@@ -41,7 +48,7 @@ export default function KhachHangProfileFields({
         <LockedCodeField
           label="Số CCCD"
           value={profile?.soCccd || ''}
-          hint="Liên hệ quản lý để thay đổi"
+          hint="Đã khóa trong khi chờ duyệt hoặc sau khi được duyệt (liên hệ quản lý nếu cần sửa)"
         />
       )}
 

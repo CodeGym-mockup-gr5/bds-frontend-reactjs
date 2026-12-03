@@ -85,23 +85,44 @@
   white-space: nowrap;
 }
 
+.actionGroup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-8);
+}
+
+.rejectButton,
 .approveButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-8);
   min-height: 40px;
-  padding: 0 var(--space-20);
-  border: none;
+  padding: 0 var(--space-16);
   border-radius: var(--radius-full);
-  background-color: var(--color-primary-600);
-  color: var(--color-white);
   font-family: inherit;
   font-size: var(--text-body-size);
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.rejectButton {
+  border: 1px solid var(--color-danger-600);
+  background-color: var(--color-white);
+  color: var(--color-danger-600);
+}
+
+.rejectButton:hover {
+  background-color: var(--color-primary-50);
+}
+
+.approveButton {
+  border: none;
+  background-color: var(--color-primary-600);
+  color: var(--color-white);
 }
 
 .approveButton:hover {
@@ -114,6 +135,7 @@
 
 .codeLink:focus-visible,
 .nameLink:focus-visible,
+.rejectButton:focus-visible,
 .approveButton:focus-visible {
   outline: 2px solid var(--color-primary-600);
   outline-offset: 2px;

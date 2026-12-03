@@ -1,8 +1,8 @@
 import { formatPhone } from '../../../utils/format';
-import { CheckIcon } from './KhachHangIcons';
+import { CheckIcon, XIcon } from './KhachHangIcons';
 import styles from './DuyetKhachHangTable.module.css';
 
-export default function DuyetKhachHangTable({ items, onViewDetail, onApprove }) {
+export default function DuyetKhachHangTable({ items, onViewDetail, onApprove, onReject }) {
   return (
     <div className={styles.tableWrapper}>
       <table className={styles.table}>
@@ -45,14 +45,24 @@ export default function DuyetKhachHangTable({ items, onViewDetail, onApprove }) 
                 </td>
                 <td className={styles.emailCell}>{item.email || '—'}</td>
                 <td className={styles.actionsCell}>
-                  <button
-                    type="button"
-                    className={styles.approveButton}
-                    onClick={() => onApprove(item)}
-                  >
-                    <CheckIcon size={14} />
-                    <span>Duyệt</span>
-                  </button>
+                  <div className={styles.actionGroup}>
+                    <button
+                      type="button"
+                      className={styles.rejectButton}
+                      onClick={() => onReject(item)}
+                    >
+                      <XIcon size={14} />
+                      <span>Từ chối</span>
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.approveButton}
+                      onClick={() => onApprove(item)}
+                    >
+                      <CheckIcon size={14} />
+                      <span>Duyệt</span>
+                    </button>
+                  </div>
                 </td>
               </tr>
             );

@@ -1,14 +1,34 @@
 const NAME_REGEX = /^[\p{L} ]+$/u;
+const PHONE_REGEX = /^0\d{9}$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/;
 const CCCD_REGEX = /^\d{12}$/;
 
 export const EDITABLE_FIELDS = ['hoTen', 'ngaySinh', 'gioiTinh', 'diaChi'];
 
-export function canEditKhachHangCccd(profile, isKhachHang = false) {
-  return Boolean(isKhachHang && !String(profile?.soCccd || '').trim());
+export function canEditKhachHangHoTen(profile, isKhachHang = false) {
+  if (!isKhachHang) return true;
+  return !profile?.laKhBan || profile?.trangThaiDuyet === 'TU_CHOI';
 }
 
-export function getEditableFields(isKhachHang = false, canEditCccd = false) {
-  return isKhachHang && canEditCccd ? [...EDITABLE_FIELDS, 'soCccd'] : EDITABLE_FIELDS;
+export function canEditKhachHangIdentity(profile, isKhachHang = false) {
+  if (!isKhachHang) return false;
+  if (typeof profile?.coTheSuaThongTinDinhDanh === 'boolean') {
+    return profile.coTheSuaThongTinDinhDanh;
+  }
+  return !profile?.laKhBan || profile?.trangThaiDuyet === 'TU_CHOI';
+}
+
+export function getEditableFields(
+  isKhachHang = false,
+  canEditIdentity = false,
+  canEditHoTen = true,
+) {
+  const baseFields = canEditHoTen
+    ? EDITABLE_FIELDS
+    : EDITABLE_FIELDS.filter((field) => field !== 'hoTen');
+  return isKhachHang && canEditIdentity
+    ? [...baseFields, 'soDienThoai', 'email', 'soCccd']
+    : baseFields;
 }
 
 export function buildProfileFormValues(profile, { isKhachHang = false } = {}) {
@@ -19,6 +39,8 @@ export function buildProfileFormValues(profile, { isKhachHang = false } = {}) {
     diaChi: profile?.diaChi || '',
   };
   if (isKhachHang) {
+    base.soDienThoai = profile?.soDienThoai || '';
+    base.email = profile?.email || '';
     base.soCccd = profile?.soCccd || '';
   }
   return base;
@@ -45,7 +67,11 @@ function isPastDate(dateText) {
   return inputDate < today;
 }
 
-export function validateProfileField(name, value, { isKhachHang = false } = {}) {
+export function validateProfileField(
+  name,
+  value,
+  { isKhachHang = false, isCccdRequired = false } = {},
+) {
   const text = typeof value === 'string' ? value.trim() : '';
 
   if (name === 'hoTen') {
@@ -73,8 +99,21 @@ export function validateProfileField(name, value, { isKhachHang = false } = {}) 
     return '';
   }
 
+  if (name === 'soDienThoai') {
+    if (!text) return 'Xin mời nhập đầy đủ thông tin';
+    if (!PHONE_REGEX.test(text)) return 'Số điện thoại không hợp lệ';
+    return '';
+  }
+
+  if (name === 'email') {
+    if (!text) return 'Khách hàng đã có tài khoản, không thể bỏ trống email';
+    if (text.length > 254) return 'Email tối đa 254 ký tự';
+    if (!EMAIL_REGEX.test(text)) return 'Email không hợp lệ!';
+    return '';
+  }
+
   if (name === 'soCccd') {
-    if (!text) return '';
+    if (!text) return isCccdRequired ? 'Khách bán cần có số CCCD' : '';
     if (!CCCD_REGEX.test(text)) return 'Số CCCD gồm đúng 12 chữ số';
     return '';
   }
@@ -84,11 +123,16 @@ export function validateProfileField(name, value, { isKhachHang = false } = {}) 
 
 export function validateAllProfileFields(
   values,
-  { isKhachHang = false, canEditCccd = false } = {},
+  {
+    isKhachHang = false,
+    canEditIdentity = false,
+    canEditHoTen = true,
+    isCccdRequired = false,
+  } = {},
 ) {
   const errors = {};
-  getEditableFields(isKhachHang, canEditCccd).forEach((field) => {
-    const message = validateProfileField(field, values[field], { isKhachHang });
+  getEditableFields(isKhachHang, canEditIdentity, canEditHoTen).forEach((field) => {
+    const message = validateProfileField(field, values[field], { isKhachHang, isCccdRequired });
     if (message) {
       errors[field] = message;
     }
