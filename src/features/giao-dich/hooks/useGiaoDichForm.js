@@ -12,6 +12,7 @@ import {
   BDS_PICKER_QUERY_KEY,
   CHI_TIET_GIAO_DICH_QUERY_KEY,
   GIAO_DICH_QUERY_KEY,
+  GOI_Y_QUERY_KEY,
 } from '../constants/giaoDichOptions';
 import { tinhLoiNhuan } from '../utils/giaoDichFormat';
 import {
@@ -88,11 +89,18 @@ function createFormFrom(giaoDich) {
  * An empty nhanVienId keeps the current staff member (edit) or means the signed-in one (create); only
  * Admin can pick someone else (A1). soTien keeps digits only; the input shows them grouped.
  */
-export default function useGiaoDichForm({ giaoDich = null, onSaved = undefined } = {}) {
+export default function useGiaoDichForm({
+  giaoDich = null,
+  prefill = null,
+  onSaved = undefined,
+} = {}) {
   const isEdit = Boolean(giaoDich);
   const queryClient = useQueryClient();
   const { user, showToast } = useAuth();
-  const [form, setForm] = useState(() => (isEdit ? createFormFrom(giaoDich) : createEmptyForm()));
+  // prefill (create only) comes from a suggestion (SRS 5.8.5): property, seller and buyer chosen already.
+  const [form, setForm] = useState(() =>
+    isEdit ? createFormFrom(giaoDich) : { ...createEmptyForm(), ...prefill },
+  );
   const [errors, setErrors] = useState({});
   const [bannerMessage, setBannerMessage] = useState('');
 
@@ -128,6 +136,8 @@ export default function useGiaoDichForm({ giaoDich = null, onSaved = undefined }
     onSuccess: (_response, payload) => {
       queryClient.invalidateQueries({ queryKey: [GIAO_DICH_QUERY_KEY] });
       queryClient.invalidateQueries({ queryKey: [CHI_TIET_GIAO_DICH_QUERY_KEY] });
+      // A pair with a transaction in progress or done is no longer suggested (SRS 5.8.5).
+      queryClient.invalidateQueries({ queryKey: [GOI_Y_QUERY_KEY] });
       // The picker caches its suggestions, so a property sold just now must not be offered again.
       queryClient.invalidateQueries({ queryKey: [BDS_PICKER_QUERY_KEY] });
       queryClient.invalidateQueries({ queryKey: [BDS_DA_CHON_QUERY_KEY] });
