@@ -148,7 +148,7 @@ export default function ThemKhachHangForm({ onSuccess }) {
             required={isCccdRequired}
             disabled={isSubmitting}
             error={errors.soCccd}
-            helperText="Kiểm tra kỹ, số CCCD không sửa được sau khi lưu."
+            helperText="Kiểm tra kỹ số CCCD. Muốn sửa sau khi lưu phải nhờ Admin."
             onChange={handleFieldChange}
             onBlur={handleFieldBlur}
           />
