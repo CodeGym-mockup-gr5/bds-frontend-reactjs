@@ -22,6 +22,7 @@ import BatDongSanKhachHangPage from './features/khach-hang/pages/BatDongSanKhach
 import ChiTietKhachHangPage from './features/khach-hang/pages/ChiTietKhachHangPage';
 import DanhSachKhachHangPage from './features/khach-hang/pages/DanhSachKhachHangPage';
 import DuyetKhachHangPage from './features/khach-hang/pages/DuyetKhachHangPage';
+import NhuCauKhachHangPage from './features/khach-hang/pages/NhuCauKhachHangPage';
 import NhuCauPhuHopBdsPage from './features/khach-hang/pages/NhuCauPhuHopBdsPage';
 import SuaKhachHangPage from './features/khach-hang/pages/SuaKhachHangPage';
 import ThemKhachHangPage from './features/khach-hang/pages/ThemKhachHangPage';
@@ -177,6 +178,11 @@ const router = createBrowserRouter([
                 path: ':id',
                 element: <ChiTietKhachHangPage />,
                 handle: { breadcrumb: ['Khách hàng', 'Chi tiết'] },
+              },
+              {
+                path: ':id/nhu-cau',
+                element: <NhuCauKhachHangPage />,
+                handle: { breadcrumb: ['Khách hàng', 'Nhu cầu'] },
               },
               {
                 path: ':id/bat-dong-san',

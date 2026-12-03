@@ -35,7 +35,7 @@ function formatGioiTinh(gioiTinh) {
 export default function ChiTietKhachHangPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { hasRole, showToast } = useAuth();
+  const { hasRole } = useAuth();
   const isAdmin = hasRole([ROLES.ADMIN]);
 
   const { khachHang, isPending, isError, refetch } = useChiTietKhachHang(id);
@@ -87,17 +87,14 @@ export default function ChiTietKhachHangPage() {
   const maKh = khachHang.maKh || `KH${String(khachHang.id).padStart(3, '0')}`;
   const isChoDuyet = khachHang.laKhBan && khachHang.trangThaiDuyet === 'CHO_DUYET';
   const isTuChoi = khachHang.laKhBan && khachHang.trangThaiDuyet === 'TU_CHOI';
+  const demandCountUnit = isAdmin ? 'nhu cầu' : 'nhu cầu đã duyệt';
   const nhuCauSummaryText =
     totalNhuCau !== null
-      ? `Xem và quản lý các nhu cầu mua bất động sản của khách hàng này (${totalNhuCau} nhu cầu).`
+      ? `Xem và quản lý các nhu cầu mua bất động sản của khách hàng này (${totalNhuCau} ${demandCountUnit}).`
       : 'Xem và quản lý các nhu cầu mua bất động sản của khách hàng này.';
   const bdsSummaryText = bdsSummary
     ? `Xem và quản lý danh sách tin đăng bất động sản thuộc sở hữu của khách hàng này (${bdsSummary.tatCa} BĐS).`
     : 'Xem và quản lý danh sách tin đăng bất động sản thuộc sở hữu của khách hàng này.';
-
-  const handleViewNhuCauCuaKhachHang = () => {
-    showToast(`Màn hình danh sách nhu cầu của ${maKh} chưa được tích hợp.`, 'success');
-  };
 
   const renderStatusBadge = () => {
     if (!khachHang.laKhBan) return null;
@@ -261,10 +258,10 @@ export default function ChiTietKhachHangPage() {
             {`Nhu cầu của ${maKh}`}
           </h2>
           <p className={styles.navDesc}>{nhuCauSummaryText}</p>
-          <button type="button" className={styles.navButton} onClick={handleViewNhuCauCuaKhachHang}>
+          <Link to={`/admin/khach-hang/${khachHang.id}/nhu-cau`} className={styles.navButton}>
             <span>Xem danh sách nhu cầu</span>
             <ArrowRightIcon size={16} />
-          </button>
+          </Link>
         </section>
 
         <section className={styles.navCard} aria-labelledby="section-customer-bds">
