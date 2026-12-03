@@ -11,6 +11,7 @@ export const UPDATE_KHACH_HANG_FIELDS = [
   'diaChi',
   'soDienThoai',
   'email',
+  'soCccd',
   'laKhMua',
 ];
 
@@ -68,6 +69,7 @@ export function buildUpdateKhachHangValues(khachHang) {
     diaChi: khachHang?.diaChi || '',
     soDienThoai: khachHang?.soDienThoai || '',
     email: khachHang?.email || '',
+    soCccd: khachHang?.soCccd || '',
     laKhMua: Boolean(khachHang?.laKhMua),
     laKhBan: Boolean(khachHang?.laKhBan),
   };
@@ -114,6 +116,14 @@ export function validateUpdateKhachHangField(
     return '';
   }
 
+  if (name === 'soCccd') {
+    if (!text) {
+      return allValues.laKhBan ? 'Khách bán cần có số CCCD' : '';
+    }
+    if (!CCCD_REGEX.test(text)) return 'Số CCCD gồm đúng 12 chữ số';
+    return '';
+  }
+
   if (name === 'laKhMua' || name === 'laKhBan') {
     if (!allValues.laKhMua && !allValues.laKhBan) {
       return 'Vui lòng chọn ít nhất một loại khách hàng';
@@ -137,14 +147,6 @@ export function validateUpdateKhachHangForm(values, options = {}) {
 
 export function validateCreateKhachHangField(name, value, allValues = {}) {
   const text = typeof value === 'string' ? value.trim() : '';
-
-  if (name === 'soCccd') {
-    if (!text) {
-      return allValues.laKhBan ? 'Khách bán cần có số CCCD' : '';
-    }
-    if (!CCCD_REGEX.test(text)) return 'Số CCCD gồm đúng 12 chữ số';
-    return '';
-  }
 
   if (name === 'tenDangNhap') {
     if (!text) return '';

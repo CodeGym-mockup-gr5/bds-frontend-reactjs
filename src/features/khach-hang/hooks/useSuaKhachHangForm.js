@@ -17,6 +17,7 @@ export default function useSuaKhachHangForm({ khachHang, onSuccess }) {
   const [values, setValues] = useState(() => buildUpdateKhachHangValues(khachHang));
   const [errors, setErrors] = useState({});
   const [generalError, setGeneralError] = useState('');
+  const [isConfirmXoaCccdOpen, setIsConfirmXoaCccdOpen] = useState(false);
 
   const mutation = useMutation({
     mutationFn: (payload) => updateKhachHang(khachHang.id, payload),
@@ -32,6 +33,14 @@ export default function useSuaKhachHangForm({ khachHang, onSuccess }) {
       if (name === 'laKhMua' || name === 'laKhBan') {
         if (nextValues.laKhMua || nextValues.laKhBan) {
           delete next.laKhMua;
+        }
+      }
+      if (name === 'laKhBan' && !nextValue && next.soCccd) {
+        const cccdError = validateUpdateKhachHangField('soCccd', nextValues.soCccd, nextValues, {
+          hasAccount,
+        });
+        if (!cccdError) {
+          delete next.soCccd;
         }
       }
       return next;
@@ -52,15 +61,7 @@ export default function useSuaKhachHangForm({ khachHang, onSuccess }) {
     });
   };
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    const validationErrors = validateUpdateKhachHangForm(values, { hasAccount });
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      setGeneralError('');
-      return;
-    }
-
+  const submitUpdate = async () => {
     setErrors({});
     setGeneralError('');
 
@@ -73,6 +74,7 @@ export default function useSuaKhachHangForm({ khachHang, onSuccess }) {
       diaChi: values.diaChi.trim() || null,
       soDienThoai: values.soDienThoai.trim(),
       email: values.email.trim() || null,
+      soCccd: values.soCccd.trim() || null,
     };
 
     try {
@@ -114,14 +116,44 @@ export default function useSuaKhachHangForm({ khachHang, onSuccess }) {
     }
   };
 
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const validationErrors = validateUpdateKhachHangForm(values, { hasAccount });
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      setGeneralError('');
+      return;
+    }
+
+    if (khachHang?.soCccd && !values.soCccd.trim()) {
+      setIsConfirmXoaCccdOpen(true);
+      return;
+    }
+
+    submitUpdate();
+  };
+
+  const handleConfirmXoaCccd = () => {
+    setIsConfirmXoaCccdOpen(false);
+    submitUpdate();
+  };
+
+  const handleCancelXoaCccd = () => {
+    setIsConfirmXoaCccdOpen(false);
+  };
+
   return {
     values,
     errors,
     generalError,
     hasAccount,
+    isCccdRequired: Boolean(values.laKhBan),
+    isConfirmXoaCccdOpen,
     isSubmitting: mutation.isPending,
     handleFieldChange,
     handleFieldBlur,
     handleSubmit,
+    handleConfirmXoaCccd,
+    handleCancelXoaCccd,
   };
 }
