@@ -1,7 +1,7 @@
-import { useId } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useId, useState } from 'react';
 import Pagination from '../../../components/Pagination';
 import scrollToTop from '../../../utils/scrollUtils';
+import BatDongSanDetailModal from '../components/BatDongSanDetailModal';
 import QuanLyBdsFilterCard from '../components/QuanLyBdsFilterCard';
 import {
   QuanLyBdsEmpty,
@@ -73,7 +73,7 @@ function QuanLyBdsResults({ danhSach, onViewDetail, onDelete, onPageChange }) {
 
 export default function QuanLyBatDongSanPage() {
   const titleId = useId();
-  const navigate = useNavigate();
+  const [selectedDetailId, setSelectedDetailId] = useState(null);
   const danhSach = useQuanLyBatDongSanList();
   const xoaBds = useXoaBatDongSan();
 
@@ -95,7 +95,7 @@ export default function QuanLyBatDongSanPage() {
   };
 
   const handleViewDetail = (item) => {
-    navigate(`/bat-dong-san/${item.id}`);
+    setSelectedDetailId(item.id);
   };
 
   return (
@@ -123,6 +123,11 @@ export default function QuanLyBatDongSanPage() {
         onViewDetail={handleViewDetail}
         onDelete={xoaBds.openDeleteModal}
         onPageChange={handlePageChange}
+      />
+
+      <BatDongSanDetailModal
+        selectedId={selectedDetailId}
+        onClose={() => setSelectedDetailId(null)}
       />
 
       {danhSach.isAdmin && (
