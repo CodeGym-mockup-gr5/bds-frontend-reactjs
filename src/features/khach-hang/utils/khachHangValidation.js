@@ -139,7 +139,9 @@ export function validateCreateKhachHangField(name, value, allValues = {}) {
   const text = typeof value === 'string' ? value.trim() : '';
 
   if (name === 'soCccd') {
-    if (!text) return 'Xin mời nhập đầy đủ thông tin';
+    if (!text) {
+      return allValues.laKhBan ? 'Khách bán cần có số CCCD' : '';
+    }
     if (!CCCD_REGEX.test(text)) return 'Số CCCD gồm đúng 12 chữ số';
     return '';
   }

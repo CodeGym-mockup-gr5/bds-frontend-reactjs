@@ -38,6 +38,12 @@ export default function useThemKhachHangForm({ onSuccess }) {
           delete next.email;
         }
       }
+      if (name === 'laKhBan' && !nextValue && next.soCccd) {
+        const cccdError = validateCreateKhachHangField('soCccd', nextValues.soCccd, nextValues);
+        if (!cccdError) {
+          delete next.soCccd;
+        }
+      }
       return next;
     });
   };
@@ -83,7 +89,7 @@ export default function useThemKhachHangForm({ onSuccess }) {
       diaChi: values.diaChi.trim() || null,
       soDienThoai: values.soDienThoai.trim(),
       email: values.email.trim() || null,
-      soCccd: values.soCccd.trim(),
+      soCccd: values.soCccd.trim() || null,
       tenDangNhap: values.tenDangNhap.trim() || null,
     };
 
@@ -127,6 +133,7 @@ export default function useThemKhachHangForm({ onSuccess }) {
     errors,
     generalError,
     isEmailRequired: Boolean(values.tenDangNhap.trim()),
+    isCccdRequired: Boolean(values.laKhBan),
     isSubmitting: mutation.isPending,
     handleFieldChange,
     handleFieldBlur,

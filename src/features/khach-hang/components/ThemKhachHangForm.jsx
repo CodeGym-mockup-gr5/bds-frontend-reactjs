@@ -10,6 +10,7 @@ export default function ThemKhachHangForm({ onSuccess }) {
     errors,
     generalError,
     isEmailRequired,
+    isCccdRequired,
     isSubmitting,
     handleFieldChange,
     handleFieldBlur,
@@ -144,9 +145,10 @@ export default function ThemKhachHangForm({ onSuccess }) {
             value={values.soCccd}
             placeholder="VD: 048095001234"
             maxLength={12}
-            required
+            required={isCccdRequired}
             disabled={isSubmitting}
             error={errors.soCccd}
+            helperText="Kiểm tra kỹ, số CCCD không sửa được sau khi lưu."
             onChange={handleFieldChange}
             onBlur={handleFieldBlur}
           />
