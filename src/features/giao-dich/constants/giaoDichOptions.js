@@ -1,5 +1,9 @@
 export const GIAO_DICH_QUERY_KEY = 'danh-sach-giao-dich';
 
+export const CHI_TIET_GIAO_DICH_QUERY_KEY = 'chi-tiet-giao-dich';
+
+export const GIAO_DICH_LIST_PATH = '/admin/giao-dich';
+
 // Q30: 20 rows per page, pagination is hidden when there are fewer rows.
 export const GIAO_DICH_PAGE_SIZE = 20;
 

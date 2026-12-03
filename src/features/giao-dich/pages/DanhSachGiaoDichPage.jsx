@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import Pagination from '../../../components/Pagination';
 import scrollToTop from '../../../utils/scrollUtils';
 import GiaoDichFilterCard from '../components/GiaoDichFilterCard';
@@ -9,7 +10,7 @@ import {
   GiaoDichLoading,
 } from '../components/GiaoDichListStates';
 import XoaGiaoDichModal from '../components/XoaGiaoDichModal';
-import { GIAO_DICH_PAGE_SIZE } from '../constants/giaoDichOptions';
+import { GIAO_DICH_LIST_PATH, GIAO_DICH_PAGE_SIZE } from '../constants/giaoDichOptions';
 import useDanhSachGiaoDich from '../hooks/useDanhSachGiaoDich';
 import useXoaGiaoDich from '../hooks/useXoaGiaoDich';
 import styles from './DanhSachGiaoDichPage.module.css';
@@ -21,6 +22,7 @@ function formatHienThi(page, count, totalElements) {
 }
 
 export default function DanhSachGiaoDichPage() {
+  const navigate = useNavigate();
   const {
     draftFilter,
     changeFilter,
@@ -74,8 +76,12 @@ export default function DanhSachGiaoDichPage() {
           <h2 className={styles.cardTitle}>{`${totalElements} giao dịch`}</h2>
           <span className={styles.cardCount}>Sắp xếp: Ngày giao dịch mới nhất</span>
         </div>
-        {/* SRS 5.8.2: the detail page is added in the next part, so the view button stays disabled here. */}
-        <GiaoDichTable items={items} onDelete={openDeleteModal} isUpdating={isPlaceholderData} />
+        <GiaoDichTable
+          items={items}
+          onView={(gd) => navigate(`${GIAO_DICH_LIST_PATH}/${gd.id}`)}
+          onDelete={openDeleteModal}
+          isUpdating={isPlaceholderData}
+        />
         <div className={styles.footer}>
           <span className={styles.footerText}>
             {formatHienThi(page, items.length, totalElements)}
