@@ -5,7 +5,13 @@ import { createGiaoDich } from '../../../api/giaoDichApi';
 import { getDanhSachNhanVien } from '../../../api/nhanVienApi';
 import { getProfileNhanVien } from '../../../api/nhanVienProfileApi';
 import useAuth from '../../../hooks/useAuth';
-import { GIAO_DICH_QUERY_KEY } from '../constants/giaoDichOptions';
+import { QUAN_LY_BDS_QUERY_KEY } from '../../bat-dong-san/constants/quanLyBatDongSan';
+import { THONG_KE_QUERY_KEY } from '../../thong-ke/constants/thongKeOptions';
+import {
+  BDS_DA_CHON_QUERY_KEY,
+  BDS_PICKER_QUERY_KEY,
+  GIAO_DICH_QUERY_KEY,
+} from '../constants/giaoDichOptions';
 import { tinhLoiNhuan } from '../utils/giaoDichFormat';
 import {
   SO_TIEN_MAX_DIGITS,
@@ -59,7 +65,7 @@ export default function useThemGiaoDichForm({ onCreated = undefined } = {}) {
 
   // The picker only returns code and owner; the detail adds the address and the expected price.
   const bdsQuery = useQuery({
-    queryKey: ['giao-dich-bds-da-chon', form.bds?.id],
+    queryKey: [BDS_DA_CHON_QUERY_KEY, form.bds?.id],
     queryFn: () => getChiTietBatDongSan(form.bds.id),
     enabled: Boolean(form.bds?.id),
   });
@@ -67,8 +73,17 @@ export default function useThemGiaoDichForm({ onCreated = undefined } = {}) {
 
   const mutation = useMutation({
     mutationFn: (payload) => createGiaoDich(payload),
-    onSuccess: () => {
+    onSuccess: (_response, payload) => {
       queryClient.invalidateQueries({ queryKey: [GIAO_DICH_QUERY_KEY] });
+      // The picker caches its suggestions, so a property sold just now must not be offered again.
+      queryClient.invalidateQueries({ queryKey: [BDS_PICKER_QUERY_KEY] });
+      queryClient.invalidateQueries({ queryKey: [BDS_DA_CHON_QUERY_KEY] });
+      if (payload.tinhTrang === 'THANH_CONG') {
+        // E4: the property becomes DA_BAN and the sale counts in the statistics.
+        queryClient.invalidateQueries({ queryKey: [QUAN_LY_BDS_QUERY_KEY] });
+        queryClient.invalidateQueries({ queryKey: ['batDongSan'] });
+        queryClient.invalidateQueries({ queryKey: [THONG_KE_QUERY_KEY] });
+      }
       showToast(MSG_THEM_THANH_CONG, 'success');
       onCreated?.();
     },
@@ -102,6 +117,10 @@ export default function useThemGiaoDichForm({ onCreated = undefined } = {}) {
   };
 
   const submit = () => {
+    // Pressing Enter twice quickly must not send the create request twice.
+    if (mutation.isPending) {
+      return;
+    }
     const nextErrors = validateGiaoDichForm(form);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {

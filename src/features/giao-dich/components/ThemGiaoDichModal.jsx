@@ -3,7 +3,7 @@ import { getDanhSachBatDongSanQuanLy } from '../../../api/batDongSanApi';
 import { getDanhSachKhachHang } from '../../../api/khachHangApi';
 import Modal from '../../../components/Modal';
 import { formatCurrency, groupThousands } from '../../../utils/format';
-import { TINH_TRANG_GIAO_DICH } from '../constants/giaoDichOptions';
+import { BDS_PICKER_QUERY_KEY, TINH_TRANG_GIAO_DICH } from '../constants/giaoDichOptions';
 import useThemGiaoDichForm from '../hooks/useThemGiaoDichForm';
 import { formatMaVaTen } from '../utils/giaoDichFormat';
 import { homNay, MO_TA_MAX_LENGTH, SO_TIEN_MAX_DIGITS } from '../utils/giaoDichValidation';
@@ -157,7 +157,7 @@ function ThemGiaoDichForm({ formId, state }) {
         >
           <GiaoDichCombobox
             id={fieldId('bds')}
-            queryKey="giao-dich-tim-bds"
+            queryKey={BDS_PICKER_QUERY_KEY}
             value={form.bds}
             onChange={(bds) => changeField('bds', bds)}
             fetchOptions={timBatDongSan}
