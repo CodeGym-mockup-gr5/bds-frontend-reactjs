@@ -8,6 +8,7 @@ import ImageGallery from '../components/ImageGallery';
 import { EmptyState, ErrorBanner } from '../components/ListState';
 import PageBreadcrumb from '../components/PageBreadcrumb';
 import ThongTinChiTiet from '../components/ThongTinChiTiet';
+import ViTriBanDoCard from '../components/ViTriBanDoCard';
 import { LOAI_BDS_OPTIONS, getOptionLabel } from '../constants/batDongSanOptions';
 import useBatDongSanDetail from '../hooks/useBatDongSanDetail';
 import styles from './BatDongSanDetailPage.module.css';
@@ -91,6 +92,7 @@ function DetailContent({ detail, onBack }) {
       </aside>
       <div className={styles.infoArea}>
         <ThongTinChiTiet batDongSan={batDongSan} />
+        <ViTriBanDoCard batDongSan={batDongSan} />
       </div>
     </div>
   );
