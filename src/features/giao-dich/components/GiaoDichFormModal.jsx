@@ -4,11 +4,13 @@ import { getDanhSachKhachHang } from '../../../api/khachHangApi';
 import Modal from '../../../components/Modal';
 import { formatCurrency, groupThousands } from '../../../utils/format';
 import { BDS_PICKER_QUERY_KEY, TINH_TRANG_GIAO_DICH } from '../constants/giaoDichOptions';
-import useThemGiaoDichForm from '../hooks/useThemGiaoDichForm';
+import useGiaoDichForm from '../hooks/useGiaoDichForm';
 import { formatMaVaTen } from '../utils/giaoDichFormat';
 import { homNay, MO_TA_MAX_LENGTH, SO_TIEN_MAX_DIGITS } from '../utils/giaoDichValidation';
 import GiaoDichCombobox from './GiaoDichCombobox';
-import styles from './ThemGiaoDichModal.module.css';
+import styles from './GiaoDichFormModal.module.css';
+
+const THANH_CONG = 'THANH_CONG';
 
 const GOI_Y_SIZE = 10;
 
@@ -55,10 +57,38 @@ function Field({
   );
 }
 
-function ThemGiaoDichForm({ formId, state }) {
+/**
+ * SRS 5.8.4 / E3, E4: what happens to the property when the status moves to or away from Thành công.
+ * Shown on edit only; on create the status is picked before anything depends on it.
+ */
+function CanhBaoTinhTrang({ giaoDich, tinhTrangMoi }) {
+  const maBds = giaoDich.batDongSan?.maBds || 'của giao dịch';
+  if (tinhTrangMoi === THANH_CONG && giaoDich.tinhTrang !== THANH_CONG) {
+    return (
+      <div className={styles.warning} role="status">
+        <p className={styles.warningTitle}>Lưu với tình trạng Thành công</p>
+        <p className={styles.warningText}>
+          {`BĐS ${maBds} chuyển sang Đã bán (Q06). Các giao dịch Đang xử lý khác của ${maBds} chuyển Thất bại. Sau khi lưu chỉ Admin sửa được.`}
+        </p>
+      </div>
+    );
+  }
+  if (giaoDich.tinhTrang === THANH_CONG && tinhTrangMoi !== THANH_CONG) {
+    return (
+      <div className={styles.warning} role="status">
+        <p className={styles.warningTitle}>Bỏ tình trạng Thành công</p>
+        <p className={styles.warningText}>{`BĐS ${maBds} sẽ trở lại Có sẵn.`}</p>
+      </div>
+    );
+  }
+  return null;
+}
+
+function GiaoDichForm({ formId, giaoDich, state }) {
   const baseId = useId();
   const fieldId = (name) => `${baseId}-${name}`;
   const {
+    isEdit,
     form,
     errors,
     bannerMessage,
@@ -75,7 +105,8 @@ function ThemGiaoDichForm({ formId, state }) {
   const benBan = form.bds
     ? { id: form.bds.khachHangId, maKh: form.bds.maKh, hoTen: form.bds.tenChuSoHuu }
     : null;
-  const tenNhanVien = profile ? formatMaVaTen(profile.maNv, profile.hoTen) : '';
+  const nhanVien = isEdit ? giaoDich.nhanVien : profile;
+  const tenNhanVien = nhanVien ? formatMaVaTen(nhanVien.maNv, nhanVien.hoTen) : '';
   const bdsLabel = (bds) =>
     bdsChiTiet?.id === bds.id && bdsChiTiet.diaChi
       ? `${bds.maBds} · ${bdsChiTiet.diaChi}`
@@ -89,7 +120,11 @@ function ThemGiaoDichForm({ formId, state }) {
 
   return (
     <form id={formId} className={styles.form} onSubmit={handleSubmit} noValidate>
-      <p className={styles.required}>Các trường có dấu * là bắt buộc</p>
+      <p className={styles.required}>
+        {isEdit
+          ? 'Mã giao dịch, nhân viên, BĐS và bên bán không sửa được. Các trường có dấu * là bắt buộc'
+          : 'Các trường có dấu * là bắt buộc'}
+      </p>
 
       {bannerMessage && (
         <div className={styles.banner} role="alert">
@@ -102,13 +137,13 @@ function ThemGiaoDichForm({ formId, state }) {
           <input
             id={fieldId('maGd')}
             className={styles.control}
-            value=""
+            value={isEdit ? giaoDich.maGd : ''}
             placeholder="Tự động tạo khi lưu (GD + số)"
             disabled
           />
         </Field>
 
-        {laAdmin ? (
+        {laAdmin && !isEdit ? (
           <Field
             id={fieldId('nhanVien')}
             label="Nhân viên giao dịch"
@@ -136,7 +171,7 @@ function ThemGiaoDichForm({ formId, state }) {
           <Field
             id={fieldId('nhanVien')}
             label="Nhân viên giao dịch"
-            hint="Tự lấy nhân viên đang đăng nhập"
+            hint={isEdit ? '' : 'Tự lấy nhân viên đang đăng nhập'}
           >
             <input
               id={fieldId('nhanVien')}
@@ -147,33 +182,51 @@ function ThemGiaoDichForm({ formId, state }) {
           </Field>
         )}
 
-        <Field
-          id={fieldId('bds')}
-          label="Bất động sản"
-          required
-          fullWidth
-          hint="Chỉ hiện BĐS đang Có sẵn. Tìm theo mã BĐS"
-          error={errors.bds}
-        >
-          <GiaoDichCombobox
+        {isEdit ? (
+          <Field
             id={fieldId('bds')}
-            queryKey={BDS_PICKER_QUERY_KEY}
-            value={form.bds}
-            onChange={(bds) => changeField('bds', bds)}
-            fetchOptions={timBatDongSan}
-            getOptionLabel={bdsLabel}
-            renderOption={(bds) => (
-              <>
-                <strong>{bds.maBds}</strong>
-                {` · Chủ: ${formatMaVaTen(bds.maKh, bds.tenChuSoHuu)}`}
-              </>
-            )}
-            placeholder="Nhập mã BĐS, ví dụ BDS303"
-            invalid={Boolean(errors.bds)}
-            describedBy={describe('bds')}
-            emptyText="Không có BĐS đang Có sẵn khớp mã này"
-          />
-        </Field>
+            label="Bất động sản"
+            fullWidth
+            hint="Không đổi BĐS sau khi tạo. Cần đổi thì tạo giao dịch mới"
+            error={errors.bds}
+          >
+            <input
+              id={fieldId('bds')}
+              className={styles.control}
+              value={form.bds ? bdsLabel(form.bds) : ''}
+              aria-describedby={describe('bds')}
+              disabled
+            />
+          </Field>
+        ) : (
+          <Field
+            id={fieldId('bds')}
+            label="Bất động sản"
+            required
+            fullWidth
+            hint="Chỉ hiện BĐS đang Có sẵn. Tìm theo mã BĐS"
+            error={errors.bds}
+          >
+            <GiaoDichCombobox
+              id={fieldId('bds')}
+              queryKey={BDS_PICKER_QUERY_KEY}
+              value={form.bds}
+              onChange={(bds) => changeField('bds', bds)}
+              fetchOptions={timBatDongSan}
+              getOptionLabel={bdsLabel}
+              renderOption={(bds) => (
+                <>
+                  <strong>{bds.maBds}</strong>
+                  {` · Chủ: ${formatMaVaTen(bds.maKh, bds.tenChuSoHuu)}`}
+                </>
+              )}
+              placeholder="Nhập mã BĐS, ví dụ BDS303"
+              invalid={Boolean(errors.bds)}
+              describedBy={describe('bds')}
+              emptyText="Không có BĐS đang Có sẵn khớp mã này"
+            />
+          </Field>
+        )}
 
         <Field
           id={fieldId('khMua')}
@@ -205,7 +258,11 @@ function ThemGiaoDichForm({ formId, state }) {
           />
         </Field>
 
-        <Field id={fieldId('benBan')} label="Bên bán" hint="Tự điền theo chủ sở hữu BĐS">
+        <Field
+          id={fieldId('benBan')}
+          label="Bên bán"
+          hint={isEdit ? 'Chủ sở hữu BĐS' : 'Tự điền theo chủ sở hữu BĐS'}
+        >
           <input
             id={fieldId('benBan')}
             className={styles.control}
@@ -309,6 +366,8 @@ function ThemGiaoDichForm({ formId, state }) {
         </Field>
       </div>
 
+      {isEdit && <CanhBaoTinhTrang giaoDich={giaoDich} tinhTrangMoi={form.tinhTrang} />}
+
       <div className={styles.profit} aria-live="polite">
         <p className={styles.profitTitle}>
           {`Lợi nhuận dự kiến: ${loiNhuan === null ? '-' : formatCurrency(loiNhuan)}`}
@@ -321,17 +380,18 @@ function ThemGiaoDichForm({ formId, state }) {
   );
 }
 
-function ThemGiaoDichDialog({ onClose, onCreated }) {
+function GiaoDichFormDialog({ giaoDich, onClose, onSaved }) {
   const formId = useId();
-  const state = useThemGiaoDichForm({ onCreated });
-  const { isSubmitting } = state;
+  const state = useGiaoDichForm({ giaoDich, onSaved });
+  const { isEdit, isSubmitting } = state;
+  const submitText = isEdit ? 'Cập nhật' : 'Tạo mới';
 
   return (
     <Modal
       isOpen
       onClose={isSubmitting ? undefined : onClose}
       closeOnBackdropClick={false}
-      title="Thêm giao dịch"
+      title={isEdit ? `Sửa giao dịch ${giaoDich.maGd}` : 'Thêm giao dịch'}
       maxWidth="880px"
       footer={
         <div className={styles.actions}>
@@ -349,17 +409,22 @@ function ThemGiaoDichDialog({ onClose, onCreated }) {
             className={styles.submitButton}
             disabled={isSubmitting}
           >
-            {isSubmitting ? 'Đang lưu...' : 'Tạo mới'}
+            {isSubmitting ? 'Đang lưu...' : submitText}
           </button>
         </div>
       }
     >
-      <ThemGiaoDichForm formId={formId} state={state} />
+      <GiaoDichForm formId={formId} giaoDich={giaoDich} state={state} />
     </Modal>
   );
 }
 
-/** The dialog is mounted only while open, so every opening starts from an empty form. */
-export default function ThemGiaoDichModal({ isOpen, onClose, onCreated }) {
-  return isOpen ? <ThemGiaoDichDialog onClose={onClose} onCreated={onCreated} /> : null;
+/**
+ * Create form (SRS 5.8.3) without giaoDich, edit form (SRS 5.8.4) with it. The dialog is mounted only
+ * while open, so every opening starts from the empty form or from the current transaction.
+ */
+export default function GiaoDichFormModal({ isOpen, giaoDich = null, onClose, onSaved }) {
+  return isOpen ? (
+    <GiaoDichFormDialog giaoDich={giaoDich} onClose={onClose} onSaved={onSaved} />
+  ) : null;
 }

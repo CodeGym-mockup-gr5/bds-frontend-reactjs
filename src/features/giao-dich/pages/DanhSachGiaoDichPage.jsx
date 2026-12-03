@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Pagination from '../../../components/Pagination';
 import scrollToTop from '../../../utils/scrollUtils';
 import GiaoDichFilterCard from '../components/GiaoDichFilterCard';
+import GiaoDichFormModal from '../components/GiaoDichFormModal';
 import GiaoDichTable from '../components/GiaoDichTable';
 import {
   GiaoDichEmptyData,
@@ -10,7 +11,6 @@ import {
   GiaoDichError,
   GiaoDichLoading,
 } from '../components/GiaoDichListStates';
-import ThemGiaoDichModal from '../components/ThemGiaoDichModal';
 import XoaGiaoDichModal from '../components/XoaGiaoDichModal';
 import { GIAO_DICH_LIST_PATH, GIAO_DICH_PAGE_SIZE } from '../constants/giaoDichOptions';
 import useDanhSachGiaoDich from '../hooks/useDanhSachGiaoDich';
@@ -141,10 +141,10 @@ export default function DanhSachGiaoDichPage() {
         onConfirm={confirmDelete}
       />
 
-      <ThemGiaoDichModal
+      <GiaoDichFormModal
         isOpen={isThemOpen}
         onClose={() => setIsThemOpen(false)}
-        onCreated={handleCreated}
+        onSaved={handleCreated}
       />
     </div>
   );
