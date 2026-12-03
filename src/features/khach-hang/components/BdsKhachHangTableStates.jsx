@@ -1,40 +1,31 @@
-import Icon from '../../../components/Icon';
-import styles from './BdsKhachHangTable.module.css';
+import {
+  KhachHangTableActionButton,
+  KhachHangTableSkeleton,
+  KhachHangTableStateBox,
+} from './KhachHangTableFeedback';
 
-const SKELETON_ROWS = ['row-1', 'row-2', 'row-3', 'row-4', 'row-5'];
+const BDS_SKELETON_COLUMNS = [
+  { key: 'code', width: '56px' },
+  { key: 'type', width: '52px' },
+  { key: 'address', width: '190px' },
+  { key: 'area', width: '48px' },
+  { key: 'price', width: '100px' },
+  { key: 'note', width: '96px' },
+  { key: 'status', width: '68px' },
+  { key: 'action', width: '96px' },
+];
 
 export function BdsKhachHangTableSkeleton() {
   return (
-    <div
-      className={styles.skeletonList}
-      aria-busy="true"
-      aria-label="Đang tải danh sách bất động sản"
-    >
-      {SKELETON_ROWS.map((rowKey) => (
-        <div key={rowKey} className={styles.skeletonRow}>
-          <span className={`${styles.skeletonBar} ${styles.skCode}`} />
-          <span className={`${styles.skeletonBar} ${styles.skType}`} />
-          <span className={`${styles.skeletonBar} ${styles.skAddress}`} />
-          <span className={`${styles.skeletonBar} ${styles.skArea}`} />
-          <span className={`${styles.skeletonBar} ${styles.skPrice}`} />
-          <span className={`${styles.skeletonBar} ${styles.skNote}`} />
-          <span className={`${styles.skeletonBar} ${styles.skStatus}`} />
-          <span className={`${styles.skeletonBar} ${styles.skAction}`} />
-        </div>
-      ))}
-    </div>
+    <KhachHangTableSkeleton
+      columnWidths={BDS_SKELETON_COLUMNS}
+      ariaLabel="Đang tải danh sách bất động sản"
+    />
   );
 }
 
 export function BdsKhachHangEmptyData() {
-  return (
-    <div className={styles.stateBox}>
-      <div className={styles.stateIconCircle}>
-        <Icon name="home" size={24} />
-      </div>
-      <h3 className={styles.stateTitle}>Khách hàng chưa có bất động sản</h3>
-    </div>
-  );
+  return <KhachHangTableStateBox icon="home" title="Khách hàng chưa có bất động sản" />;
 }
 
 export function BdsKhachHangEmptySearch({ maKh, appliedKeyword, onReset }) {
@@ -44,56 +35,35 @@ export function BdsKhachHangEmptySearch({ maKh, appliedKeyword, onReset }) {
     : `Không có bất động sản nào phù hợp với bộ lọc trong danh sách của ${ownerCode}.`;
 
   return (
-    <div className={styles.stateBox} role="status">
-      <div className={styles.stateIconCircle}>
-        <Icon name="search" size={24} />
-      </div>
-      <h3 className={styles.stateTitle}>Không tìm thấy thông tin.</h3>
-      <p className={styles.stateDesc}>{desc}</p>
-      <button type="button" className={styles.stateButton} onClick={onReset}>
-        Xóa tìm kiếm
-      </button>
-    </div>
+    <KhachHangTableStateBox
+      icon="search"
+      role="status"
+      title="Không tìm thấy thông tin."
+      description={desc}
+    >
+      <KhachHangTableActionButton label="Xóa tìm kiếm" onClick={onReset} />
+    </KhachHangTableStateBox>
   );
 }
 
 export function BdsKhachHangError({ isNotFound, onRetry, onBackToList }) {
   return (
-    <div className={styles.stateBox} role="alert">
-      <div className={`${styles.stateIconCircle} ${styles.errorCircle}`}>
-        <Icon name="warning" size={24} />
-      </div>
-      <h3 className={styles.stateTitle}>
-        {isNotFound ? 'Không tìm thấy khách hàng' : 'Không thể tải danh sách bất động sản'}
-      </h3>
-      <p className={styles.stateDesc}>
-        {isNotFound
+    <KhachHangTableStateBox
+      icon="warning"
+      tone="error"
+      role="alert"
+      title={isNotFound ? 'Không tìm thấy khách hàng' : 'Không thể tải danh sách bất động sản'}
+      description={
+        isNotFound
           ? 'Hồ sơ khách hàng không tồn tại hoặc đã bị xóa khỏi hệ thống.'
-          : 'Đã xảy ra lỗi khi tải dữ liệu. Vui lòng thử lại.'}
-      </p>
+          : 'Đã xảy ra lỗi khi tải dữ liệu. Vui lòng thử lại.'
+      }
+    >
       {isNotFound ? (
-        <button type="button" className={styles.stateButton} onClick={onBackToList}>
-          Quay lại danh sách Khách hàng
-        </button>
+        <KhachHangTableActionButton label="Quay lại danh sách Khách hàng" onClick={onBackToList} />
       ) : (
-        <button type="button" className={styles.stateButton} onClick={onRetry}>
-          Thử lại
-        </button>
+        <KhachHangTableActionButton label="Thử lại" onClick={onRetry} />
       )}
-    </div>
-  );
-}
-
-export function BdsKhachHangInlineError({ onRetry }) {
-  return (
-    <div className={styles.inlineErrorBanner} role="alert">
-      <div className={styles.inlineErrorContent}>
-        <Icon name="warning" size={18} />
-        <span>Không thể cập nhật dữ liệu mới. Đang giữ danh sách hiện có.</span>
-      </div>
-      <button type="button" className={styles.inlineRetryButton} onClick={onRetry}>
-        Thử lại
-      </button>
-    </div>
+    </KhachHangTableStateBox>
   );
 }

@@ -1,45 +1,39 @@
-import Icon from '../../../components/Icon';
+import {
+  KhachHangTableActionButton,
+  KhachHangTableSkeleton,
+  KhachHangTableStateBox,
+} from './KhachHangTableFeedback';
 import styles from './NhuCauPhuHopBdsTable.module.css';
 
-const SKELETON_ROWS = ['row-1', 'row-2', 'row-3', 'row-4', 'row-5'];
+const MATCHING_SKELETON_COLUMNS = [
+  { key: 'code', width: '64px' },
+  { key: 'name', width: '140px' },
+  { key: 'type', width: '68px' },
+  { key: 'location', width: '68px' },
+  { key: 'area', width: '110px' },
+  { key: 'budget', width: '110px' },
+  { key: 'reason', width: '220px' },
+];
 
 export function NhuCauPhuHopBdsSkeleton() {
   return (
-    <div
-      className={styles.skeletonList}
-      aria-busy="true"
-      aria-label="Đang tải danh sách nhu cầu phù hợp"
-    >
-      {SKELETON_ROWS.map((rowKey) => (
-        <div key={rowKey} className={styles.skeletonRow}>
-          <span className={`${styles.skeletonBar} ${styles.skCode}`} />
-          <span className={`${styles.skeletonBar} ${styles.skName}`} />
-          <span className={`${styles.skeletonBar} ${styles.skSmall}`} />
-          <span className={`${styles.skeletonBar} ${styles.skSmall}`} />
-          <span className={`${styles.skeletonBar} ${styles.skMedium}`} />
-          <span className={`${styles.skeletonBar} ${styles.skMedium}`} />
-          <span className={`${styles.skeletonBar} ${styles.skReason}`} />
-        </div>
-      ))}
-    </div>
+    <KhachHangTableSkeleton
+      columnWidths={MATCHING_SKELETON_COLUMNS}
+      ariaLabel="Đang tải danh sách nhu cầu phù hợp"
+    />
   );
 }
 
 export function NhuCauPhuHopBdsEmpty({ onBack }) {
   return (
-    <div className={styles.stateBox} role="status">
-      <div className={styles.stateIconCircle}>
-        <Icon name="search" size={24} />
-      </div>
-      <h3 className={styles.stateTitle}>Chưa có nhu cầu phù hợp</h3>
-      <p className={styles.stateDesc}>
-        Hiện chưa có nhu cầu mua đã duyệt nào đạt ngưỡng phù hợp (từ 60 điểm trở lên) cho bất động
-        sản này.
-      </p>
-      <button type="button" className={styles.stateButton} onClick={onBack}>
-        Quay lại danh sách BĐS
-      </button>
-    </div>
+    <KhachHangTableStateBox
+      icon="search"
+      role="status"
+      title="Chưa có nhu cầu phù hợp"
+      description="Hiện chưa có nhu cầu mua đã duyệt nào đạt ngưỡng phù hợp (từ 60 điểm trở lên) cho bất động sản này."
+    >
+      <KhachHangTableActionButton label="Quay lại danh sách BĐS" onClick={onBack} />
+    </KhachHangTableStateBox>
   );
 }
 
@@ -50,12 +44,12 @@ export function NhuCauPhuHopBdsError({ errorStatus, errorMessage, onRetry, onBac
 
   let title = 'Không thể tải danh sách nhu cầu phù hợp';
   let desc = errorMessage || 'Đã xảy ra lỗi khi tải dữ liệu. Vui lòng thử lại.';
-  let iconClass = `${styles.stateIconCircle} ${styles.errorCircle}`;
+  let tone = 'error';
 
   if (isSold) {
     title = errorMessage || 'Bất động sản đã bán';
     desc = 'Bất động sản đã hoàn tất giao dịch nên không còn lọc nhu cầu mua phù hợp.';
-    iconClass = `${styles.stateIconCircle} ${styles.warningCircle}`;
+    tone = 'warning';
   } else if (isNotFound) {
     title = errorMessage || 'Không tìm thấy bất động sản';
     desc = 'Bất động sản không tồn tại hoặc đã bị xóa khỏi hệ thống.';
@@ -65,58 +59,38 @@ export function NhuCauPhuHopBdsError({ errorStatus, errorMessage, onRetry, onBac
   }
 
   return (
-    <div className={styles.stateBox} role="alert">
-      <div className={iconClass}>
-        <Icon name="warning" size={24} />
-      </div>
-      <h3 className={styles.stateTitle}>{title}</h3>
-      <p className={styles.stateDesc}>{desc}</p>
+    <KhachHangTableStateBox
+      icon="warning"
+      tone={tone}
+      role="alert"
+      title={title}
+      description={desc}
+    >
       {isSold || isNotFound || isForbidden ? (
-        <button type="button" className={styles.stateButton} onClick={onBack}>
-          Quay lại danh sách BĐS
-        </button>
+        <KhachHangTableActionButton label="Quay lại danh sách BĐS" onClick={onBack} />
       ) : (
-        <button type="button" className={styles.stateButton} onClick={onRetry}>
-          Thử lại
-        </button>
+        <KhachHangTableActionButton label="Thử lại" onClick={onRetry} />
       )}
-    </div>
-  );
-}
-
-export function NhuCauPhuHopBdsInlineError({ errorMessage, onRetry }) {
-  return (
-    <div className={styles.inlineErrorBanner} role="alert">
-      <div className={styles.inlineErrorContent}>
-        <Icon name="warning" size={18} />
-        <span>{errorMessage || 'Không thể cập nhật dữ liệu mới. Đang giữ danh sách hiện có.'}</span>
-      </div>
-      <button type="button" className={styles.inlineRetryButton} onClick={onRetry}>
-        Thử lại
-      </button>
-    </div>
+    </KhachHangTableStateBox>
   );
 }
 
 export function NhuCauPhuHopBdsOwnerMismatch({ batDongSan, onOpenOwnerRoute, onBack }) {
   const ownerCode = batDongSan?.maKh || 'chủ sở hữu';
   return (
-    <div className={styles.stateBox} role="alert">
-      <div className={`${styles.stateIconCircle} ${styles.warningCircle}`}>
-        <Icon name="warning" size={24} />
-      </div>
-      <h3 className={styles.stateTitle}>Bất động sản không thuộc khách hàng trên đường dẫn</h3>
-      <p className={styles.stateDesc}>
-        {`${batDongSan?.maBds || 'Bất động sản này'} thuộc về ${ownerCode}. Vui lòng mở đúng trang của khách hàng sở hữu để tiếp tục.`}
-      </p>
+    <KhachHangTableStateBox
+      icon="warning"
+      tone="warning"
+      role="alert"
+      title="Bất động sản không thuộc khách hàng trên đường dẫn"
+      description={`${batDongSan?.maBds || 'Bất động sản này'} thuộc về ${ownerCode}. Vui lòng mở đúng trang của khách hàng sở hữu để tiếp tục.`}
+    >
       <div className={styles.stateActions}>
         <button type="button" className={styles.primaryStateButton} onClick={onOpenOwnerRoute}>
           {`Chuyển tới ${ownerCode}`}
         </button>
-        <button type="button" className={styles.stateButton} onClick={onBack}>
-          {`Danh sách BĐS của ${ownerCode}`}
-        </button>
+        <KhachHangTableActionButton label={`Danh sách BĐS của ${ownerCode}`} onClick={onBack} />
       </div>
-    </div>
+    </KhachHangTableStateBox>
   );
 }
