@@ -240,8 +240,42 @@
 .footer {
   display: flex;
   justify-content: flex-end;
+  gap: var(--space-12);
   padding-top: var(--space-16);
   border-top: 1px solid var(--color-neutral-100);
+}
+
+.resetButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-height: 40px;
+  padding: 0 var(--space-20);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-full);
+  background-color: var(--color-white);
+  color: var(--color-neutral-900);
+  font-family: inherit;
+  font-size: var(--text-body-size);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.resetButton:hover:not(:disabled) {
+  background-color: var(--color-neutral-50);
+  border-color: var(--color-neutral-400);
+}
+
+.resetButton:disabled {
+  color: var(--color-neutral-400);
+  cursor: not-allowed;
+}
+
+.resetButton:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
 }
 
 .submitButton {

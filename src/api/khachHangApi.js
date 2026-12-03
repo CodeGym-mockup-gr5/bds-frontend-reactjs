@@ -30,6 +30,11 @@ export async function getChiTietKhachHang(id) {
   return response.data;
 }
 
+export async function createKhachHang(payload) {
+  const response = await axiosClient.post('/khach-hang', payload);
+  return response.data;
+}
+
 export async function updateKhachHang(id, payload) {
   const response = await axiosClient.put(`/khach-hang/${id}`, payload);
   return response.data;
@@ -46,6 +51,7 @@ export default {
   yeuCauDangTinBan,
   getDanhSachKhachHang,
   getChiTietKhachHang,
+  createKhachHang,
   updateKhachHang,
   deleteKhachHang,
 };
