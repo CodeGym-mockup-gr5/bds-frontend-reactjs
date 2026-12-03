@@ -58,30 +58,47 @@ function Field({
 }
 
 /**
- * SRS 5.8.4 / E3, E4: what happens to the property when the status moves to or away from Thành công.
- * Shown on edit only; on create the status is picked before anything depends on it.
+ * What saving the edit will do besides the fields themselves (SRS 5.8.4):
+ * E3 the property sold by this transaction is for sale again when the transaction stops being
+ * Thành công or moves to another property; E4 a newly sold property becomes Đã bán and the other
+ * transactions in progress on it fail; E2 a staff member can no longer edit once it leaves Đang xử lý.
  */
-function CanhBaoTinhTrang({ giaoDich, tinhTrangMoi }) {
-  const maBds = giaoDich.batDongSan?.maBds || 'của giao dịch';
-  if (tinhTrangMoi === THANH_CONG && giaoDich.tinhTrang !== THANH_CONG) {
-    return (
-      <div className={styles.warning} role="status">
-        <p className={styles.warningTitle}>Lưu với tình trạng Thành công</p>
-        <p className={styles.warningText}>
-          {`BĐS ${maBds} chuyển sang Đã bán (Q06). Các giao dịch Đang xử lý khác của ${maBds} chuyển Thất bại. Sau khi lưu chỉ Admin sửa được.`}
+function canhBaoKhiLuu({ giaoDich, form, laNhanVienThuong }) {
+  const daThanhCong = giaoDich.tinhTrang === THANH_CONG;
+  const thanhCongMoi = form.tinhTrang === THANH_CONG;
+  const doiBds = Boolean(form.bds) && form.bds.id !== giaoDich.batDongSan?.id;
+  const maBdsCu = giaoDich.batDongSan?.maBds;
+  const maBdsMoi = form.bds?.maBds;
+  const lines = [];
+
+  if (daThanhCong && maBdsCu && (doiBds || !thanhCongMoi)) {
+    lines.push(`BĐS ${maBdsCu} trở lại Có sẵn.`);
+  }
+  if (thanhCongMoi && maBdsMoi && (!daThanhCong || doiBds)) {
+    lines.push(
+      `BĐS ${maBdsMoi} chuyển sang Đã bán (Q06). Các giao dịch Đang xử lý khác của ${maBdsMoi} chuyển Thất bại.`,
+    );
+  }
+  if (laNhanVienThuong && giaoDich.tinhTrang === 'DANG_XU_LY' && form.tinhTrang !== 'DANG_XU_LY') {
+    lines.push('Sau khi lưu chỉ Admin sửa được.');
+  }
+  return lines;
+}
+
+function CanhBaoKhiLuu({ lines }) {
+  if (!lines.length) {
+    return null;
+  }
+  return (
+    <div className={styles.warning} role="status">
+      <p className={styles.warningTitle}>Lưu ý khi lưu</p>
+      {lines.map((line) => (
+        <p key={line} className={styles.warningText}>
+          {line}
         </p>
-      </div>
-    );
-  }
-  if (giaoDich.tinhTrang === THANH_CONG && tinhTrangMoi !== THANH_CONG) {
-    return (
-      <div className={styles.warning} role="status">
-        <p className={styles.warningTitle}>Bỏ tình trạng Thành công</p>
-        <p className={styles.warningText}>{`BĐS ${maBds} sẽ trở lại Có sẵn.`}</p>
-      </div>
-    );
-  }
-  return null;
+      ))}
+    </div>
+  );
 }
 
 function GiaoDichForm({ formId, giaoDich, state }) {
@@ -122,7 +139,7 @@ function GiaoDichForm({ formId, giaoDich, state }) {
     <form id={formId} className={styles.form} onSubmit={handleSubmit} noValidate>
       <p className={styles.required}>
         {isEdit
-          ? 'Mã giao dịch, nhân viên, BĐS và bên bán không sửa được. Các trường có dấu * là bắt buộc'
+          ? 'Mã giao dịch không sửa được. Các trường có dấu * là bắt buộc'
           : 'Các trường có dấu * là bắt buộc'}
       </p>
 
@@ -143,11 +160,15 @@ function GiaoDichForm({ formId, giaoDich, state }) {
           />
         </Field>
 
-        {laAdmin && !isEdit ? (
+        {laAdmin ? (
           <Field
             id={fieldId('nhanVien')}
             label="Nhân viên giao dịch"
-            hint="Chỉ Admin được chọn nhân viên khác"
+            hint={
+              isEdit
+                ? 'Admin được giao giao dịch cho nhân viên khác'
+                : 'Chỉ Admin được chọn nhân viên khác'
+            }
             error={errors.nhanVien}
           >
             <select
@@ -157,9 +178,10 @@ function GiaoDichForm({ formId, giaoDich, state }) {
               aria-describedby={describe('nhanVien')}
               onChange={(event) => changeField('nhanVienId', event.target.value)}
             >
-              <option value="">{`${tenNhanVien} (tôi)`}</option>
+              {/* Empty keeps the default: the current staff member (edit) or oneself (create). */}
+              <option value="">{`${tenNhanVien || '-'} ${isEdit ? '(hiện tại)' : '(tôi)'}`}</option>
               {danhSachNhanVien
-                .filter((nv) => nv.id !== profile?.id)
+                .filter((nv) => nv.id !== nhanVien?.id)
                 .map((nv) => (
                   <option key={nv.id} value={nv.id}>
                     {formatMaVaTen(nv.maNv, nv.hoTen)}
@@ -182,51 +204,34 @@ function GiaoDichForm({ formId, giaoDich, state }) {
           </Field>
         )}
 
-        {isEdit ? (
-          <Field
+        {/* SRS 5.8.4: the property can be changed on edit too; the backend frees the old one (E3). */}
+        <Field
+          id={fieldId('bds')}
+          label="Bất động sản"
+          required
+          fullWidth
+          hint="Chỉ hiện BĐS đang Có sẵn. Tìm theo mã BĐS"
+          error={errors.bds}
+        >
+          <GiaoDichCombobox
             id={fieldId('bds')}
-            label="Bất động sản"
-            fullWidth
-            hint="Không đổi BĐS sau khi tạo. Cần đổi thì tạo giao dịch mới"
-            error={errors.bds}
-          >
-            <input
-              id={fieldId('bds')}
-              className={styles.control}
-              value={form.bds ? bdsLabel(form.bds) : ''}
-              aria-describedby={describe('bds')}
-              disabled
-            />
-          </Field>
-        ) : (
-          <Field
-            id={fieldId('bds')}
-            label="Bất động sản"
-            required
-            fullWidth
-            hint="Chỉ hiện BĐS đang Có sẵn. Tìm theo mã BĐS"
-            error={errors.bds}
-          >
-            <GiaoDichCombobox
-              id={fieldId('bds')}
-              queryKey={BDS_PICKER_QUERY_KEY}
-              value={form.bds}
-              onChange={(bds) => changeField('bds', bds)}
-              fetchOptions={timBatDongSan}
-              getOptionLabel={bdsLabel}
-              renderOption={(bds) => (
-                <>
-                  <strong>{bds.maBds}</strong>
-                  {` · Chủ: ${formatMaVaTen(bds.maKh, bds.tenChuSoHuu)}`}
-                </>
-              )}
-              placeholder="Nhập mã BĐS, ví dụ BDS303"
-              invalid={Boolean(errors.bds)}
-              describedBy={describe('bds')}
-              emptyText="Không có BĐS đang Có sẵn khớp mã này"
-            />
-          </Field>
-        )}
+            queryKey={BDS_PICKER_QUERY_KEY}
+            value={form.bds}
+            onChange={(bds) => changeField('bds', bds)}
+            fetchOptions={timBatDongSan}
+            getOptionLabel={bdsLabel}
+            renderOption={(bds) => (
+              <>
+                <strong>{bds.maBds}</strong>
+                {` · Chủ: ${formatMaVaTen(bds.maKh, bds.tenChuSoHuu)}`}
+              </>
+            )}
+            placeholder="Nhập mã BĐS, ví dụ BDS303"
+            invalid={Boolean(errors.bds)}
+            describedBy={describe('bds')}
+            emptyText="Không có BĐS đang Có sẵn khớp mã này"
+          />
+        </Field>
 
         <Field
           id={fieldId('khMua')}
@@ -258,11 +263,7 @@ function GiaoDichForm({ formId, giaoDich, state }) {
           />
         </Field>
 
-        <Field
-          id={fieldId('benBan')}
-          label="Bên bán"
-          hint={isEdit ? 'Chủ sở hữu BĐS' : 'Tự điền theo chủ sở hữu BĐS'}
-        >
+        <Field id={fieldId('benBan')} label="Bên bán" hint="Tự điền theo chủ sở hữu BĐS">
           <input
             id={fieldId('benBan')}
             className={styles.control}
@@ -366,7 +367,16 @@ function GiaoDichForm({ formId, giaoDich, state }) {
         </Field>
       </div>
 
-      {isEdit && <CanhBaoTinhTrang giaoDich={giaoDich} tinhTrangMoi={form.tinhTrang} />}
+      {isEdit && (
+        <CanhBaoKhiLuu
+          lines={canhBaoKhiLuu({
+            giaoDich,
+            form,
+            // Wait for the profile: until it loads nobody is known to be a plain staff member.
+            laNhanVienThuong: Boolean(profile) && !laAdmin,
+          })}
+        />
+      )}
 
       <div className={styles.profit} aria-live="polite">
         <p className={styles.profitTitle}>

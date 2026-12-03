@@ -83,9 +83,10 @@ function createFormFrom(giaoDich) {
 }
 
 /**
- * Form shared by create (SRS 5.8.3) and edit (SRS 5.8.4). With giaoDich the form edits it: the code,
- * staff member, property and seller stay as they are and only the other fields are sent as changed.
- * soTien keeps digits only; the input shows them grouped.
+ * Form shared by create (SRS 5.8.3) and edit (SRS 5.8.4). With giaoDich the form edits it and starts
+ * from its current values; only the code cannot change. Edit is a PUT, so every field is sent each time.
+ * An empty nhanVienId keeps the current staff member (edit) or means the signed-in one (create); only
+ * Admin can pick someone else (A1). soTien keeps digits only; the input shows them grouped.
  */
 export default function useGiaoDichForm({ giaoDich = null, onSaved = undefined } = {}) {
   const isEdit = Boolean(giaoDich);
@@ -98,7 +99,7 @@ export default function useGiaoDichForm({ giaoDich = null, onSaved = undefined }
   const profileQuery = useQuery({
     queryKey: ['giao-dich-nhan-vien-hien-tai', user?.id],
     queryFn: getProfileNhanVien,
-    enabled: Boolean(user?.id) && !isEdit,
+    enabled: Boolean(user?.id),
   });
   const profile = profileQuery.data?.data ?? null;
   const laAdmin = Boolean(profile?.laAdmin);
@@ -106,7 +107,7 @@ export default function useGiaoDichForm({ giaoDich = null, onSaved = undefined }
   const nhanVienQuery = useQuery({
     queryKey: ['giao-dich-chon-nhan-vien'],
     queryFn: () => getDanhSachNhanVien({ size: NHAN_VIEN_PAGE_SIZE, sort: 'maNv,asc' }),
-    enabled: laAdmin && !isEdit,
+    enabled: laAdmin,
   });
   const danhSachNhanVien = nhanVienQuery.data?.data?.content ?? [];
 
@@ -114,9 +115,12 @@ export default function useGiaoDichForm({ giaoDich = null, onSaved = undefined }
   const bdsQuery = useQuery({
     queryKey: [BDS_DA_CHON_QUERY_KEY, form.bds?.id],
     queryFn: () => getChiTietBatDongSan(form.bds.id),
-    enabled: Boolean(form.bds?.id) && !isEdit,
+    enabled: Boolean(form.bds?.id),
   });
-  const bdsChiTiet = isEdit ? giaoDich.batDongSan : (bdsQuery.data?.data ?? null);
+  // On edit the transaction already carries its property, used until (or if) the detail is not there.
+  const bdsBanDau =
+    isEdit && form.bds?.id && form.bds.id === giaoDich.batDongSan?.id ? giaoDich.batDongSan : null;
+  const bdsChiTiet = bdsQuery.data?.data ?? bdsBanDau;
 
   const mutation = useMutation({
     mutationFn: (payload) =>
@@ -179,7 +183,7 @@ export default function useGiaoDichForm({ giaoDich = null, onSaved = undefined }
     setBannerMessage('');
     mutation.mutate({
       // Empty keeps the current staff member on edit and means the signed-in one on create.
-      nhanVienId: !isEdit && laAdmin && form.nhanVienId ? Number(form.nhanVienId) : null,
+      nhanVienId: laAdmin && form.nhanVienId ? Number(form.nhanVienId) : null,
       moTa: form.moTa.trim() || null,
       khMuaId: form.khMua.id,
       khBanId: form.bds.khachHangId,
