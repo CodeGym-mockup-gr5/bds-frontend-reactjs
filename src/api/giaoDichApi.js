@@ -15,6 +15,11 @@ export async function createGiaoDich(payload) {
   return response.data;
 }
 
+export async function updateGiaoDich(id, payload) {
+  const response = await axiosClient.put(`/giao-dich/${id}`, payload);
+  return response.data;
+}
+
 export async function deleteGiaoDich(id) {
   const response = await axiosClient.delete(`/giao-dich/${id}`);
   return response.data;
@@ -24,5 +29,6 @@ export default {
   getDanhSachGiaoDich,
   getGiaoDichById,
   createGiaoDich,
+  updateGiaoDich,
   deleteGiaoDich,
 };

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { getChiTietBatDongSan } from '../../../api/batDongSanApi';
-import { createGiaoDich } from '../../../api/giaoDichApi';
+import { createGiaoDich, updateGiaoDich } from '../../../api/giaoDichApi';
 import { getDanhSachNhanVien } from '../../../api/nhanVienApi';
 import { getProfileNhanVien } from '../../../api/nhanVienProfileApi';
 import useAuth from '../../../hooks/useAuth';
@@ -10,6 +10,7 @@ import { THONG_KE_QUERY_KEY } from '../../thong-ke/constants/thongKeOptions';
 import {
   BDS_DA_CHON_QUERY_KEY,
   BDS_PICKER_QUERY_KEY,
+  CHI_TIET_GIAO_DICH_QUERY_KEY,
   GIAO_DICH_QUERY_KEY,
 } from '../constants/giaoDichOptions';
 import { tinhLoiNhuan } from '../utils/giaoDichFormat';
@@ -24,10 +25,12 @@ import {
 } from '../utils/giaoDichValidation';
 
 const MSG_THEM_THANH_CONG = 'Thêm giao dịch thành công';
+const MSG_SUA_THANH_CONG = 'Cập nhật giao dịch thành công';
 const MSG_LOI_MAC_DINH = 'Đã xảy ra lỗi, vui lòng thử lại.';
 const NHAN_VIEN_PAGE_SIZE = 100;
+const THANH_CONG = 'THANH_CONG';
 
-function createInitialForm() {
+function createEmptyForm() {
   return {
     nhanVienId: '',
     bds: null,
@@ -40,11 +43,56 @@ function createInitialForm() {
   };
 }
 
-/** Create form state (SRS 5.8.3). soTien keeps digits only; the input shows them grouped. */
-export default function useThemGiaoDichForm({ onCreated = undefined } = {}) {
+// 1800000000.00 -> "1800000000"; the input shows the digits grouped.
+function toSoTienDigits(value) {
+  if (value === null || value === undefined) {
+    return '';
+  }
+  return String(value).split('.')[0].replace(/\D/g, '');
+}
+
+// 1.50 -> "1,5", the way the user types a rate.
+function toTyLeText(value) {
+  const number = Number(value);
+  return value === null || value === undefined || !Number.isFinite(number)
+    ? ''
+    : String(number).replace('.', ',');
+}
+
+/** Edit form starts from the transaction; the property and the seller keep the picker's shape. */
+function createFormFrom(giaoDich) {
+  const { batDongSan, benBan } = giaoDich;
+  return {
+    nhanVienId: '',
+    bds: batDongSan
+      ? {
+          id: batDongSan.id,
+          maBds: batDongSan.maBds,
+          khachHangId: benBan?.id ?? null,
+          maKh: benBan?.maKh ?? '',
+          tenChuSoHuu: benBan?.hoTen ?? '',
+        }
+      : null,
+    khMua: giaoDich.benMua,
+    soTien: toSoTienDigits(giaoDich.soTien),
+    ngayGd: giaoDich.ngayGd ?? '',
+    tyLeHoaHong: toTyLeText(giaoDich.tyLeHoaHong),
+    tinhTrang: giaoDich.tinhTrang ?? 'DANG_XU_LY',
+    moTa: giaoDich.moTa ?? '',
+  };
+}
+
+/**
+ * Form shared by create (SRS 5.8.3) and edit (SRS 5.8.4). With giaoDich the form edits it and starts
+ * from its current values; only the code cannot change. Edit is a PUT, so every field is sent each time.
+ * An empty nhanVienId keeps the current staff member (edit) or means the signed-in one (create); only
+ * Admin can pick someone else (A1). soTien keeps digits only; the input shows them grouped.
+ */
+export default function useGiaoDichForm({ giaoDich = null, onSaved = undefined } = {}) {
+  const isEdit = Boolean(giaoDich);
   const queryClient = useQueryClient();
   const { user, showToast } = useAuth();
-  const [form, setForm] = useState(createInitialForm);
+  const [form, setForm] = useState(() => (isEdit ? createFormFrom(giaoDich) : createEmptyForm()));
   const [errors, setErrors] = useState({});
   const [bannerMessage, setBannerMessage] = useState('');
 
@@ -69,23 +117,28 @@ export default function useThemGiaoDichForm({ onCreated = undefined } = {}) {
     queryFn: () => getChiTietBatDongSan(form.bds.id),
     enabled: Boolean(form.bds?.id),
   });
-  const bdsChiTiet = bdsQuery.data?.data ?? null;
+  // On edit the transaction already carries its property, used until (or if) the detail is not there.
+  const bdsBanDau =
+    isEdit && form.bds?.id && form.bds.id === giaoDich.batDongSan?.id ? giaoDich.batDongSan : null;
+  const bdsChiTiet = bdsQuery.data?.data ?? bdsBanDau;
 
   const mutation = useMutation({
-    mutationFn: (payload) => createGiaoDich(payload),
+    mutationFn: (payload) =>
+      isEdit ? updateGiaoDich(giaoDich.id, payload) : createGiaoDich(payload),
     onSuccess: (_response, payload) => {
       queryClient.invalidateQueries({ queryKey: [GIAO_DICH_QUERY_KEY] });
+      queryClient.invalidateQueries({ queryKey: [CHI_TIET_GIAO_DICH_QUERY_KEY] });
       // The picker caches its suggestions, so a property sold just now must not be offered again.
       queryClient.invalidateQueries({ queryKey: [BDS_PICKER_QUERY_KEY] });
       queryClient.invalidateQueries({ queryKey: [BDS_DA_CHON_QUERY_KEY] });
-      if (payload.tinhTrang === 'THANH_CONG') {
-        // E4: the property becomes DA_BAN and the sale counts in the statistics.
+      if (payload.tinhTrang === THANH_CONG || giaoDich?.tinhTrang === THANH_CONG) {
+        // E3, E4: the property becomes DA_BAN or CO_SAN again, and the statistics change.
         queryClient.invalidateQueries({ queryKey: [QUAN_LY_BDS_QUERY_KEY] });
         queryClient.invalidateQueries({ queryKey: ['batDongSan'] });
         queryClient.invalidateQueries({ queryKey: [THONG_KE_QUERY_KEY] });
       }
-      showToast(MSG_THEM_THANH_CONG, 'success');
-      onCreated?.();
+      showToast(isEdit ? MSG_SUA_THANH_CONG : MSG_THEM_THANH_CONG, 'success');
+      onSaved?.();
     },
     onError: (error) => {
       const { fieldErrors, message } = mapServerErrors(error, MSG_LOI_MAC_DINH);
@@ -117,7 +170,7 @@ export default function useThemGiaoDichForm({ onCreated = undefined } = {}) {
   };
 
   const submit = () => {
-    // Pressing Enter twice quickly must not send the create request twice.
+    // Pressing Enter twice quickly must not send the request twice.
     if (mutation.isPending) {
       return;
     }
@@ -129,6 +182,7 @@ export default function useThemGiaoDichForm({ onCreated = undefined } = {}) {
     }
     setBannerMessage('');
     mutation.mutate({
+      // Empty keeps the current staff member on edit and means the signed-in one on create.
       nhanVienId: laAdmin && form.nhanVienId ? Number(form.nhanVienId) : null,
       moTa: form.moTa.trim() || null,
       khMuaId: form.khMua.id,
@@ -142,6 +196,7 @@ export default function useThemGiaoDichForm({ onCreated = undefined } = {}) {
   };
 
   return {
+    isEdit,
     form,
     errors,
     bannerMessage,

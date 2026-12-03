@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { formatArea, formatCurrency, formatDate } from '../../../utils/format';
 import {
@@ -5,6 +6,7 @@ import {
   ChiTietGiaoDichLoading,
   ChiTietGiaoDichNotFound,
 } from '../components/ChiTietGiaoDichStates';
+import GiaoDichFormModal from '../components/GiaoDichFormModal';
 import GiaoDichInfoField from '../components/GiaoDichInfoField';
 import GiaoDichStatusBadge from '../components/GiaoDichStatusBadge';
 import XoaGiaoDichModal from '../components/XoaGiaoDichModal';
@@ -141,6 +143,7 @@ function TomTatTaiChinh({ giaoDich }) {
 export default function ChiTietGiaoDichPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const [isSuaOpen, setIsSuaOpen] = useState(false);
   const { giaoDich, isPending, isNotFound, isError, errorMessage, refetch } =
     useChiTietGiaoDich(id);
   const { selectedGiaoDich, isDeleting, openDeleteModal, closeDeleteModal, confirmDelete } =
@@ -177,13 +180,7 @@ export default function ChiTietGiaoDichPage() {
             </button>
           )}
           {giaoDich.coTheSua && (
-            /* SRS 5.8.4: the edit form is built in the next part. */
-            <button
-              type="button"
-              className={styles.editButton}
-              disabled
-              title="Chức năng sửa giao dịch đang được phát triển"
-            >
+            <button type="button" className={styles.editButton} onClick={() => setIsSuaOpen(true)}>
               Sửa thông tin
             </button>
           )}
@@ -203,6 +200,14 @@ export default function ChiTietGiaoDichPage() {
         isDeleting={isDeleting}
         onClose={closeDeleteModal}
         onConfirm={confirmDelete}
+      />
+
+      {/* SRS 5.8.4: the detail reloads after saving, so the buttons follow the new permissions. */}
+      <GiaoDichFormModal
+        isOpen={isSuaOpen}
+        giaoDich={giaoDich}
+        onClose={() => setIsSuaOpen(false)}
+        onSaved={() => setIsSuaOpen(false)}
       />
     </div>
   );
