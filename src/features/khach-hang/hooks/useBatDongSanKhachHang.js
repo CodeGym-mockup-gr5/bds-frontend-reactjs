@@ -101,7 +101,7 @@ export default function useBatDongSanKhachHang(khachHangId) {
   };
 
   const handleXemNhuCau = (batDongSan) => {
-    if (!batDongSan?.id) {
+    if (!batDongSan?.id || batDongSan.tinhTrang === 'DA_BAN') {
       return;
     }
     navigate(`/admin/khach-hang/${khachHangId}/bat-dong-san/${batDongSan.id}/nhu-cau-phu-hop`);

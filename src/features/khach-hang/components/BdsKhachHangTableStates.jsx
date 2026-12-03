@@ -13,7 +13,6 @@ export function BdsKhachHangTableSkeleton() {
       {SKELETON_ROWS.map((rowKey) => (
         <div key={rowKey} className={styles.skeletonRow}>
           <span className={`${styles.skeletonBar} ${styles.skCode}`} />
-          <span className={`${styles.skeletonBar} ${styles.skKh}`} />
           <span className={`${styles.skeletonBar} ${styles.skType}`} />
           <span className={`${styles.skeletonBar} ${styles.skAddress}`} />
           <span className={`${styles.skeletonBar} ${styles.skArea}`} />
@@ -81,6 +80,20 @@ export function BdsKhachHangError({ isNotFound, onRetry, onBackToList }) {
           Thử lại
         </button>
       )}
+    </div>
+  );
+}
+
+export function BdsKhachHangInlineError({ onRetry }) {
+  return (
+    <div className={styles.inlineErrorBanner} role="alert">
+      <div className={styles.inlineErrorContent}>
+        <Icon name="warning" size={18} />
+        <span>Không thể cập nhật dữ liệu mới. Đang giữ danh sách hiện có.</span>
+      </div>
+      <button type="button" className={styles.inlineRetryButton} onClick={onRetry}>
+        Thử lại
+      </button>
     </div>
   );
 }

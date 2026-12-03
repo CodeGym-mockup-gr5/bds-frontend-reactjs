@@ -11,12 +11,13 @@ import {
   BdsKhachHangEmptyData,
   BdsKhachHangEmptySearch,
   BdsKhachHangError,
+  BdsKhachHangInlineError,
   BdsKhachHangTableSkeleton,
 } from './BdsKhachHangTableStates';
 import styles from './BdsKhachHangTable.module.css';
 
-function getHeaderStatusText(totalElements, isTableLoading, isError) {
-  if (isError) {
+function getHeaderStatusText(totalElements, isTableLoading, isError, hasData) {
+  if (isError && !hasData) {
     return 'Tải dữ liệu thất bại';
   }
   if (isTableLoading) {
@@ -54,24 +55,28 @@ export default function BdsKhachHangTable({
   onBackToList,
   onXemNhuCau,
 }) {
-  const showEmpty = !isTableLoading && !isError && items.length === 0;
-  const showRows = !isTableLoading && !isError && items.length > 0;
+  const hasData = items.length > 0;
+  const showEmpty = !isTableLoading && !isError && !hasData;
+  const showFullError = !isTableLoading && isError && !hasData;
+  const showInlineError = !isTableLoading && isError && hasData;
+  const showRows = !isTableLoading && hasData;
 
   return (
     <section className={styles.card} aria-label="Danh sách bất động sản">
       <div className={styles.cardHeader}>
         <h2 className={styles.cardTitle}>Danh sách bất động sản</h2>
         <span className={styles.headerMeta} role="status">
-          {getHeaderStatusText(totalElements, isTableLoading, isError)}
+          {getHeaderStatusText(totalElements, isTableLoading, isError, hasData)}
         </span>
       </div>
+
+      {showInlineError && <BdsKhachHangInlineError onRetry={onRetry} />}
 
       <div className={styles.scroller} aria-busy={isTableLoading}>
         <table className={styles.table}>
           <thead>
             <tr>
               <th>Mã BĐS</th>
-              <th>Mã KH</th>
               <th>Loại BĐS</th>
               <th>Địa chỉ / Vị trí / Hướng</th>
               <th className={styles.alignRight}>Diện tích</th>
@@ -86,15 +91,13 @@ export default function BdsKhachHangTable({
             <tbody className={isFetching ? styles.bodyUpdating : ''}>
               {items.map((item) => {
                 const subLocation = formatViTriHuong(item.viTri, item.huong);
+                const isSold = item.tinhTrang === 'DA_BAN';
                 return (
                   <tr key={item.id}>
                     <td>
                       <Link to={`/bat-dong-san/${item.id}`} className={styles.codeLink}>
                         {item.maBds}
                       </Link>
-                    </td>
-                    <td>
-                      <span className={styles.customerCode}>{item.maKh || maKh || '—'}</span>
                     </td>
                     <td className={styles.typeCell}>{formatLoaiBds(item.loaiBds)}</td>
                     <td className={styles.addressCell}>
@@ -115,6 +118,10 @@ export default function BdsKhachHangTable({
                       <button
                         type="button"
                         className={styles.demandButton}
+                        disabled={isSold}
+                        title={
+                          isSold ? 'Bất động sản đã bán nên không lọc nhu cầu phù hợp' : undefined
+                        }
                         onClick={() => onXemNhuCau(item)}
                       >
                         Xem nhu cầu
@@ -130,7 +137,7 @@ export default function BdsKhachHangTable({
         {isTableLoading && <BdsKhachHangTableSkeleton />}
       </div>
 
-      {isError && (
+      {showFullError && (
         <BdsKhachHangError isNotFound={isNotFound} onRetry={onRetry} onBackToList={onBackToList} />
       )}
 
