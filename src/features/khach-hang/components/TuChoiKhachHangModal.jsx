@@ -113,20 +113,40 @@ function TuChoiKhachHangModalBody({
   );
 }
 
-export default function TuChoiKhachHangModal({ khachHang, isRejecting, onClose, onConfirm }) {
+export default function TuChoiKhachHangModal({
+  khachHang,
+  isRejecting,
+  serverError = '',
+  onClearServerError = null,
+  onClose,
+  onConfirm,
+}) {
   const [lyDo, setLyDo] = useState('');
   const [error, setError] = useState('');
+  const displayError = error || serverError;
 
   const handleChangeLyDo = (nextValue) => {
     setLyDo(nextValue);
     if (error && nextValue.trim()) {
       setError('');
     }
+    if (serverError) {
+      onClearServerError?.();
+    }
   };
 
   const handleSelectSuggestion = (suggestion) => {
     setLyDo(suggestion);
     setError('');
+    if (serverError) {
+      onClearServerError?.();
+    }
+  };
+
+  const handleClose = () => {
+    setLyDo('');
+    setError('');
+    onClose?.();
   };
 
   const handleSubmit = () => {
@@ -141,7 +161,7 @@ export default function TuChoiKhachHangModal({ khachHang, isRejecting, onClose, 
   return (
     <Modal
       isOpen={Boolean(khachHang)}
-      onClose={isRejecting ? undefined : onClose}
+      onClose={isRejecting ? undefined : handleClose}
       closeOnBackdropClick={false}
       maxWidth="540px"
       title="Từ chối yêu cầu đăng tin bán"
@@ -150,7 +170,7 @@ export default function TuChoiKhachHangModal({ khachHang, isRejecting, onClose, 
           <button
             type="button"
             className={styles.cancelButton}
-            onClick={onClose}
+            onClick={handleClose}
             disabled={isRejecting}
           >
             Hủy
@@ -173,7 +193,7 @@ export default function TuChoiKhachHangModal({ khachHang, isRejecting, onClose, 
           khachHang={khachHang}
           isRejecting={isRejecting}
           lyDo={lyDo}
-          error={error}
+          error={displayError}
           onChangeLyDo={handleChangeLyDo}
           onSelectSuggestion={handleSelectSuggestion}
         />

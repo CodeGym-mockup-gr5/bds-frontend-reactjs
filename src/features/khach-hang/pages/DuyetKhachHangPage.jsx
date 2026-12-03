@@ -35,6 +35,8 @@ export default function DuyetKhachHangPage() {
     confirmApprove,
     rejectedKhachHang,
     isRejecting,
+    rejectFieldError,
+    clearRejectFieldError,
     openRejectModal,
     closeRejectModal,
     confirmReject,
@@ -133,6 +135,8 @@ export default function DuyetKhachHangPage() {
       <TuChoiKhachHangModal
         khachHang={rejectedKhachHang}
         isRejecting={isRejecting}
+        serverError={rejectFieldError}
+        onClearServerError={clearRejectFieldError}
         onClose={closeRejectModal}
         onConfirm={confirmReject}
       />
