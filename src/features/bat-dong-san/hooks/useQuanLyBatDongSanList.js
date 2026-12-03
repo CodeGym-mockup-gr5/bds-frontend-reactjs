@@ -57,6 +57,7 @@ export default function useQuanLyBatDongSanList() {
       page,
     ],
     queryFn: () => getDanhSachBatDongSanQuanLy(buildSearchParams(appliedFilter, page)),
+    enabled: Boolean(userKey),
     placeholderData: keepPreviousData,
   });
 

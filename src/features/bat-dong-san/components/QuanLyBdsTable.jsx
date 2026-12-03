@@ -40,7 +40,7 @@ export default function QuanLyBdsTable({
                       ariaLabel={`Xem chi tiết bất động sản ${item.maBds}`}
                       onClick={() => onViewDetail(item)}
                     />
-                    {canDelete && (
+                    {canDelete && item.tinhTrang !== 'DA_BAN' && (
                       <TableActionButton
                         icon="trash"
                         label="Xóa"

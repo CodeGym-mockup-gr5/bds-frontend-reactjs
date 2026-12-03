@@ -18,6 +18,10 @@ export default function useXoaBatDongSan() {
     },
     onError: (error) => {
       setSelectedBds(null);
+      const status = error?.response?.status;
+      if (status === 404 || status === 409) {
+        queryClient.invalidateQueries({ queryKey: [QUAN_LY_BDS_QUERY_KEY] });
+      }
       const message =
         error?.response?.data?.message || 'Không thể xóa bất động sản. Vui lòng thử lại.';
       showToast(message, 'error');
