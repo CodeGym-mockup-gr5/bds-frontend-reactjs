@@ -25,6 +25,8 @@ export default function SuaThongTinCaNhanPage() {
         profile.soDienThoai,
         profile.email,
         profile.soCccd,
+        profile.trangThaiDuyet,
+        profile.coTheSuaThongTinDinhDanh,
       ].join('|')
     : 'empty';
 

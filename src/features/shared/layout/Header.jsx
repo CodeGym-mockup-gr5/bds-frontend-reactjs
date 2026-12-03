@@ -2,7 +2,7 @@ import { useState, useCallback } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import useAuth from '../../../hooks/useAuth';
 import useHeader from '../../../hooks/useHeader';
-import useYeuCauDangTin from '../../../hooks/useYeuCauDangTin';
+import useYeuCauDangTinFlow from '../../../hooks/useYeuCauDangTinFlow';
 import HeaderLogo from './components/HeaderLogo';
 import HeaderNav from './components/HeaderNav';
 import HeaderActions from './components/HeaderActions';
@@ -23,10 +23,10 @@ export default function Header({ onOpenLogin = null, onOpenRegister = null }) {
     menuItems,
   } = useHeader();
 
-  const yeuCauMutation = useYeuCauDangTin();
+  const yeuCauFlow = useYeuCauDangTinFlow();
+  const { openXacNhan, openTuChoi, isTuChoi } = yeuCauFlow;
 
   const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
-  const [isYeuCauModalOpen, setIsYeuCauModalOpen] = useState(false);
 
   const showDangTin = !location.pathname.includes('/dang-tin') && (!isLoggedIn || isKhachHang);
 
@@ -47,7 +47,8 @@ export default function Header({ onOpenLogin = null, onOpenRegister = null }) {
       if (refetchSellerStatus) refetchSellerStatus();
       return showToast('Không thể xác nhận quyền đăng tin lúc này. Đang thử lại...', 'error');
     }
-    if (user.laKhBan === false) return setIsYeuCauModalOpen(true);
+    if (user.laKhBan === false) return openXacNhan();
+    if (isTuChoi) return openTuChoi();
     return navigate('/dang-tin');
   }, [
     isLoggedIn,
@@ -58,26 +59,10 @@ export default function Header({ onOpenLogin = null, onOpenRegister = null }) {
     navigate,
     refetchSellerStatus,
     showToast,
+    openXacNhan,
+    openTuChoi,
+    isTuChoi,
   ]);
-
-  const handleConfirmYeuCau = useCallback(() => {
-    yeuCauMutation.mutate(undefined, {
-      onSuccess: (res) => {
-        setIsYeuCauModalOpen(false);
-        showToast(
-          res?.message || 'Đã gửi yêu cầu đăng tin bán, vui lòng chờ Admin duyệt',
-          'success',
-        );
-      },
-      onError: (err) => {
-        setIsYeuCauModalOpen(false);
-        showToast(
-          err?.response?.data?.message || 'Không thể gửi yêu cầu đăng tin bán lúc này',
-          'error',
-        );
-      },
-    });
-  }, [yeuCauMutation, showToast]);
 
   const handleLogout = useCallback(() => {
     setIsAccountMenuOpen(false);
@@ -109,10 +94,12 @@ export default function Header({ onOpenLogin = null, onOpenRegister = null }) {
       </div>
 
       <YeuCauDangTinModal
-        isOpen={isYeuCauModalOpen}
-        isLoading={yeuCauMutation.isPending}
-        onClose={() => setIsYeuCauModalOpen(false)}
-        onConfirm={handleConfirmYeuCau}
+        variant={yeuCauFlow.modalVariant}
+        lyDoTuChoi={yeuCauFlow.lyDoTuChoi}
+        isLoading={yeuCauFlow.isPending}
+        onClose={yeuCauFlow.closeModal}
+        onConfirm={yeuCauFlow.confirmYeuCau}
+        onGoToProfile={yeuCauFlow.goToProfile}
       />
     </header>
   );

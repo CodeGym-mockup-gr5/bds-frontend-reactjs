@@ -191,7 +191,8 @@ export default function RegisterForm({
           <RegisterField
             name="soCccd"
             label="Số CCCD"
-            optionalText="(Không bắt buộc)"
+            required={values.muonDangTinBan}
+            optionalText={values.muonDangTinBan ? '' : '(Không bắt buộc)'}
             placeholder="VD: 012345678901"
             value={values.soCccd}
             error={fieldErrors.soCccd}

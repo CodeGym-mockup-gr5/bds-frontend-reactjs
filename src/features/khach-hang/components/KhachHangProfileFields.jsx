@@ -1,6 +1,10 @@
 import { LockedCodeField } from '../../nhan-vien/components/ProfileExtraFields';
 import ProfileTextField from '../../nhan-vien/components/ProfileTextField';
 import styles from '../../nhan-vien/components/SuaThongTinCaNhanForm.module.css';
+import useGuiLaiYeuCauDangTin from '../hooks/useGuiLaiYeuCauDangTin';
+import DangTinBanStatus from './DangTinBanStatus';
+
+const LOCKED_HINT = 'Liên hệ quản lý để thay đổi';
 
 function formatLoaiKhachHang(profile) {
   const roles = [];
@@ -9,54 +13,91 @@ function formatLoaiKhachHang(profile) {
   return roles.length > 0 ? roles.join(' & ') : 'Khách hàng';
 }
 
-function formatTrangThaiDangTin(profile) {
-  if (profile?.trangThaiDuyet === 'CHO_DUYET') return 'Chờ duyệt';
-  if (profile?.laKhBan) return 'Đã duyệt';
-  return 'Chưa đăng ký bán';
+function DinhDanhField({ canEdit, label, name, profile, form, required, placeholder, type }) {
+  if (!canEdit) {
+    return <LockedCodeField label={label} value={profile?.[name] || ''} hint={LOCKED_HINT} />;
+  }
+  return (
+    <ProfileTextField
+      label={label}
+      name={name}
+      type={type}
+      placeholder={placeholder}
+      value={form.values[name]}
+      required={required}
+      disabled={form.disabled}
+      error={form.errors[name]}
+      inputRef={form.registerFieldRef(name)}
+      onChange={form.onChange}
+      onBlur={form.onBlur}
+    />
+  );
 }
 
 export default function KhachHangProfileFields({
   profile,
-  canEditCccd = false,
-  soCccdValue,
-  soCccdError,
+  canEditDinhDanh = false,
+  isKhBan = false,
+  isDirty = false,
+  values,
+  errors,
   disabled,
+  registerFieldRef,
   onChange,
   onBlur,
+  onCccdError,
 }) {
+  const { guiLai, isPending } = useGuiLaiYeuCauDangTin({ onCccdError });
+  const form = { values, errors, disabled, registerFieldRef, onChange, onBlur };
+
   return (
     <>
-      {canEditCccd ? (
-        <ProfileTextField
-          label="Số CCCD"
-          name="soCccd"
-          placeholder="Nhập 12 chữ số CCCD (chỉ bổ sung một lần, sau khi lưu sẽ bị khóa)"
-          value={soCccdValue}
-          disabled={disabled}
-          error={soCccdError}
-          onChange={onChange}
-          onBlur={onBlur}
-        />
-      ) : (
-        <LockedCodeField
-          label="Số CCCD"
-          value={profile?.soCccd || ''}
-          hint="Liên hệ quản lý để thay đổi"
-        />
-      )}
-
       <div className={styles.twoColGrid}>
-        <LockedCodeField
-          label="Vai trò khách hàng"
-          value={formatLoaiKhachHang(profile)}
-          hint="Vai trò được hệ thống ghi nhận"
+        <DinhDanhField
+          canEdit={canEditDinhDanh}
+          profile={profile}
+          form={form}
+          label="Số điện thoại"
+          name="soDienThoai"
+          type="tel"
+          placeholder="VD: 0905123456"
+          required
         />
-        <LockedCodeField
-          label="Trạng thái duyệt đăng tin"
-          value={formatTrangThaiDangTin(profile)}
-          hint="Do Quản trị viên phê duyệt"
+        <DinhDanhField
+          canEdit={canEditDinhDanh}
+          profile={profile}
+          form={form}
+          label="Email"
+          name="email"
+          type="email"
+          placeholder="VD: nguyenvanan@gmail.com"
+          required
         />
       </div>
+
+      <DinhDanhField
+        canEdit={canEditDinhDanh}
+        profile={profile}
+        form={form}
+        label="Số CCCD"
+        name="soCccd"
+        placeholder="Nhập 12 chữ số CCCD"
+        required={isKhBan}
+      />
+
+      <LockedCodeField
+        label="Vai trò khách hàng"
+        value={formatLoaiKhachHang(profile)}
+        hint="Vai trò được hệ thống ghi nhận"
+      />
+
+      <DangTinBanStatus
+        profile={profile}
+        isPending={isPending}
+        hasUnsavedChanges={isDirty}
+        disabled={disabled}
+        onGuiLai={guiLai}
+      />
     </>
   );
 }

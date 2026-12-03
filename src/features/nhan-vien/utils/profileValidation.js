@@ -1,14 +1,21 @@
 const NAME_REGEX = /^[\p{L} ]+$/u;
 const CCCD_REGEX = /^\d{12}$/;
+const PHONE_REGEX = /^0\d{9}$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/;
+
+const MSG_KHACH_BAN_CAN_CCCD = 'Khách bán cần có số CCCD';
 
 export const EDITABLE_FIELDS = ['hoTen', 'ngaySinh', 'gioiTinh', 'diaChi'];
+export const DINH_DANH_FIELDS = ['soDienThoai', 'email', 'soCccd'];
 
-export function canEditKhachHangCccd(profile, isKhachHang = false) {
-  return Boolean(isKhachHang && !String(profile?.soCccd || '').trim());
+export function canEditKhachHangDinhDanh(profile, isKhachHang = false) {
+  return Boolean(isKhachHang && profile?.coTheSuaThongTinDinhDanh === true);
 }
 
-export function getEditableFields(isKhachHang = false, canEditCccd = false) {
-  return isKhachHang && canEditCccd ? [...EDITABLE_FIELDS, 'soCccd'] : EDITABLE_FIELDS;
+export function getEditableFields(isKhachHang = false, canEditDinhDanh = false) {
+  return isKhachHang && canEditDinhDanh
+    ? [...EDITABLE_FIELDS, ...DINH_DANH_FIELDS]
+    : EDITABLE_FIELDS;
 }
 
 export function buildProfileFormValues(profile, { isKhachHang = false } = {}) {
@@ -19,6 +26,8 @@ export function buildProfileFormValues(profile, { isKhachHang = false } = {}) {
     diaChi: profile?.diaChi || '',
   };
   if (isKhachHang) {
+    base.soDienThoai = profile?.soDienThoai || '';
+    base.email = profile?.email || '';
     base.soCccd = profile?.soCccd || '';
   }
   return base;
@@ -45,7 +54,7 @@ function isPastDate(dateText) {
   return inputDate < today;
 }
 
-export function validateProfileField(name, value, { isKhachHang = false } = {}) {
+export function validateProfileField(name, value, { isKhachHang = false, isKhBan = false } = {}) {
   const text = typeof value === 'string' ? value.trim() : '';
 
   if (name === 'hoTen') {
@@ -73,8 +82,21 @@ export function validateProfileField(name, value, { isKhachHang = false } = {}) 
     return '';
   }
 
+  if (name === 'soDienThoai') {
+    if (!text) return 'Xin mời nhập đầy đủ thông tin';
+    if (!PHONE_REGEX.test(text)) return 'Số điện thoại không hợp lệ';
+    return '';
+  }
+
+  if (name === 'email') {
+    if (!text) return 'Xin mời nhập đầy đủ thông tin';
+    if (text.length > 254) return 'Email tối đa 254 ký tự';
+    if (!EMAIL_REGEX.test(text)) return 'Email không hợp lệ';
+    return '';
+  }
+
   if (name === 'soCccd') {
-    if (!text) return '';
+    if (!text) return isKhBan ? MSG_KHACH_BAN_CAN_CCCD : '';
     if (!CCCD_REGEX.test(text)) return 'Số CCCD gồm đúng 12 chữ số';
     return '';
   }
@@ -84,11 +106,11 @@ export function validateProfileField(name, value, { isKhachHang = false } = {}) 
 
 export function validateAllProfileFields(
   values,
-  { isKhachHang = false, canEditCccd = false } = {},
+  { isKhachHang = false, canEditDinhDanh = false, isKhBan = false } = {},
 ) {
   const errors = {};
-  getEditableFields(isKhachHang, canEditCccd).forEach((field) => {
-    const message = validateProfileField(field, values[field], { isKhachHang });
+  getEditableFields(isKhachHang, canEditDinhDanh).forEach((field) => {
+    const message = validateProfileField(field, values[field], { isKhachHang, isKhBan });
     if (message) {
       errors[field] = message;
     }

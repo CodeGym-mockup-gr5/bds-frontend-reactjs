@@ -52,6 +52,8 @@ export default function DangTinPage() {
         <form ref={form.formRef} className={styles.form} onSubmit={form.handleSubmit} noValidate>
           <QuyenDangTinNotice
             quyen={quyenDangTin.quyen}
+            lyDoTuChoi={quyenDangTin.lyDoTuChoi}
+            profilePath={quyenDangTin.profilePath}
             onOpenYeuCau={quyenDangTin.openYeuCauModal}
             onRetry={() => quyenDangTin.refetchQuyen()}
           />
@@ -109,10 +111,12 @@ export default function DangTinPage() {
       </div>
 
       <YeuCauDangTinModal
-        isOpen={quyenDangTin.isYeuCauModalOpen}
+        variant={quyenDangTin.yeuCauModalVariant}
+        lyDoTuChoi={quyenDangTin.lyDoTuChoi}
         isLoading={quyenDangTin.isYeuCauPending}
         onClose={quyenDangTin.closeYeuCauModal}
         onConfirm={quyenDangTin.confirmYeuCau}
+        onGoToProfile={quyenDangTin.goToProfile}
       />
     </div>
   );
