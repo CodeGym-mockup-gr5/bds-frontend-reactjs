@@ -1,8 +1,15 @@
+import { Link } from 'react-router-dom';
 import { QUYEN_DANG_TIN } from '../hooks/useQuyenDangTin';
 import { WarningIcon } from './DangTinIcons';
 import styles from './QuyenDangTinNotice.module.css';
 
-export default function QuyenDangTinNotice({ quyen, onOpenYeuCau, onRetry }) {
+export default function QuyenDangTinNotice({
+  quyen,
+  lyDoTuChoi = '',
+  profilePath,
+  onOpenYeuCau,
+  onRetry,
+}) {
   if (quyen === QUYEN_DANG_TIN.DA_DUYET) return null;
 
   if (quyen === QUYEN_DANG_TIN.DANG_TAI) {
@@ -19,6 +26,27 @@ export default function QuyenDangTinNotice({ quyen, onOpenYeuCau, onRetry }) {
       <div className={`${styles.notice} ${styles.noticeWarning}`} role="status">
         <WarningIcon className={styles.warningIcon} />
         <p className={styles.title}>Tài khoản đang chờ Admin duyệt để đăng tin bán</p>
+      </div>
+    );
+  }
+
+  if (quyen === QUYEN_DANG_TIN.TU_CHOI) {
+    return (
+      <div className={`${styles.notice} ${styles.noticeError}`} role="alert">
+        <WarningIcon className={styles.errorIcon} />
+        <div className={styles.body}>
+          <p className={styles.title}>
+            {lyDoTuChoi
+              ? `Yêu cầu đăng tin bán đã bị từ chối: ${lyDoTuChoi}`
+              : 'Yêu cầu đăng tin bán đã bị từ chối'}
+          </p>
+          <p className={styles.text}>
+            Vui lòng cập nhật thông tin cá nhân rồi gửi lại yêu cầu để Admin duyệt.
+          </p>
+        </div>
+        <Link to={profilePath} className={styles.actionButton}>
+          Cập nhật thông tin cá nhân
+        </Link>
       </div>
     );
   }

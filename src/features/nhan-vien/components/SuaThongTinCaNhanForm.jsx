@@ -18,7 +18,11 @@ export default function SuaThongTinCaNhanForm({
     errors,
     errorCount,
     serverError,
-    canEditCccd,
+    canEditDinhDanh,
+    isKhBan,
+    isDirty,
+    registerFieldRef,
+    showFieldError,
     handleChange,
     handleBlur,
     handleReset,
@@ -104,36 +108,40 @@ export default function SuaThongTinCaNhanForm({
           onBlur={handleBlur}
         />
 
-        <div className={styles.twoColGrid}>
-          <LockedCodeField
-            label="Số điện thoại"
-            value={profile?.soDienThoai || ''}
-            hint="Liên hệ quản lý để thay đổi"
-          />
-
-          <LockedCodeField
-            label="Email"
-            value={profile?.email || ''}
-            hint="Liên hệ quản lý để thay đổi"
-          />
-        </div>
-
         {isKhachHang ? (
           <KhachHangProfileFields
             profile={profile}
-            canEditCccd={canEditCccd}
-            soCccdValue={values.soCccd}
-            soCccdError={errors.soCccd}
+            canEditDinhDanh={canEditDinhDanh}
+            isKhBan={isKhBan}
+            isDirty={isDirty}
+            values={values}
+            errors={errors}
             disabled={isSubmitting}
+            registerFieldRef={registerFieldRef}
             onChange={handleChange}
             onBlur={handleBlur}
+            onCccdError={(message) => showFieldError('soCccd', message)}
           />
         ) : (
-          <LockedCodeField
-            label="Chức vụ"
-            value={formatChucVu(profile?.chucVu, profile?.laAdmin)}
-            hint="Chức vụ do Quản trị viên quản lý"
-          />
+          <>
+            <div className={styles.twoColGrid}>
+              <LockedCodeField
+                label="Số điện thoại"
+                value={profile?.soDienThoai || ''}
+                hint="Liên hệ quản lý để thay đổi"
+              />
+              <LockedCodeField
+                label="Email"
+                value={profile?.email || ''}
+                hint="Liên hệ quản lý để thay đổi"
+              />
+            </div>
+            <LockedCodeField
+              label="Chức vụ"
+              value={formatChucVu(profile?.chucVu, profile?.laAdmin)}
+              hint="Chức vụ do Quản trị viên quản lý"
+            />
+          </>
         )}
 
         <div className={styles.formFooter}>
