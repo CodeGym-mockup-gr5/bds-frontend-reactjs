@@ -1,3 +1,5 @@
+import styles from './mapLinks.module.css';
+
 export const DEFAULT_MAP_CENTER = [16.0544, 108.2022];
 export const DEFAULT_MAP_ZOOM = 13;
 export const PINNED_MAP_ZOOM = 16;
@@ -9,7 +11,7 @@ export const OSM_ATTRIBUTION =
 const REALIA_PIN_SVG = [
   '<svg xmlns="http://www.w3.org/2000/svg" width="30" height="40" viewBox="0 0 30 40">',
   '<path d="M15 0C6.716 0 0 6.716 0 15c0 10.5 15 25 15 25s15-14.5 15-25C30 6.716 23.284 0 15 0z"',
-  ' fill="#8B1717" stroke="#FFFFFF" stroke-width="2"/>',
+  ' fill="currentColor" stroke="#FFFFFF" stroke-width="2"/>',
   '<circle cx="15" cy="14" r="5" fill="#FFFFFF"/>',
   '</svg>',
 ].join('');
@@ -51,7 +53,7 @@ export function buildGoogleMapsDirectionsUrl({ viDo, kinhDo, diaChi }) {
 
 export function createRealiaPinIcon(L) {
   return L.divIcon({
-    className: '',
+    className: styles.realiaMapPin,
     html: REALIA_PIN_SVG,
     iconSize: [30, 40],
     iconAnchor: [15, 40],

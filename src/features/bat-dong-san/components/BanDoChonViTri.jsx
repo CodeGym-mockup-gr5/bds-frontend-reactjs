@@ -73,7 +73,6 @@ export default function BanDoChonViTri({
       mapInstanceRef.current = null;
       markerRef.current = null;
     };
-    // Khởi tạo map một lần; cập nhật marker thực hiện ở effect bên dưới
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
