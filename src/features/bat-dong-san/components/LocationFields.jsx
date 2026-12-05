@@ -1,9 +1,17 @@
 import { DIA_CHI_MAX_LENGTH, HUONG_OPTIONS, VI_TRI_OPTIONS } from '../constants/batDongSanOptions';
+import BanDoChonViTri from './BanDoChonViTri';
 import SelectField from './SelectField';
 import TextField from './TextField';
 import styles from './DangTinForm.module.css';
 
-export default function LocationFields({ values, errors, onChange, onBlur }) {
+export default function LocationFields({
+  values,
+  errors,
+  disabled = false,
+  onChange,
+  onBlur,
+  onChangeCoordinates,
+}) {
   return (
     <>
       <TextField
@@ -16,6 +24,14 @@ export default function LocationFields({ values, errors, onChange, onBlur }) {
         error={errors.diaChi}
         onChange={onChange}
         onBlur={onBlur}
+      />
+      <BanDoChonViTri
+        diaChi={values.diaChi}
+        viDo={values.viDo}
+        kinhDo={values.kinhDo}
+        error={errors.viDo || errors.kinhDo}
+        disabled={disabled}
+        onChangeCoordinates={onChangeCoordinates}
       />
       <div className={styles.twoColumns}>
         <SelectField
