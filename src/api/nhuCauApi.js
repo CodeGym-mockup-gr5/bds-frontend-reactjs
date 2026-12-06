@@ -28,6 +28,11 @@ export async function getNhuCauCuaKhachHang(khachHangId, params = {}) {
   return response.data;
 }
 
+export async function taoNhuCauChoKhachHang(khachHangId, payload) {
+  const response = await axiosClient.post(`/khach-hang/${khachHangId}/nhu-cau`, payload);
+  return response.data;
+}
+
 export async function getDanhSachNhuCau(params) {
   const response = await axiosClient.get('/nhu-cau', { params });
   return response.data;
@@ -54,6 +59,7 @@ export default {
   guiLaiNhuCauCuaToi,
   xoaNhuCauCuaToi,
   getNhuCauCuaKhachHang,
+  taoNhuCauChoKhachHang,
   getDanhSachNhuCau,
   getThongKeTrangThaiNhuCau,
   duyetNhuCau,

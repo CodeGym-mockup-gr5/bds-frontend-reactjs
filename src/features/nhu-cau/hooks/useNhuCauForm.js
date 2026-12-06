@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react';
+import { guiLaiNhuCauCuaToi, taoNhuCauCuaToi } from '../../../api/nhuCauApi';
 import useAuth from '../../../hooks/useAuth';
+import { getErrorMessage } from '../../../utils/apiError';
 import { NHU_CAU_QUERY_KEY } from '../constants/nhuCauOptions';
 import {
   INITIAL_VALUES,
@@ -12,14 +14,26 @@ import {
   validateField,
   validateValues,
 } from '../utils/nhuCauFormValidation';
-import { useGuiLaiNhuCauCuaToi, useTaoNhuCauCuaToi } from './useNhuCauCuaToiMutations';
+import { useNhuCauMutation } from './useNhuCauCuaToiMutations';
 import useXuLyNhuCauFeedback from './useXuLyNhuCauFeedback';
 
 const FEEDBACK_OPTIONS = { queryKeys: [NHU_CAU_QUERY_KEY], staleStatuses: [403, 404, 409] };
 const CREATE_SUCCESS = 'Thêm nhu cầu thành công';
 const RESEND_SUCCESS = 'Gửi lại nhu cầu thành công';
+const DEFAULT_ERROR = 'Đã có lỗi xảy ra, vui lòng thử lại.';
+const CUSTOMER_CONFIG = {
+  createRequest: taoNhuCauCuaToi,
+  resendRequest: guiLaiNhuCauCuaToi,
+  queryKeys: [NHU_CAU_QUERY_KEY],
+  successMessage: '',
+  showErrorInModal: false,
+};
 
-export default function useNhuCauForm() {
+export default function useNhuCauForm(config = CUSTOMER_CONFIG) {
+  const { createRequest, resendRequest, queryKeys, successMessage, showErrorInModal } = {
+    ...CUSTOMER_CONFIG,
+    ...config,
+  };
   const { showToast } = useAuth();
   const { notifyError } = useXuLyNhuCauFeedback(FEEDBACK_OPTIONS);
   const [isOpen, setIsOpen] = useState(false);
@@ -27,6 +41,7 @@ export default function useNhuCauForm() {
   const [values, setValues] = useState(INITIAL_VALUES);
   const [initialValues, setInitialValues] = useState(INITIAL_VALUES);
   const [errors, setErrors] = useState({});
+  const [generalError, setGeneralError] = useState('');
   const serverErrorFieldsRef = useRef(new Set());
   const formRef = useRef(null);
 
@@ -35,6 +50,7 @@ export default function useNhuCauForm() {
     setValues(nextValues);
     setInitialValues(nextValues);
     setErrors({});
+    setGeneralError('');
     serverErrorFieldsRef.current = new Set();
     setIsOpen(nextOpen);
   };
@@ -49,7 +65,15 @@ export default function useNhuCauForm() {
 
   const handleSuccess = (fallback) => (response) => {
     reset();
-    showToast(response?.message || fallback, 'success');
+    showToast(successMessage || response?.message || fallback, 'success');
+  };
+
+  const showGeneralError = (message) => {
+    if (showErrorInModal) {
+      setGeneralError(message);
+    } else {
+      showToast(message, 'error');
+    }
   };
 
   const handleError = (error) => {
@@ -62,20 +86,25 @@ export default function useNhuCauForm() {
         setErrors(fieldErrors);
         focusFirstInvalid();
       }
-      if (unmatched.length > 0) showToast(unmatched.join('. '), 'error');
+      if (unmatched.length > 0) showGeneralError(unmatched.join('. '));
       if (fields.length > 0 || unmatched.length > 0) return;
+    }
+    if (showErrorInModal) {
+      setGeneralError(getErrorMessage(error, DEFAULT_ERROR));
+      return;
     }
     notifyError(error, reset);
   };
 
-  const taoMutation = useTaoNhuCauCuaToi({
+  const taoMutation = useNhuCauMutation((payload) => createRequest(payload), queryKeys, {
     onSuccess: handleSuccess(CREATE_SUCCESS),
     onError: handleError,
   });
-  const guiLaiMutation = useGuiLaiNhuCauCuaToi({
-    onSuccess: handleSuccess(RESEND_SUCCESS),
-    onError: handleError,
-  });
+  const guiLaiMutation = useNhuCauMutation(
+    ({ id, payload }) => resendRequest(id, payload),
+    queryKeys,
+    { onSuccess: handleSuccess(RESEND_SUCCESS), onError: handleError },
+  );
   const isPending = taoMutation.isPending || guiLaiMutation.isPending;
   const isDirty = target ? hasFormChanges(values, initialValues) : true;
 
@@ -128,6 +157,7 @@ export default function useNhuCauForm() {
     const nextErrors = validateValues(values);
     serverErrorFieldsRef.current = new Set();
     setErrors(nextErrors);
+    setGeneralError('');
     if (Object.keys(nextErrors).length > 0) {
       focusFirstInvalid();
       return;
@@ -145,6 +175,7 @@ export default function useNhuCauForm() {
     target,
     values,
     errors,
+    generalError,
     isPending,
     isDirty,
     formRef,
