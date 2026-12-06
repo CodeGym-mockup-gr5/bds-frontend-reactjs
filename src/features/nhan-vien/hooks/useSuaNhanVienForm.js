@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { updateNhanVien } from '../../../api/nhanVienApi';
+import { getErrorMessage } from '../../../utils/apiError';
 import { NHAN_VIEN_QUERY_KEY } from '../constants/nhanVienConstants';
 import { validateAll, validateField } from '../utils/themNhanVienValidation';
 
@@ -29,7 +30,6 @@ export default function useSuaNhanVienForm({ employee, onSuccess, onCancel }) {
     soDienThoai: employee?.soDienThoai || '',
     email: employee?.email || '',
     chucVu: employee?.chucVu || '',
-    laAdmin: Boolean(employee?.laAdmin),
   });
 
   useEffect(() => {
@@ -44,7 +44,6 @@ export default function useSuaNhanVienForm({ employee, onSuccess, onCancel }) {
       soDienThoai: employee.soDienThoai || prev.soDienThoai,
       email: employee.email || prev.email,
       chucVu: employee.chucVu || prev.chucVu,
-      laAdmin: Boolean(employee.laAdmin),
     }));
   }, [employee]);
 
@@ -63,21 +62,25 @@ export default function useSuaNhanVienForm({ employee, onSuccess, onCancel }) {
       const message =
         errorData?.message || 'Đã có lỗi xảy ra khi cập nhật nhân viên. Vui lòng thử lại.';
 
-      const fieldErrors = {};
+      const collectedErrors = {};
       if (errorData?.errors && Array.isArray(errorData.errors)) {
         errorData.errors.forEach((err) => {
           if (err.field && err.message) {
-            fieldErrors[err.field] = err.message;
+            collectedErrors[err.field] = err.message;
           }
         });
       }
 
       if (errorData?.field && errorData?.message) {
-        fieldErrors[errorData.field] = errorData.message;
+        collectedErrors[errorData.field] = errorData.message;
       }
 
+      const { laAdmin: adminError, ...fieldErrors } = collectedErrors;
+
       const lowerMsg = message.toLowerCase();
-      if (
+      if (adminError) {
+        setGeneralError(getErrorMessage(error, adminError));
+      } else if (
         !fieldErrors.email &&
         (lowerMsg.includes('email') || lowerMsg.includes('tên đăng nhập'))
       ) {
@@ -143,7 +146,6 @@ export default function useSuaNhanVienForm({ employee, onSuccess, onCancel }) {
       soDienThoai: cleanPhone,
       email: formData.email.trim(),
       chucVu: formData.chucVu,
-      laAdmin: Boolean(formData.laAdmin),
     };
 
     mutation.mutate(payload);
