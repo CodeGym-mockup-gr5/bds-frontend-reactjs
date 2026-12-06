@@ -239,6 +239,26 @@
   border-radius: 50%;
 }
 
+.notificationBadge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 var(--space-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-danger-600);
+  border: 1.5px solid var(--color-white);
+  border-radius: var(--radius-full);
+  color: var(--color-white);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
 .userCapsuleWrapper {
   position: relative;
 }

@@ -7,7 +7,7 @@ import AccountDropdown from './AccountDropdown';
 export default function HeaderActions({
   isLoggedIn,
   user = null,
-  coThongBao = false,
+  soChuaDoc = 0,
   showDangTin = true,
   isSellerStatusLoading = false,
   onOpenLogin,
@@ -64,14 +64,16 @@ export default function HeaderActions({
   const isChoDuyet = user?.trangThaiDuyet === 'CHO_DUYET';
   const isDangTinDisabled = isChoDuyet || isSellerStatusLoading;
   const kyTuDaiDien = user?.kyTuDaiDien || getAvatarInitial(user);
+  const badgeText = soChuaDoc > 99 ? '99+' : String(soChuaDoc);
+  const notificationLabel = soChuaDoc > 0 ? `Thông báo (${soChuaDoc} chưa đọc)` : 'Thông báo';
 
   return (
     <div className={styles.actionsAuth}>
       <Link
         to="/thong-bao"
         className={styles.notificationButton}
-        aria-label="Thông báo"
-        title="Thông báo"
+        aria-label={notificationLabel}
+        title={notificationLabel}
       >
         <svg
           className={styles.notificationIcon}
@@ -85,7 +87,7 @@ export default function HeaderActions({
           <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
           <path d="M13.73 21a2 2 0 0 1-3.46 0" />
         </svg>
-        {coThongBao && <span className={styles.notificationDot} />}
+        {soChuaDoc > 0 && <span className={styles.notificationBadge}>{badgeText}</span>}
       </Link>
 
       {showDangTin && (

@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
 import ThongBaoFeedList from '../components/ThongBaoFeedList';
 import {
@@ -7,11 +7,12 @@ import {
   ThongBaoFeedLoading,
 } from '../components/ThongBaoFeedStates';
 import ThongBaoPagination from '../components/ThongBaoPagination';
-import useDanhSachThongBao from '../hooks/useDanhSachThongBao';
+import useSoThongBaoChuaDoc from '../hooks/useSoThongBaoChuaDoc';
+import useThongBaoCuaToi from '../hooks/useThongBaoCuaToi';
 import useScrollToTop from '../hooks/useScrollToTop';
 import styles from './ThongBaoPage.module.css';
 
-function ThongBaoFeedResults({ danhSach, onPageChange }) {
+function ThongBaoFeedResults({ danhSach, expandedId, onSelectItem, onPageChange }) {
   if (danhSach.isError) {
     return <ThongBaoFeedError onRetry={() => danhSach.refetch()} />;
   }
@@ -19,7 +20,7 @@ function ThongBaoFeedResults({ danhSach, onPageChange }) {
     return <ThongBaoFeedLoading />;
   }
   if (danhSach.totalElements === 0) {
-    return <ThongBaoFeedEmpty />;
+    return <ThongBaoFeedEmpty chiChuaDoc={danhSach.chiChuaDoc} />;
   }
 
   const isUpdating = danhSach.isFetching && danhSach.isPlaceholderData;
@@ -32,6 +33,8 @@ function ThongBaoFeedResults({ danhSach, onPageChange }) {
   return (
     <ThongBaoFeedList
       items={danhSach.items}
+      expandedId={expandedId}
+      onSelectItem={onSelectItem}
       isUpdating={isUpdating}
       footer={
         danhSach.totalPages > 1 ? (
@@ -54,7 +57,22 @@ function ThongBaoFeedResults({ danhSach, onPageChange }) {
 export default function ThongBaoPage() {
   const titleId = useId();
   const { ref: pageRef, scrollToTop } = useScrollToTop();
-  const danhSach = useDanhSachThongBao();
+  const danhSach = useThongBaoCuaToi();
+  const { soChuaDoc } = useSoThongBaoChuaDoc();
+  const [expandedId, setExpandedId] = useState(null);
+
+  const handleSelectItem = (item) => {
+    const key = item.thongBaoId ?? item.id;
+    setExpandedId((prev) => (prev === key ? null : key));
+    if (!item.daXem && item.thongBaoId) {
+      danhSach.markDaDoc(item.thongBaoId);
+    }
+  };
+
+  const handleChangeFilter = (chiChuaDoc) => {
+    setExpandedId(null);
+    danhSach.changeFilter(chiChuaDoc);
+  };
 
   return (
     <section ref={pageRef} className={styles.page} aria-labelledby={titleId}>
@@ -72,13 +90,53 @@ export default function ThongBaoPage() {
         </nav>
 
         <header className={styles.header}>
-          <h1 id={titleId} className={styles.title}>
-            Thông báo
-          </h1>
-          <p className={styles.subtitle}>Cập nhật các thông báo mới nhất từ trung tâm.</p>
+          <div className={styles.headerTop}>
+            <div>
+              <h1 id={titleId} className={styles.title}>
+                Thông báo của tôi
+              </h1>
+              <p className={styles.subtitle}>
+                Cập nhật các thông báo mới nhất từ trung tâm. Bấm vào thông báo để xem chi tiết.
+              </p>
+            </div>
+            <button
+              type="button"
+              className={styles.markAllButton}
+              disabled={soChuaDoc === 0 || danhSach.isMarkingAll}
+              onClick={() => danhSach.markAllDaDoc()}
+            >
+              {danhSach.isMarkingAll ? 'Đang xử lý...' : 'Đánh dấu tất cả đã đọc'}
+            </button>
+          </div>
+
+          <div className={styles.filterTabs} role="tablist" aria-label="Lọc thông báo">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={!danhSach.chiChuaDoc}
+              className={`${styles.filterTab} ${!danhSach.chiChuaDoc ? styles.filterTabActive : ''}`}
+              onClick={() => handleChangeFilter(false)}
+            >
+              Tất cả
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={danhSach.chiChuaDoc}
+              className={`${styles.filterTab} ${danhSach.chiChuaDoc ? styles.filterTabActive : ''}`}
+              onClick={() => handleChangeFilter(true)}
+            >
+              {soChuaDoc > 0 ? `Chưa đọc (${soChuaDoc})` : 'Chưa đọc'}
+            </button>
+          </div>
         </header>
 
-        <ThongBaoFeedResults danhSach={danhSach} onPageChange={scrollToTop} />
+        <ThongBaoFeedResults
+          danhSach={danhSach}
+          expandedId={expandedId}
+          onSelectItem={handleSelectItem}
+          onPageChange={scrollToTop}
+        />
       </div>
     </section>
   );
