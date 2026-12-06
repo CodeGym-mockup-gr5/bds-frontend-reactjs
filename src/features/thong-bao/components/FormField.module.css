@@ -1,14 +1,10 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
-}
-
-.errorSlot {
-  min-height: var(--text-caption-line-height);
 }
 
 .label {
+  margin-bottom: var(--space-8);
   font-size: var(--text-label-size);
   line-height: var(--text-label-line-height);
   font-weight: var(--text-label-weight);
@@ -62,14 +58,4 @@
 .invalid,
 .invalid:focus-visible {
   border-color: var(--color-danger-600);
-}
-
-.error {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  margin: 0;
-  font-size: var(--text-caption-size);
-  line-height: var(--text-caption-line-height);
-  color: var(--color-danger-600);
 }

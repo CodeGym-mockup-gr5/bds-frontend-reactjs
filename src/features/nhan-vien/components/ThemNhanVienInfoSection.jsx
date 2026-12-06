@@ -1,4 +1,6 @@
-import { LockIcon, SolidWarningCircleIcon, UserHeaderIcon } from './NhanVienIcons';
+import FieldError from '../../../components/FieldError';
+import { LockIcon, UserHeaderIcon } from './NhanVienIcons';
+import NhanVienTextField from './NhanVienTextField';
 
 export default function ThemNhanVienInfoSection({
   formData,
@@ -10,6 +12,7 @@ export default function ThemNhanVienInfoSection({
   isEdit = false,
 }) {
   const showError = (name) => Boolean(touched[name] && errors[name]);
+  const errorOf = (name) => (showError(name) ? errors[name] : '');
 
   return (
     <section aria-labelledby="section-employee-info">
@@ -50,213 +53,115 @@ export default function ThemNhanVienInfoSection({
               )}
             </span>
           </label>
+          <FieldError id="error-maNv" />
         </div>
 
-        {/* Họ và tên */}
-        <div className={styles.field}>
-          <label htmlFor="field-hoTen" className={styles.label}>
-            <span className={styles.labelRow}>
-              <span>
-                Họ và tên <span className={styles.requiredMark}>*</span>
-              </span>
-              {showError('hoTen') && (
-                <span id="error-hoTen" className={styles.errorMessage} aria-live="polite">
-                  <SolidWarningCircleIcon className={styles.errorIcon} size={14} />
-                  <span>{errors.hoTen}</span>
-                </span>
-              )}
-            </span>
-            <span className={styles.inputWrapper}>
-              <input
-                id="field-hoTen"
-                name="hoTen"
-                type="text"
-                maxLength={45}
-                className={`${styles.input} ${showError('hoTen') ? styles.inputError : ''}`}
-                placeholder="VD: Nguyễn Văn A"
-                value={formData.hoTen}
-                onChange={(e) => setField('hoTen', e.target.value)}
-                onBlur={() => handleBlur('hoTen')}
-                aria-invalid={showError('hoTen')}
-                aria-describedby={showError('hoTen') ? 'error-hoTen' : undefined}
-              />
-            </span>
-          </label>
-        </div>
+        <NhanVienTextField
+          name="hoTen"
+          label="Họ và tên"
+          value={formData.hoTen}
+          error={errorOf('hoTen')}
+          styles={styles}
+          maxLength={45}
+          placeholder="VD: Nguyễn Văn A"
+          onChange={setField}
+          onBlur={handleBlur}
+        />
 
-        {/* Ngày sinh */}
-        <div className={styles.field}>
-          <label htmlFor="field-ngaySinh" className={styles.label}>
-            <span className={styles.labelRow}>
-              <span>
-                Ngày sinh <span className={styles.requiredMark}>*</span>
-              </span>
-              {showError('ngaySinh') && (
-                <span id="error-ngaySinh" className={styles.errorMessage} aria-live="polite">
-                  <SolidWarningCircleIcon className={styles.errorIcon} size={14} />
-                  <span>{errors.ngaySinh}</span>
-                </span>
-              )}
-            </span>
-            <span className={styles.inputWrapper}>
-              <input
-                id="field-ngaySinh"
-                name="ngaySinh"
-                type="date"
-                className={`${styles.input} ${styles.dateInput} ${showError('ngaySinh') ? styles.inputError : ''}`}
-                placeholder="dd/MM/yyyy"
-                value={formData.ngaySinh}
-                onChange={(e) => setField('ngaySinh', e.target.value)}
-                onBlur={() => handleBlur('ngaySinh')}
-                aria-invalid={showError('ngaySinh')}
-                aria-describedby={showError('ngaySinh') ? 'error-ngaySinh' : undefined}
-              />
-            </span>
-          </label>
-        </div>
+        <NhanVienTextField
+          name="ngaySinh"
+          label="Ngày sinh"
+          value={formData.ngaySinh}
+          error={errorOf('ngaySinh')}
+          styles={styles}
+          type="date"
+          placeholder="dd/MM/yyyy"
+          inputClassName={styles.dateInput}
+          onChange={setField}
+          onBlur={handleBlur}
+        />
 
         {/* Giới tính */}
         <div className={styles.field}>
-          <div className={styles.labelRow}>
-            <span className={styles.labelTitle}>
-              Giới tính <span className={styles.requiredMark}>*</span>
-            </span>
-            {showError('gioiTinh') && (
-              <span id="error-gioiTinh" className={styles.errorMessage} aria-live="polite">
-                <SolidWarningCircleIcon className={styles.errorIcon} size={14} />
-                <span>{errors.gioiTinh}</span>
+          <div>
+            <div className={styles.labelRow}>
+              <span className={styles.labelTitle}>
+                Giới tính <span className={styles.requiredMark}>*</span>
               </span>
-            )}
+            </div>
+            <div
+              className={styles.radioGroup}
+              role="radiogroup"
+              aria-label="Giới tính"
+              aria-describedby={showError('gioiTinh') ? 'error-gioiTinh' : undefined}
+            >
+              <label htmlFor="field-gioiTinh-nam" className={styles.radioLabel}>
+                <input
+                  id="field-gioiTinh-nam"
+                  type="radio"
+                  name="gioiTinh"
+                  value="NAM"
+                  checked={formData.gioiTinh === 'NAM'}
+                  onChange={(e) => setField('gioiTinh', e.target.value)}
+                  onBlur={() => handleBlur('gioiTinh')}
+                  className={styles.radioInput}
+                />
+                <span>Nam</span>
+              </label>
+              <label htmlFor="field-gioiTinh-nu" className={styles.radioLabel}>
+                <input
+                  id="field-gioiTinh-nu"
+                  type="radio"
+                  name="gioiTinh"
+                  value="NU"
+                  checked={formData.gioiTinh === 'NU'}
+                  onChange={(e) => setField('gioiTinh', e.target.value)}
+                  onBlur={() => handleBlur('gioiTinh')}
+                  className={styles.radioInput}
+                />
+                <span>Nữ</span>
+              </label>
+            </div>
           </div>
-          <div
-            className={styles.radioGroup}
-            role="radiogroup"
-            aria-label="Giới tính"
-            aria-describedby={showError('gioiTinh') ? 'error-gioiTinh' : undefined}
-          >
-            <label htmlFor="field-gioiTinh-nam" className={styles.radioLabel}>
-              <input
-                id="field-gioiTinh-nam"
-                type="radio"
-                name="gioiTinh"
-                value="NAM"
-                checked={formData.gioiTinh === 'NAM'}
-                onChange={(e) => setField('gioiTinh', e.target.value)}
-                onBlur={() => handleBlur('gioiTinh')}
-                className={styles.radioInput}
-              />
-              <span>Nam</span>
-            </label>
-            <label htmlFor="field-gioiTinh-nu" className={styles.radioLabel}>
-              <input
-                id="field-gioiTinh-nu"
-                type="radio"
-                name="gioiTinh"
-                value="NU"
-                checked={formData.gioiTinh === 'NU'}
-                onChange={(e) => setField('gioiTinh', e.target.value)}
-                onBlur={() => handleBlur('gioiTinh')}
-                className={styles.radioInput}
-              />
-              <span>Nữ</span>
-            </label>
-          </div>
+          <FieldError id="error-gioiTinh" message={errorOf('gioiTinh')} />
         </div>
 
-        {/* Địa chỉ - 2 cột */}
-        <div className={`${styles.field} ${styles.colFull}`}>
-          <label htmlFor="field-diaChi" className={styles.label}>
-            <span className={styles.labelRow}>
-              <span>
-                Địa chỉ <span className={styles.requiredMark}>*</span>
-              </span>
-              {showError('diaChi') && (
-                <span id="error-diaChi" className={styles.errorMessage} aria-live="polite">
-                  <SolidWarningCircleIcon className={styles.errorIcon} size={14} />
-                  <span>{errors.diaChi}</span>
-                </span>
-              )}
-            </span>
-            <span className={styles.inputWrapper}>
-              <input
-                id="field-diaChi"
-                name="diaChi"
-                type="text"
-                maxLength={255}
-                className={`${styles.input} ${showError('diaChi') ? styles.inputError : ''}`}
-                placeholder="VD: 123 Đường ABC, Quận 1, TP. HCM"
-                value={formData.diaChi}
-                onChange={(e) => setField('diaChi', e.target.value)}
-                onBlur={() => handleBlur('diaChi')}
-                aria-invalid={showError('diaChi')}
-                aria-describedby={showError('diaChi') ? 'error-diaChi' : undefined}
-              />
-            </span>
-          </label>
-        </div>
+        <NhanVienTextField
+          name="diaChi"
+          label="Địa chỉ"
+          value={formData.diaChi}
+          error={errorOf('diaChi')}
+          styles={styles}
+          maxLength={255}
+          placeholder="VD: 123 Đường ABC, Quận 1, TP. HCM"
+          fieldClassName={styles.colFull}
+          onChange={setField}
+          onBlur={handleBlur}
+        />
 
-        {/* Số điện thoại */}
-        <div className={styles.field}>
-          <label htmlFor="field-soDienThoai" className={styles.label}>
-            <span className={styles.labelRow}>
-              <span>
-                Số điện thoại <span className={styles.requiredMark}>*</span>
-              </span>
-              {showError('soDienThoai') && (
-                <span id="error-soDienThoai" className={styles.errorMessage} aria-live="polite">
-                  <SolidWarningCircleIcon className={styles.errorIcon} size={14} />
-                  <span>{errors.soDienThoai}</span>
-                </span>
-              )}
-            </span>
-            <span className={styles.inputWrapper}>
-              <input
-                id="field-soDienThoai"
-                name="soDienThoai"
-                type="text"
-                className={`${styles.input} ${showError('soDienThoai') ? styles.inputError : ''}`}
-                placeholder="VD: 0912 345 678"
-                value={formData.soDienThoai}
-                onChange={(e) => setField('soDienThoai', e.target.value)}
-                onBlur={() => handleBlur('soDienThoai')}
-                aria-invalid={showError('soDienThoai')}
-                aria-describedby={showError('soDienThoai') ? 'error-soDienThoai' : undefined}
-              />
-            </span>
-          </label>
-        </div>
+        <NhanVienTextField
+          name="soDienThoai"
+          label="Số điện thoại"
+          value={formData.soDienThoai}
+          error={errorOf('soDienThoai')}
+          styles={styles}
+          placeholder="VD: 0912 345 678"
+          onChange={setField}
+          onBlur={handleBlur}
+        />
 
-        {/* Email */}
-        <div className={styles.field}>
-          <label htmlFor="field-email" className={styles.label}>
-            <span className={styles.labelRow}>
-              <span>
-                Email <span className={styles.requiredMark}>*</span>
-              </span>
-              {showError('email') && (
-                <span id="error-email" className={styles.errorMessage} aria-live="polite">
-                  <SolidWarningCircleIcon className={styles.errorIcon} size={14} />
-                  <span>{errors.email}</span>
-                </span>
-              )}
-            </span>
-            <span className={styles.inputWrapper}>
-              <input
-                id="field-email"
-                name="email"
-                type="email"
-                maxLength={254}
-                className={`${styles.input} ${showError('email') ? styles.inputError : ''}`}
-                placeholder="VD: nguyenvana@congty.vn"
-                value={formData.email}
-                onChange={(e) => setField('email', e.target.value)}
-                onBlur={() => handleBlur('email')}
-                aria-invalid={showError('email')}
-                aria-describedby={showError('email') ? 'error-email' : undefined}
-              />
-            </span>
-          </label>
-        </div>
+        <NhanVienTextField
+          name="email"
+          label="Email"
+          value={formData.email}
+          error={errorOf('email')}
+          styles={styles}
+          type="email"
+          maxLength={254}
+          placeholder="VD: nguyenvana@congty.vn"
+          onChange={setField}
+          onBlur={handleBlur}
+        />
       </div>
     </section>
   );

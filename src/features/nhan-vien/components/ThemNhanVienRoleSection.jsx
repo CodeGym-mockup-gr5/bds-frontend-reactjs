@@ -1,4 +1,5 @@
-import { BriefcaseIcon, ChevronDownIcon, SolidWarningCircleIcon } from './NhanVienIcons';
+import FieldError from '../../../components/FieldError';
+import { BriefcaseIcon, ChevronDownIcon } from './NhanVienIcons';
 import { CHUC_VU_LABEL_MAP } from '../constants/nhanVienConstants';
 
 export default function ThemNhanVienRoleSection({
@@ -28,12 +29,6 @@ export default function ThemNhanVienRoleSection({
               <span>
                 Chức vụ <span className={styles.requiredMark}>*</span>
               </span>
-              {showError('chucVu') && (
-                <span id="error-chucVu" className={styles.errorMessage} aria-live="polite">
-                  <SolidWarningCircleIcon className={styles.errorIcon} size={14} />
-                  <span>{errors.chucVu}</span>
-                </span>
-              )}
             </span>
             <span className={styles.selectWrapper}>
               <select
@@ -60,6 +55,7 @@ export default function ThemNhanVienRoleSection({
               </span>
             </span>
           </label>
+          <FieldError id="error-chucVu" message={showError('chucVu') ? errors.chucVu : ''} />
         </div>
       </div>
     </section>
