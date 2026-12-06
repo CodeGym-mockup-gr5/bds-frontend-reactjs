@@ -4,6 +4,10 @@
   padding: var(--space-32) var(--space-24) var(--space-48);
 }
 
+.pageAdmin {
+  padding: var(--space-24);
+}
+
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -48,6 +52,14 @@
   margin-bottom: var(--space-24);
 }
 
+.headerTop {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-16);
+  flex-wrap: wrap;
+}
+
 .title {
   margin: 0 0 var(--space-8);
   font-family: var(--font-family-base);
@@ -63,4 +75,105 @@
   font-size: var(--text-body-size);
   line-height: var(--text-body-line-height);
   color: var(--color-neutral-600);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  flex-wrap: wrap;
+}
+
+.manageLink {
+  padding: var(--space-8) var(--space-16);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
+  color: var(--color-neutral-900);
+  font-family: var(--font-family-base);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line-height);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.manageLink:hover {
+  border-color: var(--color-primary-600);
+  color: var(--color-primary-600);
+}
+
+.manageLink:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+}
+
+.markAllButton {
+  padding: var(--space-8) var(--space-16);
+  border: 1px solid var(--color-primary-600);
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
+  color: var(--color-primary-600);
+  font-family: var(--font-family-base);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line-height);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.markAllButton:hover:not(:disabled) {
+  background-color: var(--color-primary-50);
+}
+
+.markAllButton:disabled {
+  border-color: var(--color-neutral-200);
+  color: var(--color-neutral-400);
+  cursor: not-allowed;
+}
+
+.markAllButton:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+}
+
+.filterTabs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-20);
+}
+
+.filterTab {
+  padding: var(--space-8) var(--space-16);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-full);
+  background-color: var(--color-white);
+  color: var(--color-neutral-600);
+  font-family: var(--font-family-base);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line-height);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.filterTab:hover {
+  border-color: var(--color-primary-600);
+  color: var(--color-primary-600);
+}
+
+.filterTabActive {
+  border-color: var(--color-primary-600);
+  background-color: var(--color-primary-600);
+  color: var(--color-white);
+}
+
+.filterTabActive:hover {
+  color: var(--color-white);
+}
+
+.filterTab:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
 }

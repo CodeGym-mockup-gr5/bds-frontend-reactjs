@@ -1,7 +1,6 @@
 import { Fragment } from 'react';
-import { Link, useMatches } from 'react-router-dom';
-import Icon from '../../../../components/Icon';
-import headerStyles from '../Header.module.css';
+import { useMatches } from 'react-router-dom';
+import NotificationBellDropdown from '../../../thong-bao/components/NotificationBellDropdown';
 import AdminAccountMenu from './AdminAccountMenu';
 import styles from './AdminTopbar.module.css';
 
@@ -31,14 +30,7 @@ export default function AdminTopbar() {
       </nav>
 
       <div className={styles.actions}>
-        <Link
-          to="/admin/thong-bao"
-          className={headerStyles.notificationButton}
-          aria-label="Thông báo"
-          title="Thông báo"
-        >
-          <Icon name="bell" size={20} />
-        </Link>
+        <NotificationBellDropdown />
         <AdminAccountMenu />
       </div>
     </header>

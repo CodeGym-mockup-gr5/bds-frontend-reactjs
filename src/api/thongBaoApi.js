@@ -10,6 +10,26 @@ export async function getThongBaoMoiNhat(limit = 5) {
   return response.data;
 }
 
+export async function getThongBaoCuaToi(params) {
+  const response = await axiosClient.get('/thong-bao/cua-toi', { params });
+  return response.data;
+}
+
+export async function getSoThongBaoChuaDoc() {
+  const response = await axiosClient.get('/thong-bao/chua-doc');
+  return response.data;
+}
+
+export async function markThongBaoDaDoc(id) {
+  const response = await axiosClient.patch(`/thong-bao/${id}/da-doc`);
+  return response.data;
+}
+
+export async function markAllThongBaoDaDoc() {
+  const response = await axiosClient.patch('/thong-bao/da-doc-tat-ca');
+  return response.data;
+}
+
 export async function getThongBaoById(id) {
   const response = await axiosClient.get(`/thong-bao/${id}`);
   return response.data;
@@ -33,6 +53,10 @@ export async function deleteThongBao(id) {
 export default {
   getDanhSachThongBao,
   getThongBaoMoiNhat,
+  getThongBaoCuaToi,
+  getSoThongBaoChuaDoc,
+  markThongBaoDaDoc,
+  markAllThongBaoDaDoc,
   getThongBaoById,
   createThongBao,
   updateThongBao,

@@ -80,7 +80,6 @@ export default function Header({ onOpenLogin = null, onOpenRegister = null }) {
         <HeaderActions
           isLoggedIn={isLoggedIn}
           user={user}
-          coThongBao={false}
           showDangTin={showDangTin}
           isSellerStatusLoading={isSellerStatusLoading}
           onOpenLogin={handleLogin}

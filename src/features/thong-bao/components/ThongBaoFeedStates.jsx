@@ -23,14 +23,20 @@ export function ThongBaoFeedLoading() {
   );
 }
 
-export function ThongBaoFeedEmpty() {
+export function ThongBaoFeedEmpty({ chiChuaDoc = false }) {
   return (
     <div className={`${styles.card} ${styles.panel}`}>
       <span className={styles.illustration}>
         <Icon name="bell" size={32} />
       </span>
-      <p className={styles.title}>Chưa có thông báo nào</p>
-      <p className={styles.text}>Hiện tại trung tâm chưa có thông báo mới nào.</p>
+      <p className={styles.title}>
+        {chiChuaDoc ? 'Không có thông báo chưa đọc' : 'Chưa có thông báo nào'}
+      </p>
+      <p className={styles.text}>
+        {chiChuaDoc
+          ? 'Bạn đã đọc tất cả thông báo hiện có.'
+          : 'Hiện tại trung tâm chưa có thông báo mới nào.'}
+      </p>
       <Link to="/" className={styles.secondaryLink}>
         Về trang chủ
       </Link>
