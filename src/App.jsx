@@ -18,6 +18,7 @@ import QuenMatKhauPage from './features/auth/pages/QuenMatKhauPage';
 import DangTinPage from './features/bat-dong-san/pages/DangTinPage';
 import QuanLyBatDongSanPage from './features/bat-dong-san/pages/QuanLyBatDongSanPage';
 import TinDangCuaToiPage from './features/bat-dong-san/pages/TinDangCuaToiPage';
+import BieuMauPage from './features/bieu-mau/pages/BieuMauPage';
 import { LOAI_TRANG_PHAP_LY } from './features/chinh-sach/constants/chinhSachConfig';
 import ChinhSachDieuKhoanPage from './features/chinh-sach/pages/ChinhSachDieuKhoanPage';
 import ChiTietGiaoDichPage from './features/giao-dich/pages/ChiTietGiaoDichPage';
@@ -163,6 +164,17 @@ const router = createBrowserRouter([
                 index: true,
                 element: <QuanLyThongBaoPage />,
                 handle: { breadcrumb: ['Thông báo', 'Danh sách'] },
+              },
+            ],
+          },
+          {
+            path: 'admin/bieu-mau',
+            element: <AdminLayout />,
+            children: [
+              {
+                index: true,
+                element: <BieuMauPage />,
+                handle: { breadcrumb: ['Biểu mẫu', 'Danh sách'] },
               },
             ],
           },

@@ -40,7 +40,13 @@ const ADMIN_MENU_ITEMS = [
     to: '/admin/giao-dich',
     roles: ALL_STAFF,
   },
-  { key: 'bieu-mau', label: 'Biểu mẫu', icon: 'file', to: null, roles: ALL_STAFF },
+  {
+    key: 'bieu-mau',
+    label: 'Biểu mẫu',
+    icon: 'file',
+    to: '/admin/bieu-mau',
+    roles: ALL_STAFF,
+  },
   { key: 'thong-ke', label: 'Thống kê', icon: 'chart', to: '/admin/thong-ke', roles: ADMIN_ONLY },
 ];
 

@@ -1,0 +1,22 @@
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.pdf {
+  color: var(--color-danger-600);
+}
+
+.word {
+  color: var(--color-primary-600);
+}
+
+.excel {
+  color: var(--color-success-600);
+}
+
+.other {
+  color: var(--color-neutral-600);
+}
