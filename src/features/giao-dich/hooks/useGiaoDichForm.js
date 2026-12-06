@@ -44,7 +44,6 @@ function createEmptyForm() {
   };
 }
 
-// 1800000000.00 -> "1800000000"; the input shows the digits grouped.
 function toSoTienDigits(value) {
   if (value === null || value === undefined) {
     return '';
@@ -52,7 +51,6 @@ function toSoTienDigits(value) {
   return String(value).split('.')[0].replace(/\D/g, '');
 }
 
-// 1.50 -> "1,5", the way the user types a rate.
 function toTyLeText(value) {
   const number = Number(value);
   return value === null || value === undefined || !Number.isFinite(number)
@@ -60,7 +58,6 @@ function toTyLeText(value) {
     : String(number).replace('.', ',');
 }
 
-/** Edit form starts from the transaction; the property and the seller keep the picker's shape. */
 function createFormFrom(giaoDich) {
   const { batDongSan, benBan } = giaoDich;
   return {
@@ -83,12 +80,6 @@ function createFormFrom(giaoDich) {
   };
 }
 
-/**
- * Form shared by create (SRS 5.8.3) and edit (SRS 5.8.4). With giaoDich the form edits it and starts
- * from its current values; only the code cannot change. Edit is a PUT, so every field is sent each time.
- * An empty nhanVienId keeps the current staff member (edit) or means the signed-in one (create); only
- * Admin can pick someone else (A1). soTien keeps digits only; the input shows them grouped.
- */
 export default function useGiaoDichForm({
   giaoDich = null,
   prefill = null,
@@ -97,7 +88,6 @@ export default function useGiaoDichForm({
   const isEdit = Boolean(giaoDich);
   const queryClient = useQueryClient();
   const { user, showToast } = useAuth();
-  // prefill (create only) comes from a suggestion (SRS 5.8.5): property, seller and buyer chosen already.
   const [form, setForm] = useState(() =>
     isEdit ? createFormFrom(giaoDich) : { ...createEmptyForm(), ...prefill },
   );
@@ -119,13 +109,11 @@ export default function useGiaoDichForm({
   });
   const danhSachNhanVien = nhanVienQuery.data?.data?.content ?? [];
 
-  // The picker only returns code and owner; the detail adds the address and the expected price.
   const bdsQuery = useQuery({
     queryKey: [BDS_DA_CHON_QUERY_KEY, form.bds?.id],
     queryFn: () => getChiTietBatDongSan(form.bds.id),
     enabled: Boolean(form.bds?.id),
   });
-  // On edit the transaction already carries its property, used until (or if) the detail is not there.
   const bdsBanDau =
     isEdit && form.bds?.id && form.bds.id === giaoDich.batDongSan?.id ? giaoDich.batDongSan : null;
   const bdsChiTiet = bdsQuery.data?.data ?? bdsBanDau;
@@ -136,13 +124,10 @@ export default function useGiaoDichForm({
     onSuccess: (_response, payload) => {
       queryClient.invalidateQueries({ queryKey: [GIAO_DICH_QUERY_KEY] });
       queryClient.invalidateQueries({ queryKey: [CHI_TIET_GIAO_DICH_QUERY_KEY] });
-      // A pair with a transaction in progress or done is no longer suggested (SRS 5.8.5).
       queryClient.invalidateQueries({ queryKey: [GOI_Y_QUERY_KEY] });
-      // The picker caches its suggestions, so a property sold just now must not be offered again.
       queryClient.invalidateQueries({ queryKey: [BDS_PICKER_QUERY_KEY] });
       queryClient.invalidateQueries({ queryKey: [BDS_DA_CHON_QUERY_KEY] });
       if (payload.tinhTrang === THANH_CONG || giaoDich?.tinhTrang === THANH_CONG) {
-        // E3, E4: the property becomes DA_BAN or CO_SAN again, and the statistics change.
         queryClient.invalidateQueries({ queryKey: [QUAN_LY_BDS_QUERY_KEY] });
         queryClient.invalidateQueries({ queryKey: ['batDongSan'] });
         queryClient.invalidateQueries({ queryKey: [THONG_KE_QUERY_KEY] });
@@ -180,7 +165,6 @@ export default function useGiaoDichForm({
   };
 
   const submit = () => {
-    // Pressing Enter twice quickly must not send the request twice.
     if (mutation.isPending) {
       return;
     }
@@ -192,7 +176,6 @@ export default function useGiaoDichForm({
     }
     setBannerMessage('');
     mutation.mutate({
-      // Empty keeps the current staff member on edit and means the signed-in one on create.
       nhanVienId: laAdmin && form.nhanVienId ? Number(form.nhanVienId) : null,
       moTa: form.moTa.trim() || null,
       khMuaId: form.khMua.id,

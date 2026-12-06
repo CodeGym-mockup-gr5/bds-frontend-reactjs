@@ -7,7 +7,6 @@ const TABS = [
   { to: GOI_Y_PATH, label: 'Gợi ý giao dịch', end: false },
 ];
 
-/** Switch between the transaction list (5.8.1) and the suggestions (5.8.5), as in the Figma frame. */
 export default function GiaoDichTabs() {
   return (
     <nav className={styles.tabs} aria-label="Giao dịch">

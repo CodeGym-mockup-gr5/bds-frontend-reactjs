@@ -1,0 +1,15 @@
+.codeLink {
+  color: var(--color-primary-600);
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.codeLink:hover {
+  text-decoration: underline;
+}
+
+.codeLink:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+}

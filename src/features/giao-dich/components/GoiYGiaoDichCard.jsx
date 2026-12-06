@@ -1,16 +1,10 @@
 import { Link } from 'react-router-dom';
-import { formatArea, formatGiaRutGon } from '../../../utils/format';
+import { formatArea, formatCurrency } from '../../../utils/format';
+import DiemPhuHop from '../../khach-hang/components/DiemPhuHop';
 import { EMPTY_VALUE } from '../constants/giaoDichOptions';
 import { formatLoaiBds, formatMaVaTen, formatViTri } from '../utils/giaoDichFormat';
 import styles from './GoiYGiaoDichCard.module.css';
 
-const TEN_TIEU_CHI = {
-  GIA: 'Giá',
-  DIEN_TICH: 'Diện tích',
-  VI_TRI: 'Vị trí',
-};
-
-/** One suggested pair (SRS 5.8.5): the buyer's approved demand and a property for sale. */
 export default function GoiYGiaoDichCard({ item, onCreate }) {
   const { nhuCau, batDongSan: bds, diemPhuHop, lyDo } = item;
   const khachMua = nhuCau?.khachMua;
@@ -19,7 +13,7 @@ export default function GoiYGiaoDichCard({ item, onCreate }) {
     formatLoaiBds(bds?.loaiBds),
     formatViTri(bds?.viTri),
     formatArea(bds?.dienTich),
-    formatGiaRutGon(bds?.gia),
+    formatCurrency(bds?.gia),
   ].filter((part) => part && part !== EMPTY_VALUE);
 
   return (
@@ -53,23 +47,12 @@ export default function GoiYGiaoDichCard({ item, onCreate }) {
           </span>
         </div>
 
-        {Array.isArray(lyDo) && lyDo.length > 0 && (
-          <ul className={styles.reasons} aria-label="Lý do phù hợp">
-            {lyDo.map((ly) => (
-              <li key={ly.tieuChi} className={styles.reason}>
-                <span className={styles.reasonName}>{TEN_TIEU_CHI[ly.tieuChi] ?? ly.tieuChi}</span>
-                <span className={styles.reasonText}>{ly.moTa}</span>
-                <span className={styles.reasonScore}>{`${ly.diem}/${ly.diemToiDa}`}</span>
-              </li>
-            ))}
-          </ul>
-        )}
+        <div className={styles.match}>
+          <DiemPhuHop diemPhuHop={diemPhuHop} lyDo={lyDo} />
+        </div>
       </div>
 
       <div className={styles.side}>
-        <span className={styles.score} aria-label={`Điểm phù hợp ${diemPhuHop} trên 100`}>
-          <strong>{diemPhuHop}</strong>/100
-        </span>
         <button type="button" className={styles.createButton} onClick={() => onCreate(item)}>
           Tạo giao dịch
         </button>

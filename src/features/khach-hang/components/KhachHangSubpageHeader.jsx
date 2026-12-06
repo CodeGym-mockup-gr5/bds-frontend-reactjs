@@ -28,6 +28,7 @@ export default function KhachHangSubpageHeader({
   isInitialLoading = false,
   summaryColumns = null,
   customSkeleton = null,
+  actions = null,
   children = null,
 }) {
   return (
@@ -68,10 +69,13 @@ export default function KhachHangSubpageHeader({
           <p className={styles.subtitle}>{subtitle}</p>
         </div>
 
-        <button type="button" className={styles.backButton} onClick={onBack}>
-          <Icon name="chevronLeft" size={16} />
-          <span>Trở về</span>
-        </button>
+        <div className={styles.headerActions}>
+          <button type="button" className={styles.backButton} onClick={onBack}>
+            <Icon name="chevronLeft" size={16} />
+            <span>Trở về</span>
+          </button>
+          {actions}
+        </div>
       </header>
 
       {showSummary && (
@@ -83,7 +87,10 @@ export default function KhachHangSubpageHeader({
               {summaryColumns.map((column) => (
                 <div key={column.label} className={styles.summaryItem}>
                   <dt className={styles.summaryLabel}>{column.label}</dt>
-                  <dd className={column.highlight ? styles.summaryOwner : styles.summaryValue}>
+                  <dd
+                    className={column.highlight ? styles.summaryOwner : styles.summaryValue}
+                    title={column.title}
+                  >
                     {column.value}
                   </dd>
                 </div>

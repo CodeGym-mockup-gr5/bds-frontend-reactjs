@@ -14,7 +14,6 @@ const THANH_CONG = 'THANH_CONG';
 
 const GOI_Y_SIZE = 10;
 
-// SRS 5.8.3: only properties still for sale can be traded.
 const timBatDongSan = (maBds) =>
   getDanhSachBatDongSanQuanLy({
     maBds,
@@ -45,7 +44,6 @@ function Field({
         {required && <span aria-hidden="true"> *</span>}
       </label>
       {children}
-      {/* Always rendered so aria-describedby on the control points to an existing element. */}
       <span
         id={`${id}-message`}
         className={error ? styles.error : styles.hint}
@@ -57,12 +55,6 @@ function Field({
   );
 }
 
-/**
- * What saving the edit will do besides the fields themselves (SRS 5.8.4):
- * E3 the property sold by this transaction is for sale again when the transaction stops being
- * Thành công or moves to another property; E4 a newly sold property becomes Đã bán and the other
- * transactions in progress on it fail; E2 a staff member can no longer edit once it leaves Đang xử lý.
- */
 function canhBaoKhiLuu({ giaoDich, form, laNhanVienThuong }) {
   const daThanhCong = giaoDich.tinhTrang === THANH_CONG;
   const thanhCongMoi = form.tinhTrang === THANH_CONG;
@@ -178,7 +170,6 @@ function GiaoDichForm({ formId, giaoDich, state }) {
               aria-describedby={describe('nhanVien')}
               onChange={(event) => changeField('nhanVienId', event.target.value)}
             >
-              {/* Empty keeps the default: the current staff member (edit) or oneself (create). */}
               <option value="">{`${tenNhanVien || '-'} ${isEdit ? '(hiện tại)' : '(tôi)'}`}</option>
               {danhSachNhanVien
                 .filter((nv) => nv.id !== nhanVien?.id)
@@ -204,7 +195,6 @@ function GiaoDichForm({ formId, giaoDich, state }) {
           </Field>
         )}
 
-        {/* SRS 5.8.4: the property can be changed on edit too; the backend frees the old one (E3). */}
         <Field
           id={fieldId('bds')}
           label="Bất động sản"
@@ -372,7 +362,6 @@ function GiaoDichForm({ formId, giaoDich, state }) {
           lines={canhBaoKhiLuu({
             giaoDich,
             form,
-            // Wait for the profile: until it loads nobody is known to be a plain staff member.
             laNhanVienThuong: Boolean(profile) && !laAdmin,
           })}
         />
@@ -429,10 +418,6 @@ function GiaoDichFormDialog({ giaoDich, prefill, onClose, onSaved }) {
   );
 }
 
-/**
- * Create form (SRS 5.8.3) without giaoDich, edit form (SRS 5.8.4) with it. The dialog is mounted only
- * while open, so every opening starts from the empty form or from the current transaction.
- */
 export default function GiaoDichFormModal({
   isOpen,
   giaoDich = null,

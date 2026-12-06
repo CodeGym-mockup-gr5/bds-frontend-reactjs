@@ -13,6 +13,8 @@ export const NHU_CAU_KHACH_HANG_SUMMARY_QUERY_KEY = 'nhuCauKhachHangSummary';
 
 export const NHU_CAU_PHU_HOP_BDS_QUERY_KEY = 'nhuCauPhuHopBds';
 
+export const GOI_Y_BDS_QUERY_KEY = 'goiYBatDongSan';
+
 export const DEFAULT_PAGE_SIZE = 10;
 
 export const PAGE_SIZE_OPTIONS = [10, 20, 50];

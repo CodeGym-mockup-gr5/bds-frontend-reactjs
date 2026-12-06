@@ -49,7 +49,6 @@ export default function DanhSachGiaoDichPage() {
     useXoaGiaoDich();
   const [isThemOpen, setIsThemOpen] = useState(false);
 
-  // The new transaction is the newest one, so it shows at the top of the first page.
   const handleCreated = () => {
     setIsThemOpen(false);
     setPage(0);
@@ -71,7 +70,6 @@ export default function DanhSachGiaoDichPage() {
       return <GiaoDichError onRetry={() => refetch()} />;
     }
 
-    // Skeleton only on the first load; later pages keep the previous rows dimmed to avoid layout shift.
     if (isPending) {
       return <GiaoDichLoading />;
     }

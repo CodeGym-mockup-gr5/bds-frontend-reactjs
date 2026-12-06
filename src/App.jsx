@@ -17,6 +17,8 @@ import QuenMatKhauPage from './features/auth/pages/QuenMatKhauPage';
 import DangTinPage from './features/bat-dong-san/pages/DangTinPage';
 import QuanLyBatDongSanPage from './features/bat-dong-san/pages/QuanLyBatDongSanPage';
 import TinDangCuaToiPage from './features/bat-dong-san/pages/TinDangCuaToiPage';
+import { LOAI_TRANG_PHAP_LY } from './features/chinh-sach/constants/chinhSachConfig';
+import ChinhSachDieuKhoanPage from './features/chinh-sach/pages/ChinhSachDieuKhoanPage';
 import ChiTietGiaoDichPage from './features/giao-dich/pages/ChiTietGiaoDichPage';
 import DanhSachGiaoDichPage from './features/giao-dich/pages/DanhSachGiaoDichPage';
 import GoiYGiaoDichPage from './features/giao-dich/pages/GoiYGiaoDichPage';
@@ -25,6 +27,7 @@ import BatDongSanKhachHangPage from './features/khach-hang/pages/BatDongSanKhach
 import ChiTietKhachHangPage from './features/khach-hang/pages/ChiTietKhachHangPage';
 import DanhSachKhachHangPage from './features/khach-hang/pages/DanhSachKhachHangPage';
 import DuyetKhachHangPage from './features/khach-hang/pages/DuyetKhachHangPage';
+import GoiYBatDongSanPage from './features/khach-hang/pages/GoiYBatDongSanPage';
 import NhuCauKhachHangPage from './features/khach-hang/pages/NhuCauKhachHangPage';
 import NhuCauPhuHopBdsPage from './features/khach-hang/pages/NhuCauPhuHopBdsPage';
 import SuaKhachHangPage from './features/khach-hang/pages/SuaKhachHangPage';
@@ -70,6 +73,14 @@ const router = createBrowserRouter([
           { path: 'bat-dong-san', element: <BatDongSanListPage /> },
           { path: 'bat-dong-san/:id', element: <BatDongSanDetailPage /> },
           { path: 'ho-tro', element: <HoTroPage /> },
+          {
+            path: 'dieu-khoan',
+            element: <ChinhSachDieuKhoanPage loaiTrang={LOAI_TRANG_PHAP_LY.DIEU_KHOAN} />,
+          },
+          {
+            path: 'chinh-sach-bao-mat',
+            element: <ChinhSachDieuKhoanPage loaiTrang={LOAI_TRANG_PHAP_LY.CHINH_SACH_BAO_MAT} />,
+          },
           {
             element: <RoleRoute allowedRoles={[ROLES.KHACH_HANG]} />,
             children: [
@@ -207,6 +218,11 @@ const router = createBrowserRouter([
                 path: ':id/nhu-cau',
                 element: <NhuCauKhachHangPage />,
                 handle: { breadcrumb: ['Khách hàng', 'Nhu cầu'] },
+              },
+              {
+                path: ':id/nhu-cau/:nhuCauId/goi-y',
+                element: <GoiYBatDongSanPage />,
+                handle: { breadcrumb: ['Khách hàng', 'Nhu cầu', 'Gợi ý BĐS'] },
               },
               {
                 path: ':id/bat-dong-san',

@@ -19,7 +19,6 @@ function toParams(filter, page) {
   };
 }
 
-/** SRS 5.8.5: approved demands paired with properties for sale, highest score first. */
 export default function useGoiYGiaoDich() {
   const { user } = useAuth();
   const [draftFilter, setDraftFilter] = useState(EMPTY_GOI_Y_FILTER);
@@ -40,7 +39,6 @@ export default function useGoiYGiaoDich() {
   const hasFilter =
     Boolean(filter.loaiBds || filter.viTri) || filter.diemToiThieu !== String(DIEM_TOI_THIEU);
 
-  // Creating a transaction removes its pair, so the last page can become empty.
   useEffect(() => {
     if (!query.isPlaceholderData && totalPages > 0 && page >= totalPages) {
       setPage(totalPages - 1);

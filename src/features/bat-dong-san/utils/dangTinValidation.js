@@ -6,6 +6,7 @@ import {
   MAX_IMAGE_COUNT,
   PHAP_LY_MAX_LENGTH,
 } from '../constants/batDongSanOptions';
+import { hasValidCoordinates } from './mapLinks';
 
 const DIGITS_PATTERN = /^\d+$/;
 const AREA_PATTERN = /^\d{1,8}([.,]\d{1,2})?$/;
@@ -20,6 +21,8 @@ export const INITIAL_VALUES = {
   dienTich: '',
   gia: '',
   ghiChu: '',
+  viDo: null,
+  kinhDo: null,
 };
 
 export const FORM_FIELDS = Object.keys(INITIAL_VALUES);
@@ -94,11 +97,25 @@ export function validateField(name, values) {
   return validator ? validator(trimmed(values[name])) : '';
 }
 
+function isEmptyCoordinate(value) {
+  return value === null || value === undefined || value === '';
+}
+
 export function validateValues(values) {
-  return FORM_FIELDS.reduce((errors, field) => {
+  const errors = FORM_FIELDS.reduce((acc, field) => {
     const message = validateField(field, values);
-    return message ? { ...errors, [field]: message } : errors;
+    return message ? { ...acc, [field]: message } : acc;
   }, {});
+
+  const missingViDo = isEmptyCoordinate(values.viDo);
+  const missingKinhDo = isEmptyCoordinate(values.kinhDo);
+  if (missingViDo !== missingKinhDo) {
+    errors.viDo = 'Vui lòng chọn đầy đủ cả vĩ độ và kinh độ';
+  } else if (!missingViDo && !hasValidCoordinates(values.viDo, values.kinhDo)) {
+    errors.viDo = 'Tọa độ không hợp lệ';
+  }
+
+  return errors;
 }
 
 export function validateImages(images) {
@@ -114,6 +131,7 @@ function toNullableText(value) {
 }
 
 export function buildPayload(values, images) {
+  const hasCoords = hasValidCoordinates(values.viDo, values.kinhDo);
   return {
     loaiBds: values.loaiBds,
     diaChi: trimmed(values.diaChi),
@@ -123,6 +141,8 @@ export function buildPayload(values, images) {
     gia: parsePrice(values.gia),
     phapLy: toNullableText(values.phapLy),
     ghiChu: toNullableText(values.ghiChu),
+    viDo: hasCoords ? Number(values.viDo) : null,
+    kinhDo: hasCoords ? Number(values.kinhDo) : null,
     danhSachHinhAnh: images
       .filter((image) => image.status === 'done')
       .map((image, index) => ({ duongDan: image.url, thuTu: index + 1 })),

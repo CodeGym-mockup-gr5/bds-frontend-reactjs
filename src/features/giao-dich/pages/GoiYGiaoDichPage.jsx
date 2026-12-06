@@ -12,7 +12,6 @@ import styles from './GoiYGiaoDichPage.module.css';
 
 const SKELETON_CARDS = ['card-1', 'card-2', 'card-3'];
 
-/** The create form starts with the property, its owner as seller and the demand's customer as buyer. */
 function toPrefill(item) {
   const { batDongSan: bds, nhuCau } = item;
   return {
@@ -44,7 +43,6 @@ function GoiYLoading() {
   );
 }
 
-/** SRS 5.8.5, with the API agreed by the lead: every approved demand paired with properties for sale. */
 export default function GoiYGiaoDichPage() {
   const {
     draftFilter,

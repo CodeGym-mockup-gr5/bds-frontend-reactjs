@@ -15,12 +15,16 @@ export const VI_TRI_LABELS = {
 const ALL_OPTION = { value: '', label: 'Tất cả' };
 
 function toOptions(labels) {
-  return [ALL_OPTION, ...Object.entries(labels).map(([value, label]) => ({ value, label }))];
+  return Object.entries(labels).map(([value, label]) => ({ value, label }));
 }
 
-export const LOAI_BDS_FILTER_OPTIONS = toOptions(LOAI_BDS_LABELS);
+export const LOAI_BDS_OPTIONS = toOptions(LOAI_BDS_LABELS);
 
-export const VI_TRI_FILTER_OPTIONS = toOptions(VI_TRI_LABELS);
+export const VI_TRI_OPTIONS = toOptions(VI_TRI_LABELS);
+
+export const LOAI_BDS_FILTER_OPTIONS = [ALL_OPTION, ...LOAI_BDS_OPTIONS];
+
+export const VI_TRI_FILTER_OPTIONS = [ALL_OPTION, ...VI_TRI_OPTIONS];
 
 export const EMPTY_TEXT = 'Không có';
 
@@ -50,3 +54,16 @@ export const TRANG_THAI_CHIPS = [
 export const LY_DO_TU_CHOI_MAX_LENGTH = 255;
 
 export const NO_PRICE_TEXT = 'Chưa có';
+
+export const NHU_CAU_GHI_CHU_MAX_LENGTH = 50;
+
+export const NHU_CAU_GIA_MAX_DIGITS = 15;
+
+export const KHOANG_GIA_PRESETS = [
+  { key: 'duoi-1-ty', label: 'Dưới 1 tỷ', min: 100000000, max: 1000000000 },
+  { key: '1-2-ty', label: '1–2 tỷ', min: 1000000000, max: 2000000000 },
+  { key: '2-3-ty', label: '2–3 tỷ', min: 2000000000, max: 3000000000 },
+  { key: '3-5-ty', label: '3–5 tỷ', min: 3000000000, max: 5000000000 },
+  { key: '5-10-ty', label: '5–10 tỷ', min: 5000000000, max: 10000000000 },
+  { key: 'tren-10-ty', label: 'Trên 10 tỷ', min: 10000000000, max: 30000000000 },
+];

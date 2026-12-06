@@ -25,7 +25,6 @@ function FilterSelect({ id, label, value, options, onChange }) {
   );
 }
 
-/** Filters of GET /giao-dich/goi-y: property type, location and minimum score (60 to 100). */
 export default function GoiYFilterCard({ filter, onChange, onSubmit, onReset, disabled = false }) {
   const baseId = useId();
 
