@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { formatArea, formatCurrency } from '../../../utils/format';
-import DiemPhuHop from '../../khach-hang/components/DiemPhuHop';
+import DiemPhuHop from '../../../components/DiemPhuHop';
 import { EMPTY_VALUE } from '../constants/giaoDichOptions';
 import { formatLoaiBds, formatMaVaTen, formatViTri } from '../utils/giaoDichFormat';
 import styles from './GoiYGiaoDichCard.module.css';
