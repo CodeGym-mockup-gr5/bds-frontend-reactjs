@@ -83,8 +83,10 @@ export default function DangTinPage() {
               <LocationFields
                 values={form.values}
                 errors={form.errors}
+                disabled={isLocked}
                 onChange={form.handleChange}
                 onBlur={form.handleBlur}
+                onChangeCoordinates={form.handleChangeCoordinates}
               />
             </FormSection>
             <FormSection number={4} title={priceSection.title} status={priceSection}>

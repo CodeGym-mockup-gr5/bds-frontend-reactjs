@@ -1,4 +1,5 @@
 import axiosClient from './axiosClient';
+import { cleanParams } from '../utils/queryParams';
 
 export async function getNhuCauCuaToi(params) {
   const response = await axiosClient.get('/khach-hang/me/nhu-cau', { params });
@@ -17,6 +18,13 @@ export async function guiLaiNhuCauCuaToi(id, payload) {
 
 export async function xoaNhuCauCuaToi(id) {
   const response = await axiosClient.delete(`/khach-hang/me/nhu-cau/${id}`);
+  return response.data;
+}
+
+export async function getNhuCauCuaKhachHang(khachHangId, params = {}) {
+  const response = await axiosClient.get(`/khach-hang/${khachHangId}/nhu-cau`, {
+    params: cleanParams(params),
+  });
   return response.data;
 }
 
@@ -45,6 +53,7 @@ export default {
   taoNhuCauCuaToi,
   guiLaiNhuCauCuaToi,
   xoaNhuCauCuaToi,
+  getNhuCauCuaKhachHang,
   getDanhSachNhuCau,
   getThongKeTrangThaiNhuCau,
   duyetNhuCau,

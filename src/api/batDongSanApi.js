@@ -1,4 +1,5 @@
 import axiosClient from './axiosClient';
+import { cleanParams } from '../utils/queryParams';
 
 export async function searchBatDongSan(params) {
   const response = await axiosClient.get('/bat-dong-san', { params });
@@ -12,6 +13,20 @@ export async function getBatDongSanMoiDang(params) {
 
 export async function getChiTietBatDongSan(id) {
   const response = await axiosClient.get(`/bat-dong-san/${id}`);
+  return response.data;
+}
+
+export async function getBatDongSanCuaKhachHang(khachHangId, params = {}) {
+  const response = await axiosClient.get(`/khach-hang/${khachHangId}/bat-dong-san`, {
+    params: cleanParams(params),
+  });
+  return response.data;
+}
+
+export async function getNhuCauPhuHopTheoBatDongSan(batDongSanId, params = {}) {
+  const response = await axiosClient.get(`/bat-dong-san/${batDongSanId}/nhu-cau-phu-hop`, {
+    params: cleanParams(params),
+  });
   return response.data;
 }
 
@@ -61,6 +76,8 @@ export default {
   searchBatDongSan,
   getBatDongSanMoiDang,
   getChiTietBatDongSan,
+  getBatDongSanCuaKhachHang,
+  getNhuCauPhuHopTheoBatDongSan,
   createBatDongSan,
   uploadHinhAnhBatDongSan,
   getDanhSachBatDongSanQuanLy,

@@ -17,10 +17,15 @@ import QuenMatKhauPage from './features/auth/pages/QuenMatKhauPage';
 import DangTinPage from './features/bat-dong-san/pages/DangTinPage';
 import QuanLyBatDongSanPage from './features/bat-dong-san/pages/QuanLyBatDongSanPage';
 import TinDangCuaToiPage from './features/bat-dong-san/pages/TinDangCuaToiPage';
+import ChiTietGiaoDichPage from './features/giao-dich/pages/ChiTietGiaoDichPage';
+import DanhSachGiaoDichPage from './features/giao-dich/pages/DanhSachGiaoDichPage';
 import HoTroPage from './features/ho-tro/pages/HoTroPage';
+import BatDongSanKhachHangPage from './features/khach-hang/pages/BatDongSanKhachHangPage';
 import ChiTietKhachHangPage from './features/khach-hang/pages/ChiTietKhachHangPage';
 import DanhSachKhachHangPage from './features/khach-hang/pages/DanhSachKhachHangPage';
 import DuyetKhachHangPage from './features/khach-hang/pages/DuyetKhachHangPage';
+import NhuCauKhachHangPage from './features/khach-hang/pages/NhuCauKhachHangPage';
+import NhuCauPhuHopBdsPage from './features/khach-hang/pages/NhuCauPhuHopBdsPage';
 import SuaKhachHangPage from './features/khach-hang/pages/SuaKhachHangPage';
 import ThemKhachHangPage from './features/khach-hang/pages/ThemKhachHangPage';
 import DanhSachNhanVienPage from './features/nhan-vien/pages/DanhSachNhanVienPage';
@@ -148,6 +153,22 @@ const router = createBrowserRouter([
             ],
           },
           {
+            path: 'admin/giao-dich',
+            element: <AdminLayout />,
+            children: [
+              {
+                index: true,
+                element: <DanhSachGiaoDichPage />,
+                handle: { breadcrumb: ['Giao dịch', 'Danh sách'] },
+              },
+              {
+                path: ':id',
+                element: <ChiTietGiaoDichPage />,
+                handle: { breadcrumb: ['Giao dịch', 'Chi tiết'] },
+              },
+            ],
+          },
+          {
             path: 'admin/khach-hang',
             element: <AdminLayout />,
             children: [
@@ -175,6 +196,21 @@ const router = createBrowserRouter([
                 path: ':id',
                 element: <ChiTietKhachHangPage />,
                 handle: { breadcrumb: ['Khách hàng', 'Chi tiết'] },
+              },
+              {
+                path: ':id/nhu-cau',
+                element: <NhuCauKhachHangPage />,
+                handle: { breadcrumb: ['Khách hàng', 'Nhu cầu'] },
+              },
+              {
+                path: ':id/bat-dong-san',
+                element: <BatDongSanKhachHangPage />,
+                handle: { breadcrumb: ['Khách hàng', 'Bất động sản'] },
+              },
+              {
+                path: ':id/bat-dong-san/:batDongSanId/nhu-cau-phu-hop',
+                element: <NhuCauPhuHopBdsPage />,
+                handle: { breadcrumb: ['Khách hàng', 'Bất động sản', 'Nhu cầu phù hợp'] },
               },
               {
                 element: <RoleRoute allowedRoles={[ROLES.ADMIN]} />,
