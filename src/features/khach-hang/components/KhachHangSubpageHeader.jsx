@@ -87,7 +87,10 @@ export default function KhachHangSubpageHeader({
               {summaryColumns.map((column) => (
                 <div key={column.label} className={styles.summaryItem}>
                   <dt className={styles.summaryLabel}>{column.label}</dt>
-                  <dd className={column.highlight ? styles.summaryOwner : styles.summaryValue}>
+                  <dd
+                    className={column.highlight ? styles.summaryOwner : styles.summaryValue}
+                    title={column.title}
+                  >
                     {column.value}
                   </dd>
                 </div>

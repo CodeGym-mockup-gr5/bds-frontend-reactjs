@@ -8,9 +8,9 @@ import {
 } from '../../nhu-cau/utils/nhuCauFormat';
 import {
   NHU_CAU_PHU_HOP_SORT_OPTIONS,
-  TIEU_CHI_LABELS,
   formatLoaiBds,
 } from '../constants/batDongSanKhachHangConstants';
+import DiemPhuHop from './DiemPhuHop';
 import { KhachHangTableCard, formatTableCountStatus } from './KhachHangTableFeedback';
 import {
   NhuCauPhuHopBdsEmpty,
@@ -30,13 +30,6 @@ const COLUMNS = [
   { key: 'ghiChu', label: 'Ghi chú' },
   { key: 'diem', label: 'Điểm phù hợp & Lý do' },
 ];
-
-function getScoreBadgeClass(score) {
-  if (score >= 85) {
-    return `${styles.scoreBadge} ${styles.scoreHigh}`;
-  }
-  return styles.scoreBadge;
-}
 
 export default function NhuCauPhuHopBdsTable({
   batDongSan,
@@ -96,7 +89,7 @@ export default function NhuCauPhuHopBdsTable({
   );
 
   const rows = items.map((item) => {
-    const { nhuCau, diemPhuHop, lyDo = [] } = item;
+    const { nhuCau, diemPhuHop, lyDo } = item;
     const priceTooltip = formatKhoangGiaDayDu(nhuCau.giaMin, nhuCau.giaMax);
     return (
       <tr key={nhuCau.id}>
@@ -117,22 +110,7 @@ export default function NhuCauPhuHopBdsTable({
         </td>
         <td className={styles.noteCell}>{formatGhiChu(nhuCau.ghiChu)}</td>
         <td className={styles.scoreCell}>
-          <span className={getScoreBadgeClass(diemPhuHop)}>{`${diemPhuHop}/100 điểm`}</span>
-          {lyDo.length > 0 && (
-            <ul className={styles.reasonList}>
-              {lyDo.map((reason) => {
-                const label = TIEU_CHI_LABELS[reason.tieuChi] || reason.tieuChi;
-                return (
-                  <li key={reason.tieuChi} className={styles.reasonItem}>
-                    <span className={styles.reasonMetric}>
-                      {`${label} (${reason.diem}/${reason.diemToiDa}):`}
-                    </span>{' '}
-                    <span>{reason.moTa}</span>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
+          <DiemPhuHop diemPhuHop={diemPhuHop} lyDo={lyDo} />
         </td>
       </tr>
     );

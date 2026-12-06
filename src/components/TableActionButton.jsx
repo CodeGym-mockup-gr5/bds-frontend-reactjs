@@ -8,6 +8,7 @@ export default function TableActionButton({
   variant = 'default',
   onClick = undefined,
   disabled = false,
+  title = undefined,
 }) {
   const isDanger = variant === 'danger';
   const className = isDanger ? `${styles.button} ${styles.danger}` : styles.button;
@@ -19,6 +20,7 @@ export default function TableActionButton({
       onClick={onClick}
       disabled={disabled}
       aria-label={ariaLabel}
+      title={title}
     >
       <Icon name={icon} />
       {label}

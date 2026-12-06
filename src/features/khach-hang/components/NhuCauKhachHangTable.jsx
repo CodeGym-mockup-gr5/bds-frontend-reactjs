@@ -15,6 +15,7 @@ import {
   formatTableCountStatus,
 } from './KhachHangTableFeedback';
 import styles from './NhuCauKhachHangTable.module.css';
+import XemGoiYButton from './XemGoiYButton';
 
 const COLUMNS = [
   { key: 'maNc', label: 'Mã NC' },
@@ -24,7 +25,10 @@ const COLUMNS = [
   { key: 'gia', label: 'Ngân sách', alignRight: true },
   { key: 'ghiChu', label: 'Ghi chú' },
   { key: 'trangThai', label: 'Trạng thái' },
+  { key: 'thaoTac', label: 'Gợi ý BĐS' },
 ];
+
+const TABLE_MIN_WIDTH = 900;
 
 const NHU_CAU_SKELETON_COLUMNS = [
   { key: 'code', width: '64px' },
@@ -34,6 +38,7 @@ const NHU_CAU_SKELETON_COLUMNS = [
   { key: 'budget', width: '112px' },
   { key: 'note', width: '150px' },
   { key: 'status', width: '72px' },
+  { key: 'action', width: '64px' },
 ];
 
 export default function NhuCauKhachHangTable({
@@ -55,6 +60,7 @@ export default function NhuCauKhachHangTable({
   onResetFilters,
   onRetry,
   onBackToList,
+  onViewGoiY,
 }) {
   const hasData = items.length > 0;
   const showEmpty = !isTableLoading && !isError && !hasData;
@@ -135,6 +141,9 @@ export default function NhuCauKhachHangTable({
           <NhuCauStatusBadge trangThai={nhuCau.trangThai} />
           {reasonText && <p className={styles.rejectReason}>{`Lý do: ${reasonText}`}</p>}
         </td>
+        <td>
+          <XemGoiYButton nhuCau={nhuCau} onClick={onViewGoiY} />
+        </td>
       </tr>
     );
   });
@@ -154,7 +163,7 @@ export default function NhuCauKhachHangTable({
       inlineErrorMessage={errorMessage}
       onRetry={onRetry}
       columns={COLUMNS}
-      minWidth={820}
+      minWidth={TABLE_MIN_WIDTH}
       isTableLoading={isTableLoading}
       isFetching={isFetching}
       showRows={showRows}
@@ -162,7 +171,7 @@ export default function NhuCauKhachHangTable({
       skeleton={
         <KhachHangTableSkeleton
           columnWidths={NHU_CAU_SKELETON_COLUMNS}
-          minWidth={820}
+          minWidth={TABLE_MIN_WIDTH}
           ariaLabel="Đang tải danh sách nhu cầu của khách hàng"
         />
       }
