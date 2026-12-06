@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import Icon from '../../../components/Icon';
+import FieldError from '../../../components/FieldError';
 import styles from './FormField.module.css';
 
 export default function FormField({
@@ -61,14 +61,7 @@ export default function FormField({
           onBlur={handleBlur}
         />
       )}
-      <div className={styles.errorSlot}>
-        {error && (
-          <p id={errorId} className={styles.error} role="alert">
-            <Icon name="warning" size={16} />
-            {error}
-          </p>
-        )}
-      </div>
+      <FieldError id={errorId} message={error} />
     </div>
   );
 }

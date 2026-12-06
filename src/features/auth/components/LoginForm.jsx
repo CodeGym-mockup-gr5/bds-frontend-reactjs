@@ -1,8 +1,10 @@
 import { useId } from 'react';
-import { Link } from 'react-router-dom';
 import logoColor from '../../../assets/images/logo-color.png';
+import FieldError from '../../../components/FieldError';
 import useLoginForm from '../hooks/useLoginForm';
 import { PasswordToggleIcon, WarningCircleIcon } from './LoginIcons';
+import LoginGeneralError from './LoginGeneralError';
+import LoginOptionsRow from './LoginOptionsRow';
 import LoginSkeleton from './LoginSkeleton';
 import styles from './LoginForm.module.css';
 
@@ -17,7 +19,8 @@ export default function LoginForm({
 }) {
   const usernameId = useId();
   const passwordId = useId();
-  const rememberId = useId();
+  const usernameErrorId = useId();
+  const passwordErrorId = useId();
   const {
     tenDangNhap,
     matKhau,
@@ -55,133 +58,102 @@ export default function LoginForm({
       ) : (
         <form className={styles.form} onSubmit={handleSubmit} noValidate>
           {generalError && (
-            <div className={styles.generalError} role="alert">
-              <WarningCircleIcon className={styles.generalErrorIcon} />
-              <div className={styles.generalErrorBody}>
-                <span>{generalError}</span>
-                {isAccountLocked && (
-                  <Link
-                    to="/quen-mat-khau"
-                    state={{ tenDangNhap: tenDangNhap.trim() }}
-                    className={styles.lockedResetLink}
-                    onClick={onNavigateAway}
-                  >
-                    Đặt lại mật khẩu để mở khóa
-                  </Link>
-                )}
-              </div>
-            </div>
+            <LoginGeneralError
+              message={generalError}
+              isAccountLocked={isAccountLocked}
+              tenDangNhap={tenDangNhap}
+              onNavigateAway={onNavigateAway}
+            />
           )}
 
-          <div className={styles.fieldGroup}>
-            <label htmlFor={usernameId} className={styles.fieldGroup}>
-              <span className={styles.label}>
-                Tên đăng nhập
-                <span className={styles.requiredMark} aria-hidden="true">
-                  *
-                </span>
-              </span>
-              <span className={styles.inputWrapper}>
-                <input
-                  id={usernameId}
-                  name="tenDangNhap"
-                  type="text"
-                  autoComplete="username"
-                  placeholder="VD: nguyenvana"
-                  value={tenDangNhap}
-                  onChange={(e) => handleFieldChange('tenDangNhap', e.target.value)}
-                  onBlur={(e) => handleFieldBlur('tenDangNhap', e.target.value)}
-                  disabled={isSubmitting}
-                  aria-invalid={isUsernameInvalid}
-                  className={`${styles.input} ${isUsernameInvalid ? styles.inputError : ''}`}
-                />
-                {isUsernameInvalid && (
-                  <span className={styles.inputRightControls}>
-                    <span className={styles.inputErrorIcon} aria-hidden="true">
-                      <WarningCircleIcon className={styles.inputErrorIcon} />
-                    </span>
+          <div className={styles.fields}>
+            <div className={styles.field}>
+              <label htmlFor={usernameId} className={styles.fieldGroup}>
+                <span className={styles.label}>
+                  Tên đăng nhập
+                  <span className={styles.requiredMark} aria-hidden="true">
+                    *
                   </span>
-                )}
-              </span>
-            </label>
-            {fieldErrors.tenDangNhap && (
-              <span className={styles.errorText} role="alert">
-                <WarningCircleIcon className={styles.errorCaptionIcon} />
-                {fieldErrors.tenDangNhap}
-              </span>
-            )}
-          </div>
-
-          <div className={styles.fieldGroup}>
-            <label htmlFor={passwordId} className={styles.fieldGroup}>
-              <span className={styles.label}>
-                Mật khẩu
-                <span className={styles.requiredMark} aria-hidden="true">
-                  *
                 </span>
-              </span>
-              <span className={styles.inputWrapper}>
-                <input
-                  id={passwordId}
-                  name="matKhau"
-                  type={showPassword ? 'text' : 'password'}
-                  autoComplete="current-password"
-                  placeholder="••••••••"
-                  value={matKhau}
-                  onChange={(e) => handleFieldChange('matKhau', e.target.value)}
-                  onBlur={(e) => handleFieldBlur('matKhau', e.target.value)}
-                  disabled={isSubmitting}
-                  aria-invalid={isPasswordInvalid}
-                  className={`${styles.input} ${styles.inputPassword} ${
-                    isPasswordInvalid ? styles.inputWithTwoIcons : ''
-                  } ${isPasswordInvalid ? styles.inputError : ''}`}
-                />
-                <span className={styles.inputRightControls}>
-                  {isPasswordInvalid && (
-                    <span className={styles.inputErrorIcon} aria-hidden="true">
-                      <WarningCircleIcon className={styles.inputErrorIcon} />
+                <span className={styles.inputWrapper}>
+                  <input
+                    id={usernameId}
+                    name="tenDangNhap"
+                    type="text"
+                    autoComplete="username"
+                    placeholder="VD: nguyenvana"
+                    value={tenDangNhap}
+                    onChange={(e) => handleFieldChange('tenDangNhap', e.target.value)}
+                    onBlur={(e) => handleFieldBlur('tenDangNhap', e.target.value)}
+                    disabled={isSubmitting}
+                    aria-invalid={isUsernameInvalid}
+                    aria-describedby={fieldErrors.tenDangNhap ? usernameErrorId : undefined}
+                    className={`${styles.input} ${isUsernameInvalid ? styles.inputError : ''}`}
+                  />
+                  {isUsernameInvalid && (
+                    <span className={styles.inputRightControls}>
+                      <span className={styles.inputErrorIcon} aria-hidden="true">
+                        <WarningCircleIcon className={styles.inputErrorIcon} />
+                      </span>
                     </span>
                   )}
-                  <button
-                    type="button"
-                    className={styles.eyeButton}
-                    onClick={toggleShowPassword}
-                    aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
-                  >
-                    <PasswordToggleIcon isVisible={showPassword} />
-                  </button>
                 </span>
-              </span>
-            </label>
-            {fieldErrors.matKhau && (
-              <span className={styles.errorText} role="alert">
-                <WarningCircleIcon className={styles.errorCaptionIcon} />
-                {fieldErrors.matKhau}
-              </span>
-            )}
-          </div>
+              </label>
+              <FieldError id={usernameErrorId} message={fieldErrors.tenDangNhap} />
+            </div>
 
-          <div className={styles.optionsRow}>
-            <label htmlFor={rememberId} className={styles.checkboxLabel}>
-              <input
-                id={rememberId}
-                type="checkbox"
-                checked={rememberMe}
-                onChange={(e) => setRememberMe(e.target.checked)}
-                disabled={isSubmitting}
-                className={styles.checkboxInput}
-              />
-              <span>Nhớ mật khẩu</span>
-            </label>
+            <div className={styles.field}>
+              <label htmlFor={passwordId} className={styles.fieldGroup}>
+                <span className={styles.label}>
+                  Mật khẩu
+                  <span className={styles.requiredMark} aria-hidden="true">
+                    *
+                  </span>
+                </span>
+                <span className={styles.inputWrapper}>
+                  <input
+                    id={passwordId}
+                    name="matKhau"
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete="current-password"
+                    placeholder="••••••••"
+                    value={matKhau}
+                    onChange={(e) => handleFieldChange('matKhau', e.target.value)}
+                    onBlur={(e) => handleFieldBlur('matKhau', e.target.value)}
+                    disabled={isSubmitting}
+                    aria-invalid={isPasswordInvalid}
+                    aria-describedby={fieldErrors.matKhau ? passwordErrorId : undefined}
+                    className={`${styles.input} ${styles.inputPassword} ${
+                      isPasswordInvalid ? styles.inputWithTwoIcons : ''
+                    } ${isPasswordInvalid ? styles.inputError : ''}`}
+                  />
+                  <span className={styles.inputRightControls}>
+                    {isPasswordInvalid && (
+                      <span className={styles.inputErrorIcon} aria-hidden="true">
+                        <WarningCircleIcon className={styles.inputErrorIcon} />
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      className={styles.eyeButton}
+                      onClick={toggleShowPassword}
+                      aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                    >
+                      <PasswordToggleIcon isVisible={showPassword} />
+                    </button>
+                  </span>
+                </span>
+              </label>
+              <FieldError id={passwordErrorId} message={fieldErrors.matKhau} />
+            </div>
 
-            <Link
-              to="/quen-mat-khau"
-              state={{ tenDangNhap: tenDangNhap.trim() }}
-              className={styles.forgotLink}
-              onClick={onNavigateAway}
-            >
-              Quên mật khẩu?
-            </Link>
+            <LoginOptionsRow
+              rememberMe={rememberMe}
+              onRememberChange={setRememberMe}
+              tenDangNhap={tenDangNhap}
+              disabled={isSubmitting}
+              onNavigateAway={onNavigateAway}
+            />
           </div>
 
           <div className={onCancel ? styles.actionsRow : undefined}>

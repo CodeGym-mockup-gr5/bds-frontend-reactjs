@@ -161,7 +161,6 @@
 
 .inputError {
   border-color: var(--color-danger-600);
-  background-color: var(--color-primary-50);
 }
 
 .inputError:focus {
@@ -211,20 +210,14 @@
   outline-offset: 2px;
 }
 
-.errorText {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-4);
-  font-family: var(--font-family-base);
-  font-size: var(--text-caption-size);
-  line-height: var(--text-caption-line-height);
-  color: var(--color-danger-600);
+.fields {
+  display: flex;
+  flex-direction: column;
 }
 
-.errorCaptionIcon {
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
+.field {
+  display: flex;
+  flex-direction: column;
 }
 
 .optionsRow {
@@ -232,7 +225,6 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-12);
-  margin-top: var(--space-4);
 }
 
 .checkboxLabel {
