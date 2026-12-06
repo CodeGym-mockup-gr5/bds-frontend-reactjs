@@ -3,17 +3,20 @@ import useAuth from '../../../hooks/useAuth';
 import { NHU_CAU_NOI_BO_QUERY_KEY, NHU_CAU_THONG_KE_QUERY_KEY } from '../constants/nhuCauOptions';
 
 const DEFAULT_ERROR = 'Đã có lỗi xảy ra, vui lòng thử lại.';
-const STALE_STATUSES = [404, 409];
+const DEFAULT_QUERY_KEYS = [NHU_CAU_NOI_BO_QUERY_KEY, NHU_CAU_THONG_KE_QUERY_KEY];
+const DEFAULT_STALE_STATUSES = [404, 409];
 
-export default function useXuLyNhuCauFeedback() {
+export default function useXuLyNhuCauFeedback({
+  queryKeys = DEFAULT_QUERY_KEYS,
+  staleStatuses = DEFAULT_STALE_STATUSES,
+} = {}) {
   const queryClient = useQueryClient();
   const { showToast } = useAuth();
 
   const refresh = () =>
-    Promise.all([
-      queryClient.invalidateQueries({ queryKey: [NHU_CAU_NOI_BO_QUERY_KEY] }),
-      queryClient.invalidateQueries({ queryKey: [NHU_CAU_THONG_KE_QUERY_KEY] }),
-    ]);
+    Promise.all(
+      queryKeys.map((queryKey) => queryClient.invalidateQueries({ queryKey: [queryKey] })),
+    );
 
   const notifySuccess = (response, fallback) => {
     showToast(response?.message || fallback, 'success');
@@ -23,7 +26,7 @@ export default function useXuLyNhuCauFeedback() {
   const notifyError = (error, onStale) => {
     const status = error?.response?.status;
     showToast(error?.response?.data?.message || DEFAULT_ERROR, 'error');
-    if (STALE_STATUSES.includes(status)) {
+    if (staleStatuses.includes(status)) {
       onStale();
       refresh();
     }
