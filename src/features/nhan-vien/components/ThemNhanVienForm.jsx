@@ -24,7 +24,6 @@ export default function ThemNhanVienForm({
         </div>
       )}
 
-      {/* Card 1: Thông tin nhân viên */}
       <ThemNhanVienInfoSection
         formData={formData}
         errors={errors}
@@ -36,7 +35,6 @@ export default function ThemNhanVienForm({
 
       <hr className={styles.separator} />
 
-      {/* Card 2: Chức vụ và phân quyền */}
       <ThemNhanVienRoleSection
         formData={formData}
         errors={errors}
@@ -48,7 +46,6 @@ export default function ThemNhanVienForm({
 
       <hr className={styles.separator} />
 
-      {/* Footer buttons */}
       <div className={styles.footer}>
         <button
           type="button"

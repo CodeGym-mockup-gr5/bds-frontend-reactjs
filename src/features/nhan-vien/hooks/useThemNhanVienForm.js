@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { createNhanVien } from '../../../api/nhanVienApi';
 import useAuth from '../../../hooks/useAuth';
+import { getErrorMessage } from '../../../utils/apiError';
 import { NHAN_VIEN_QUERY_KEY } from '../constants/nhanVienConstants';
 import { validateAll, validateField } from '../utils/themNhanVienValidation';
 
@@ -40,17 +41,23 @@ export default function useThemNhanVienForm() {
       const message =
         errorData?.message || 'Đã có lỗi xảy ra khi thêm nhân viên. Vui lòng thử lại.';
 
-      const fieldErrors = {};
+      const collectedErrors = {};
       if (errorData?.errors && Array.isArray(errorData.errors)) {
         errorData.errors.forEach((err) => {
           if (err.field) {
-            fieldErrors[err.field] = err.message;
+            collectedErrors[err.field] = err.message;
           }
         });
+      }
+
+      const { laAdmin: adminError, ...fieldErrors } = collectedErrors;
+      if (Object.keys(fieldErrors).length > 0) {
         setErrors((prev) => ({ ...prev, ...fieldErrors }));
       }
 
-      if (message.includes('Tên đăng nhập') || message.includes('Email')) {
+      if (adminError) {
+        setGeneralError(getErrorMessage(error, adminError));
+      } else if (message.includes('Tên đăng nhập') || message.includes('Email')) {
         setErrors((prev) => ({ ...prev, email: message }));
       } else if (message.includes('Số điện thoại')) {
         setErrors((prev) => ({ ...prev, soDienThoai: message }));
@@ -116,7 +123,6 @@ export default function useThemNhanVienForm() {
       soDienThoai: cleanPhone,
       email: formData.email.trim(),
       chucVu: formData.chucVu,
-      laAdmin: false,
     };
 
     mutation.mutate(payload);

@@ -25,7 +25,6 @@ export default function SuaNhanVienForm({ employee, onSuccess, onCancel }) {
         </div>
       )}
 
-      {/* Card 1: Thông tin nhân viên (chế độ sửa: isEdit) */}
       <ThemNhanVienInfoSection
         formData={formData}
         errors={errors}
@@ -38,7 +37,6 @@ export default function SuaNhanVienForm({ employee, onSuccess, onCancel }) {
 
       <hr className={styles.separator} />
 
-      {/* Card 2: Chức vụ và phân quyền */}
       <ThemNhanVienRoleSection
         formData={formData}
         errors={errors}
@@ -50,7 +48,6 @@ export default function SuaNhanVienForm({ employee, onSuccess, onCancel }) {
 
       <hr className={styles.separator} />
 
-      {/* Footer buttons */}
       <div className={styles.footer}>
         <button
           type="button"
