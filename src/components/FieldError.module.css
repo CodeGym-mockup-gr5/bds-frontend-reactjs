@@ -1,0 +1,26 @@
+.slot {
+  margin: var(--space-4) 0;
+  min-height: var(--text-caption-line-height);
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin: 0;
+  font-family: var(--font-family-base);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line-height);
+  font-weight: var(--text-caption-weight);
+  color: var(--color-danger-600);
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
