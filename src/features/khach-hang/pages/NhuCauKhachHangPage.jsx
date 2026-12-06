@@ -1,9 +1,11 @@
 import { useRef } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import NhuCauFormModal from '../../nhu-cau/components/NhuCauFormModal';
 import NhuCauKhachHangFilterCard from '../components/NhuCauKhachHangFilterCard';
 import NhuCauKhachHangHeader from '../components/NhuCauKhachHangHeader';
 import NhuCauKhachHangTable from '../components/NhuCauKhachHangTable';
 import useNhuCauKhachHang from '../hooks/useNhuCauKhachHang';
+import useThemNhuCauChoKhachHang from '../hooks/useThemNhuCauChoKhachHang';
 import styles from './BatDongSanKhachHangPage.module.css';
 
 export default function NhuCauKhachHangPage() {
@@ -36,8 +38,10 @@ export default function NhuCauKhachHangPage() {
     handlePageSizeChange,
     refetch,
   } = useNhuCauKhachHang(id);
+  const form = useThemNhuCauChoKhachHang(id);
 
   const isNotFound = errorStatus === 404;
+  const canAddNhuCau = Boolean(khachHang) && !isNotFound;
 
   const handleBack = () => {
     if (location.key !== 'default') {
@@ -61,6 +65,7 @@ export default function NhuCauKhachHangPage() {
         isAdmin={isAdmin}
         isInitialLoading={isInitialLoading}
         onBack={handleBack}
+        onAdd={canAddNhuCau ? form.openCreate : undefined}
       />
 
       <NhuCauKhachHangFilterCard
@@ -95,6 +100,8 @@ export default function NhuCauKhachHangPage() {
           onBackToList={() => navigate('/admin/khach-hang')}
         />
       </div>
+
+      <NhuCauFormModal form={form} />
     </div>
   );
 }

@@ -1,5 +1,7 @@
+import Icon from '../../../components/Icon';
 import { formatNumber } from '../../../utils/format';
 import KhachHangSubpageHeader from './KhachHangSubpageHeader';
+import styles from './KhachHangSubpageHeader.module.css';
 
 export default function NhuCauKhachHangHeader({
   khachHangId,
@@ -8,6 +10,7 @@ export default function NhuCauKhachHangHeader({
   isAdmin,
   isInitialLoading,
   onBack,
+  onAdd = undefined,
 }) {
   const maKh = khachHang?.maKh || '';
   const hoTen = khachHang?.hoTen || '';
@@ -28,6 +31,14 @@ export default function NhuCauKhachHangHeader({
       title="Nhu cầu của khách hàng"
       subtitle={subtitle}
       onBack={onBack}
+      actions={
+        onAdd && (
+          <button type="button" className={styles.primaryButton} onClick={onAdd}>
+            <Icon name="plus" size={16} />
+            <span>Thêm nhu cầu</span>
+          </button>
+        )
+      }
       summaryAriaLabel="Thông tin nhu cầu khách hàng"
       isInitialLoading={isInitialLoading}
       summaryColumns={[

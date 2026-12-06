@@ -48,7 +48,7 @@ function FormFooter({ formId, isResend, isPending, isUnchanged, hintId, onClose 
 export default function NhuCauFormModal({ form }) {
   const formId = useId();
   const hintId = useId();
-  const { values, errors, isPending, isDirty, target } = form;
+  const { values, errors, generalError, isPending, isDirty, target } = form;
   const isResend = Boolean(target);
   const isUnchanged = isResend && !isDirty;
   const title = isResend ? `Sửa và gửi lại nhu cầu ${target.maNc || ''}`.trim() : 'Thêm nhu cầu';
@@ -85,6 +85,11 @@ export default function NhuCauFormModal({ form }) {
         aria-busy={isPending}
       >
         {isResend && <p className={styles.subtitle}>Nhu cầu sẽ chuyển về Chờ duyệt</p>}
+        {generalError && (
+          <p className={styles.formError} role="alert">
+            {generalError}
+          </p>
+        )}
         <fieldset className={styles.fieldset} disabled={isPending}>
           <div className={styles.twoColumns}>
             <SelectField
