@@ -11,14 +11,15 @@ import styles from './AccountSidebar.module.css';
 
 export default function AccountSidebar() {
   const { pathname } = useLocation();
-  const { openLogoutModal } = useAuth();
+  const { openLogoutModal, hasRole } = useAuth();
   const supportTitleId = useId();
+  const visibleItems = ACCOUNT_MENU_ITEMS.filter((item) => hasRole(item.roles));
 
   return (
     <aside className={styles.sidebar}>
       <nav className={styles.card} aria-label="Menu tài khoản">
         <ul className={styles.menu}>
-          {ACCOUNT_MENU_ITEMS.map((item) => {
+          {visibleItems.map((item) => {
             if (item.action === ACCOUNT_MENU_ACTIONS.LOGOUT) {
               return (
                 <li key={item.key}>
