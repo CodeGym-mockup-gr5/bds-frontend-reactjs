@@ -29,6 +29,7 @@ export default function NhuCauFilterCard({
   filter,
   dienTichError = '',
   showKeyword = false,
+  outlineSubmit = false,
   onChange,
   onSubmit,
   onReset = undefined,
@@ -112,7 +113,12 @@ export default function NhuCauFilterCard({
         )}
       </div>
       <div className={styles.actions}>
-        <button type="submit" className={styles.submitButton}>
+        <button
+          type="submit"
+          className={
+            outlineSubmit ? `${styles.submitButton} ${styles.submitOutline}` : styles.submitButton
+          }
+        >
           <SearchIcon className={styles.buttonIcon} />
           Tìm kiếm
         </button>

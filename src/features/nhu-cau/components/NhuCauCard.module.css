@@ -8,6 +8,14 @@
   box-shadow: var(--shadow-sm);
 }
 
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-16);
+}
+
 .code {
   margin: 0;
   font-size: var(--text-body-lg-size);
@@ -18,7 +26,7 @@
 
 .details {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-16) var(--space-24);
   margin: 0;
 }
@@ -54,6 +62,75 @@
   color: var(--color-neutral-600);
 }
 
+.reason {
+  margin: 0;
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-md);
+  background-color: color-mix(in srgb, var(--color-danger-600) 8%, var(--color-white));
+  color: var(--color-neutral-900);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line-height);
+  overflow-wrap: anywhere;
+}
+
+.reasonLabel {
+  font-weight: var(--text-h3-weight);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-8);
+}
+
+.resendButton,
+.deleteButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-height: var(--space-40);
+  padding: 0 var(--space-20);
+  border: 1px solid var(--color-primary-600);
+  border-radius: var(--radius-full);
+  background-color: var(--color-white);
+  color: var(--color-primary-600);
+  font-family: var(--font-family-base);
+  font-size: var(--text-label-size);
+  font-weight: var(--text-label-weight);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.resendButton:hover {
+  background-color: var(--color-primary-50);
+}
+
+.deleteButton {
+  min-width: var(--space-40);
+  border-color: transparent;
+  background-color: var(--color-neutral-100);
+  color: var(--color-danger-600);
+}
+
+.deleteButton:hover {
+  background-color: var(--color-neutral-200);
+}
+
+.resendButton:focus-visible,
+.deleteButton:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1023px) {
+  .details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 767px) {
   .card {
     padding: var(--space-16);
@@ -61,5 +138,12 @@
 
   .details {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resendButton,
+  .deleteButton {
+    transition: none;
   }
 }

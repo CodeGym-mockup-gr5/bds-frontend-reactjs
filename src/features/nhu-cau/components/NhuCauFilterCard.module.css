@@ -127,6 +127,17 @@
   background-color: var(--color-primary-800);
 }
 
+.submitOutline {
+  border: 1px solid var(--color-primary-600);
+  background-color: var(--color-white);
+  color: var(--color-primary-600);
+}
+
+.submitOutline:hover,
+.submitOutline:active {
+  background-color: var(--color-primary-50);
+}
+
 .resetButton {
   background-color: var(--color-neutral-100);
   color: var(--color-neutral-900);

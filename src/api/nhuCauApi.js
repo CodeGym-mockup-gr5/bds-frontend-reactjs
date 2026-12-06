@@ -5,6 +5,21 @@ export async function getNhuCauCuaToi(params) {
   return response.data;
 }
 
+export async function taoNhuCauCuaToi(payload) {
+  const response = await axiosClient.post('/khach-hang/me/nhu-cau', payload);
+  return response.data;
+}
+
+export async function guiLaiNhuCauCuaToi(id, payload) {
+  const response = await axiosClient.put(`/khach-hang/me/nhu-cau/${id}`, payload);
+  return response.data;
+}
+
+export async function xoaNhuCauCuaToi(id) {
+  const response = await axiosClient.delete(`/khach-hang/me/nhu-cau/${id}`);
+  return response.data;
+}
+
 export async function getDanhSachNhuCau(params) {
   const response = await axiosClient.get('/nhu-cau', { params });
   return response.data;
@@ -27,6 +42,9 @@ export async function tuChoiNhuCau(id, lyDo) {
 
 export default {
   getNhuCauCuaToi,
+  taoNhuCauCuaToi,
+  guiLaiNhuCauCuaToi,
+  xoaNhuCauCuaToi,
   getDanhSachNhuCau,
   getThongKeTrangThaiNhuCau,
   duyetNhuCau,
