@@ -60,6 +60,19 @@ export default function useDangTinForm({ images, canSubmit, onForbidden = null }
     }
   };
 
+  const handleChangeCoordinates = (viDo, kinhDo) => {
+    setValues((prev) => ({ ...prev, viDo, kinhDo }));
+    serverErrorFieldsRef.current.delete('viDo');
+    serverErrorFieldsRef.current.delete('kinhDo');
+    setErrors((prev) => {
+      if (!prev.viDo && !prev.kinhDo) return prev;
+      const next = { ...prev };
+      delete next.viDo;
+      delete next.kinhDo;
+      return next;
+    });
+  };
+
   const handleBlur = (name) => {
     const message = validateField(name, values);
     if (!message && serverErrorFieldsRef.current.has(name)) return;
@@ -130,6 +143,7 @@ export default function useDangTinForm({ images, canSubmit, onForbidden = null }
     imageError,
     isSubmitting: mutation.isPending,
     handleChange,
+    handleChangeCoordinates,
     handleBlur,
     handleSubmit,
     handleCancel,
