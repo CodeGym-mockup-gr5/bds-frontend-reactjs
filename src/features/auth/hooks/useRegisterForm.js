@@ -11,6 +11,7 @@ const INITIAL_VALUES = {
   matKhau: '',
   xacNhanMatKhau: '',
   muonDangTinBan: false,
+  dongYDieuKhoan: false,
 };
 
 const INITIAL_ERRORS = {
@@ -21,6 +22,7 @@ const INITIAL_ERRORS = {
   soCccd: '',
   matKhau: '',
   xacNhanMatKhau: '',
+  dongYDieuKhoan: '',
 };
 
 const PHONE_REGEX = /^0[0-9]{9}$/;
@@ -78,6 +80,13 @@ function validateRegisterField(name, value, values) {
   if (name === 'xacNhanMatKhau') {
     if (!trimmed) return 'Vui lòng xác nhận mật khẩu';
     if (raw !== values.matKhau) return 'Mật khẩu xác nhận không khớp';
+    return '';
+  }
+
+  if (name === 'dongYDieuKhoan') {
+    if (!value) {
+      return 'Vui lòng đồng ý với Chính sách bảo mật và Điều khoản thỏa thuận';
+    }
     return '';
   }
 
