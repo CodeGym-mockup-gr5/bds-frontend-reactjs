@@ -26,6 +26,10 @@ const ICON_PATHS = {
   chart: ['M4 4v16h16', 'M8 16v-4', 'M12 16V8', 'M16 16v-6'],
   logout: ['M9 21H5V3h4', 'M16 17l5-5-5-5', 'M21 12H9'],
   clipboard: ['M9 3h6v4H9z', 'M7 5H5v16h14V5h-2', 'M9 12h6', 'M9 16h6'],
+  fileSheet: ['M14 3H6v18h12V7z', 'M14 3v4h4', 'M8 11h8v6H8z', 'M12 11v6', 'M8 14h8'],
+  eye: ['M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z', 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'],
+  download: ['M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4', 'M7 10l5 5 5-5', 'M12 15V3'],
+  upload: ['M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4', 'M17 8l-5-5-5 5', 'M12 3v12'],
 };
 
 export default function Icon({ name, size = 16, className = undefined }) {
