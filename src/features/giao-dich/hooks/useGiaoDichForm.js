@@ -12,6 +12,7 @@ import {
   BDS_PICKER_QUERY_KEY,
   CHI_TIET_GIAO_DICH_QUERY_KEY,
   GIAO_DICH_QUERY_KEY,
+  GOI_Y_QUERY_KEY,
 } from '../constants/giaoDichOptions';
 import { tinhLoiNhuan } from '../utils/giaoDichFormat';
 import {
@@ -79,11 +80,17 @@ function createFormFrom(giaoDich) {
   };
 }
 
-export default function useGiaoDichForm({ giaoDich = null, onSaved = undefined } = {}) {
+export default function useGiaoDichForm({
+  giaoDich = null,
+  prefill = null,
+  onSaved = undefined,
+} = {}) {
   const isEdit = Boolean(giaoDich);
   const queryClient = useQueryClient();
   const { user, showToast } = useAuth();
-  const [form, setForm] = useState(() => (isEdit ? createFormFrom(giaoDich) : createEmptyForm()));
+  const [form, setForm] = useState(() =>
+    isEdit ? createFormFrom(giaoDich) : { ...createEmptyForm(), ...prefill },
+  );
   const [errors, setErrors] = useState({});
   const [bannerMessage, setBannerMessage] = useState('');
 
@@ -117,6 +124,7 @@ export default function useGiaoDichForm({ giaoDich = null, onSaved = undefined }
     onSuccess: (_response, payload) => {
       queryClient.invalidateQueries({ queryKey: [GIAO_DICH_QUERY_KEY] });
       queryClient.invalidateQueries({ queryKey: [CHI_TIET_GIAO_DICH_QUERY_KEY] });
+      queryClient.invalidateQueries({ queryKey: [GOI_Y_QUERY_KEY] });
       queryClient.invalidateQueries({ queryKey: [BDS_PICKER_QUERY_KEY] });
       queryClient.invalidateQueries({ queryKey: [BDS_DA_CHON_QUERY_KEY] });
       if (payload.tinhTrang === THANH_CONG || giaoDich?.tinhTrang === THANH_CONG) {

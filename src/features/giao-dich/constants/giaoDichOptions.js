@@ -7,6 +7,17 @@ export const BDS_DA_CHON_QUERY_KEY = 'giao-dich-bds-da-chon';
 
 export const GIAO_DICH_LIST_PATH = '/admin/giao-dich';
 
+export const GOI_Y_QUERY_KEY = 'goi-y-giao-dich';
+export const GOI_Y_PATH = '/admin/giao-dich/goi-y';
+export const GOI_Y_PAGE_SIZE = 10;
+export const DIEM_TOI_THIEU = 60;
+export const DIEM_OPTIONS = [60, 70, 80, 90, 100];
+export const EMPTY_GOI_Y_FILTER = {
+  loaiBds: '',
+  viTri: '',
+  diemToiThieu: String(DIEM_TOI_THIEU),
+};
+
 export const GIAO_DICH_PAGE_SIZE = 20;
 
 export const TU_KHOA_MAX_LENGTH = 100;

@@ -379,9 +379,9 @@ function GiaoDichForm({ formId, giaoDich, state }) {
   );
 }
 
-function GiaoDichFormDialog({ giaoDich, onClose, onSaved }) {
+function GiaoDichFormDialog({ giaoDich, prefill, onClose, onSaved }) {
   const formId = useId();
-  const state = useGiaoDichForm({ giaoDich, onSaved });
+  const state = useGiaoDichForm({ giaoDich, prefill, onSaved });
   const { isEdit, isSubmitting } = state;
   const submitText = isEdit ? 'Cập nhật' : 'Tạo mới';
 
@@ -418,8 +418,14 @@ function GiaoDichFormDialog({ giaoDich, onClose, onSaved }) {
   );
 }
 
-export default function GiaoDichFormModal({ isOpen, giaoDich = null, onClose, onSaved }) {
+export default function GiaoDichFormModal({
+  isOpen,
+  giaoDich = null,
+  prefill = null,
+  onClose,
+  onSaved,
+}) {
   return isOpen ? (
-    <GiaoDichFormDialog giaoDich={giaoDich} onClose={onClose} onSaved={onSaved} />
+    <GiaoDichFormDialog giaoDich={giaoDich} prefill={prefill} onClose={onClose} onSaved={onSaved} />
   ) : null;
 }

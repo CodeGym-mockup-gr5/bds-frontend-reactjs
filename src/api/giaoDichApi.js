@@ -5,6 +5,11 @@ export async function getDanhSachGiaoDich(params) {
   return response.data;
 }
 
+export async function getGoiYGiaoDich(params) {
+  const response = await axiosClient.get('/giao-dich/goi-y', { params });
+  return response.data;
+}
+
 export async function getGiaoDichById(id) {
   const response = await axiosClient.get(`/giao-dich/${id}`);
   return response.data;
@@ -27,6 +32,7 @@ export async function deleteGiaoDich(id) {
 
 export default {
   getDanhSachGiaoDich,
+  getGoiYGiaoDich,
   getGiaoDichById,
   createGiaoDich,
   updateGiaoDich,
