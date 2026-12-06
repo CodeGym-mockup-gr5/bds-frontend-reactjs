@@ -1,6 +1,29 @@
 const VIETNAMESE_NAME_REGEX = /^[\p{L} ]+$/u;
 const VIETNAMESE_PHONE_REGEX = /^0\d{9}$/;
 const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+const ISO_DATE_REGEX = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+function parseLocalDate(value) {
+  if (typeof value !== 'string') {
+    return null;
+  }
+  const match = ISO_DATE_REGEX.exec(value.trim());
+  if (match) {
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+    const date = new Date(year, month - 1, day);
+    if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
+      return null;
+    }
+    return date;
+  }
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) {
+    return null;
+  }
+  return new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+}
 
 export function validateField(name, value) {
   const strValue = typeof value === 'string' ? value.trim() : value;
@@ -22,11 +45,12 @@ export function validateField(name, value) {
       if (!strValue) {
         return 'Xin mời nhập đầy đủ thông tin';
       }
-      const birthDate = new Date(strValue);
-      if (Number.isNaN(birthDate.getTime())) {
+      const birthDate = parseLocalDate(strValue);
+      if (!birthDate) {
         return 'Ngày sinh không hợp lệ';
       }
-      const today = new Date();
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       if (birthDate > today) {
         return 'Ngày sinh không được ở tương lai';
       }

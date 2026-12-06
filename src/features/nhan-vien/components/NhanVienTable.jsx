@@ -1,6 +1,6 @@
 import TableActionButton from '../../../components/TableActionButton';
-import { formatDate, formatPhone } from '../../../utils/format';
-import { CHUC_VU_LABEL_MAP, GIOI_TINH_LABEL_MAP } from '../constants/nhanVienConstants';
+import { formatPhone } from '../../../utils/format';
+import { CHUC_VU_LABEL_MAP } from '../constants/nhanVienConstants';
 import styles from './NhanVienTable.module.css';
 
 export default function NhanVienTable({ items, onEdit, onDelete }) {
@@ -9,34 +9,28 @@ export default function NhanVienTable({ items, onEdit, onDelete }) {
       <table className={styles.table}>
         <thead>
           <tr>
-            <th className={styles.th}>Mã nhân viên</th>
+            <th className={styles.th}>Mã NV</th>
             <th className={styles.th}>Họ tên</th>
-            <th className={styles.th}>Ngày sinh</th>
-            <th className={styles.th}>Giới tính</th>
-            <th className={styles.th}>Số điện thoại</th>
-            <th className={styles.th}>Email</th>
             <th className={styles.th}>Chức vụ</th>
-            <th className={styles.th}>Hành động</th>
+            <th className={styles.th}>SĐT</th>
+            <th className={styles.th}>Email</th>
+            <th className={styles.th}>Thao tác</th>
           </tr>
         </thead>
         <tbody>
           {items.map((nv) => {
             const chucVuText = CHUC_VU_LABEL_MAP[nv.chucVu] || nv.chucVu || '';
-            const gioiTinhText = GIOI_TINH_LABEL_MAP[nv.gioiTinh] || nv.gioiTinh || '';
-            const formattedDate = formatDate(nv.ngaySinh) || nv.ngaySinh || '';
             const formattedPhone = formatPhone(nv.soDienThoai) || nv.soDienThoai || '';
 
             return (
               <tr key={nv.id} className={styles.tr}>
                 <td className={`${styles.td} ${styles.codeCell}`}>{nv.maNv}</td>
                 <td className={`${styles.td} ${styles.nameCell}`}>{nv.hoTen}</td>
-                <td className={styles.td}>{formattedDate}</td>
-                <td className={styles.td}>{gioiTinhText}</td>
-                <td className={styles.td}>{formattedPhone}</td>
-                <td className={styles.td}>{nv.email}</td>
                 <td className={styles.td}>
                   <span className={styles.badge}>{chucVuText}</span>
                 </td>
+                <td className={styles.td}>{formattedPhone}</td>
+                <td className={styles.td}>{nv.email}</td>
                 <td className={styles.td}>
                   <div className={styles.actions}>
                     <TableActionButton

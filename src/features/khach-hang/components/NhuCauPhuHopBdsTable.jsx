@@ -10,7 +10,7 @@ import {
   NHU_CAU_PHU_HOP_SORT_OPTIONS,
   formatLoaiBds,
 } from '../constants/batDongSanKhachHangConstants';
-import DiemPhuHop from './DiemPhuHop';
+import DiemPhuHop from '../../../components/DiemPhuHop';
 import { KhachHangTableCard, formatTableCountStatus } from './KhachHangTableFeedback';
 import {
   NhuCauPhuHopBdsEmpty,

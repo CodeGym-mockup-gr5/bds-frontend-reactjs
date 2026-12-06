@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import Icon from '../../../components/Icon';
 import {
   formatDienTichRange,
@@ -15,6 +16,7 @@ export default function NhuCauCard({ nhuCau, onResend, onDelete }) {
   const ghiChu = formatGhiChu(nhuCau.ghiChu);
   const hasGhiChu = ghiChu !== EMPTY_TEXT;
   const isTuChoi = nhuCau.trangThai === TRANG_THAI_NHU_CAU.TU_CHOI;
+  const isDaDuyet = nhuCau.trangThai === TRANG_THAI_NHU_CAU.DA_DUYET;
   const lyDo = typeof nhuCau.lyDoTuChoi === 'string' ? nhuCau.lyDoTuChoi.trim() : '';
   const maNc = nhuCau.maNc || '';
   const rows = [
@@ -61,6 +63,17 @@ export default function NhuCauCard({ nhuCau, onResend, onDelete }) {
         </p>
       )}
       <div className={styles.actions}>
+        {isDaDuyet && (
+          <Link
+            to={`/nhu-cau-cua-toi/${nhuCau.id}/goi-y`}
+            state={{ nhuCau }}
+            className={styles.resendButton}
+            aria-label={`Xem bất động sản phù hợp với nhu cầu ${maNc}`.trim()}
+          >
+            <Icon name="search" />
+            Xem BĐS phù hợp
+          </Link>
+        )}
         {isTuChoi && (
           <button
             type="button"

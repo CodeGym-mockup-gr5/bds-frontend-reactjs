@@ -37,7 +37,7 @@ function CardImage({ src, alt }) {
 
 const DEFAULT_ALT = 'Bất động sản';
 
-export default function BatDongSanCard({ batDongSan }) {
+export default function BatDongSanCard({ batDongSan, children = null }) {
   const { id, maBds, diaChi, ngayDang, maKh, tenChuSoHuu } = batDongSan;
   const loaiLabel = getOptionLabel(LOAI_BDS_OPTIONS, batDongSan.loaiBds);
   const huongLabel = getOptionLabel(HUONG_OPTIONS, batDongSan.huong);
@@ -77,6 +77,7 @@ export default function BatDongSanCard({ batDongSan }) {
           </p>
         )}
         {chuSoHuu && <p className={styles.owner}>Chủ sở hữu: {chuSoHuu}</p>}
+        {children}
 
         <span className={styles.more}>
           Xem chi tiết

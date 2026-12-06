@@ -100,6 +100,7 @@
   font-size: var(--text-label-size);
   font-weight: var(--text-label-weight);
   white-space: nowrap;
+  text-decoration: none;
   cursor: pointer;
   transition: background-color 0.15s ease;
 }
