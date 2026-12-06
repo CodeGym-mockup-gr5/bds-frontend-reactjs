@@ -51,6 +51,15 @@ export default function NhuCauKhachHangPage() {
     navigate(`/admin/khach-hang/${id}`);
   };
 
+  const handleViewGoiY = (nhuCau) => {
+    navigate(`/admin/khach-hang/${id}/nhu-cau/${nhuCau.id}/goi-y`, {
+      state: {
+        nhuCau,
+        khachHang: khachHang ? { maKh: khachHang.maKh, hoTen: khachHang.hoTen } : null,
+      },
+    });
+  };
+
   const handlePageChange = (nextPage) => {
     setPage(nextPage);
     tableRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -98,6 +107,7 @@ export default function NhuCauKhachHangPage() {
           onResetFilters={handleResetFilters}
           onRetry={refetch}
           onBackToList={() => navigate('/admin/khach-hang')}
+          onViewGoiY={handleViewGoiY}
         />
       </div>
 
