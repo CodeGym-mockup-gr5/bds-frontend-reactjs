@@ -6,12 +6,6 @@ import { EyeIcon, TrashIcon } from './GiaoDichIcons';
 import GiaoDichStatusBadge from './GiaoDichStatusBadge';
 import styles from './GiaoDichTable.module.css';
 
-/*
- * SRS 5.8.1 and the Sprint 2 Figma frame: Bên mua, Bên bán and BĐS link to their information pages.
- * There is no employee detail page yet, so Nhân viên shows the code with the name as a tooltip.
- * The commission rate is only shown on the detail page. A null object means the record was
- * soft-deleted, so the cell shows a dash.
- */
 const buildKhachHangLink = (khachHang) => `/admin/khach-hang/${khachHang.id}`;
 const buildBatDongSanLink = (bds) => `/bat-dong-san/${bds.id}`;
 

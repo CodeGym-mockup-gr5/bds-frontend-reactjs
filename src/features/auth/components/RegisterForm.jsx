@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { Link } from 'react-router-dom';
 import logoColor from '../../../assets/images/logo-color.png';
 import useRegisterForm from '../hooks/useRegisterForm';
 import { PasswordToggleIcon, WarningCircleIcon } from './LoginIcons';
@@ -97,6 +98,7 @@ export default function RegisterForm({
   isLoadingSkeleton = false,
 }) {
   const checkboxId = useId();
+  const policyCheckboxId = useId();
   const {
     values,
     fieldErrors,
@@ -251,6 +253,53 @@ export default function RegisterForm({
             <p className={styles.sellerHint}>
               Nếu chọn, tài khoản vẫn dùng ngay để xem BĐS và sẽ gửi Admin duyệt quyền đăng tin bán.
             </p>
+          </div>
+
+          <div className={styles.policyGroup}>
+            <label htmlFor={policyCheckboxId} className={styles.policyLabel}>
+              <input
+                id={policyCheckboxId}
+                type="checkbox"
+                checked={values.dongYDieuKhoan}
+                onChange={(e) => handleFieldChange('dongYDieuKhoan', e.target.checked)}
+                disabled={isSubmitting}
+                aria-invalid={Boolean(fieldErrors.dongYDieuKhoan)}
+                className={`${styles.checkboxInput} ${
+                  fieldErrors.dongYDieuKhoan ? styles.checkboxError : ''
+                }`}
+              />
+              <span>
+                Tôi đồng ý với{' '}
+                <Link
+                  to="/chinh-sach-bao-mat"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.policyLink}
+                >
+                  Chính sách bảo mật
+                </Link>{' '}
+                và{' '}
+                <Link
+                  to="/dieu-khoan"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.policyLink}
+                >
+                  Điều khoản thỏa thuận
+                </Link>{' '}
+                của REALIA.
+                <span className={styles.requiredMark} aria-hidden="true">
+                  {' '}
+                  *
+                </span>
+              </span>
+            </label>
+            {fieldErrors.dongYDieuKhoan && (
+              <span className={styles.errorText} role="alert">
+                <WarningCircleIcon className={styles.errorCaptionIcon} />
+                {fieldErrors.dongYDieuKhoan}
+              </span>
+            )}
           </div>
 
           <div className={styles.bottomRow}>

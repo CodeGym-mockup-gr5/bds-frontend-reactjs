@@ -15,8 +15,8 @@ export const COT_LIEN_KET = [
     danhSach: [
       { id: 'gioi-thieu', nhan: 'Giới thiệu', duongDan: '#gioi-thieu' },
       { id: 'quy-che', nhan: 'Quy chế hoạt động', duongDan: '#quy-che-hoat-dong' },
-      { id: 'dieu-khoan', nhan: 'Điều khoản thỏa thuận', duongDan: '#dieu-khoan' },
-      { id: 'bao-mat', nhan: 'Chính sách bảo mật', duongDan: '#chinh-sach-bao-mat' },
+      { id: 'dieu-khoan', nhan: 'Điều khoản thỏa thuận', duongDan: '/dieu-khoan', noiBo: true },
+      { id: 'bao-mat', nhan: 'Chính sách bảo mật', duongDan: '/chinh-sach-bao-mat', noiBo: true },
       { id: 'lien-he', nhan: 'Liên hệ hợp tác', duongDan: '#lien-he' },
     ],
   },
