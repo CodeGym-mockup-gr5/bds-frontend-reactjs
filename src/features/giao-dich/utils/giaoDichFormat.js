@@ -33,7 +33,6 @@ export function formatMaVaTen(ma, ten) {
   return parts.length ? parts.join(' · ') : EMPTY_VALUE;
 }
 
-/** Q05: profit = amount × commission rate (the rate is a percentage). */
 export function tinhLoiNhuan(soTien, tyLeHoaHong) {
   const tien = toFiniteNumber(soTien);
   const tyLe = toFiniteNumber(tyLeHoaHong);

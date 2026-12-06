@@ -1,4 +1,3 @@
-// Icons used only by the transaction screens; the shared Icon set has no eye icon.
 function SvgIcon({ size, children }) {
   return (
     <svg

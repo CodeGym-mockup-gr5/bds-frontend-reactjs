@@ -8,10 +8,6 @@ import { CHI_TIET_GIAO_DICH_QUERY_KEY, GIAO_DICH_QUERY_KEY } from '../constants/
 const MSG_XOA_THANH_CONG = 'Xóa thành công';
 const MSG_LOI_MAC_DINH = 'Đã xảy ra lỗi, vui lòng thử lại.';
 
-/**
- * Delete flow shared by the list (5.8.1) and the detail page (5.8.2).
- * onDeleted runs after a successful delete, e.g. to leave the detail page.
- */
 export default function useXoaGiaoDich({ onDeleted = undefined } = {}) {
   const queryClient = useQueryClient();
   const { showToast } = useAuth();
@@ -32,7 +28,6 @@ export default function useXoaGiaoDich({ onDeleted = undefined } = {}) {
     },
     onError: (error) => {
       setSelectedGiaoDich(null);
-      // The row may already be gone or no longer deletable, so the data is reloaded either way.
       reload();
       showToast(getErrorMessage(error, MSG_LOI_MAC_DINH), 'error');
     },

@@ -9,7 +9,6 @@ import {
   MSG_KHOANG_NGAY,
 } from '../constants/giaoDichOptions';
 
-// Dates come from <input type="date"> as yyyy-MM-dd, so comparing the strings compares the dates.
 function getKhoangNgayError({ tuNgay, denNgay }) {
   return tuNgay && denNgay && denNgay < tuNgay ? MSG_KHOANG_NGAY : '';
 }
