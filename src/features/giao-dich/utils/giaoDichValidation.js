@@ -1,7 +1,3 @@
-/*
- * Create form checks (SRS 5.8.3). Messages are the same as the backend GiaoDichRequest and
- * GiaoDichService so the user sees one wording whether the check runs here or on the server.
- */
 export const MSG_CHUA_NHAP_DU = 'Chưa nhập đủ thông tin';
 export const MSG_SO_TIEN = 'Số tiền chỉ được nhập số. Xin mời nhập lại';
 export const MSG_SO_TIEN_DUONG = 'Số tiền phải lớn hơn 0. Xin mời nhập lại';
@@ -21,12 +17,10 @@ export const MO_TA_MAX_LENGTH = 255;
 const TY_LE_PATTERN = /^\d{1,3}([.,]\d{1,2})?$/;
 const MUI_GIO_VN = 'Asia/Ho_Chi_Minh';
 
-/** Today in Vietnam time as yyyy-MM-dd, the same rule the backend uses for the transaction date. */
 export function homNay() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: MUI_GIO_VN }).format(new Date());
 }
 
-/** "1,5" or "1.5" becomes "1.5"; anything that is not a valid rate is returned unchanged. */
 export function chuanHoaTyLe(text) {
   return String(text ?? '')
     .trim()
@@ -42,10 +36,6 @@ function laTyLeHopLe(text) {
   return number >= 0 && number <= 100;
 }
 
-/**
- * @param form create form state; soTien holds digits only
- * @returns map of field name to message; empty when the form can be sent
- */
 export function validateGiaoDichForm(form, today = homNay()) {
   const errors = {};
 
@@ -89,7 +79,6 @@ export function coTruongThieu(errors) {
   return Object.values(errors).includes(MSG_CHUA_NHAP_DU);
 }
 
-/* Server field names and business messages mapped to the form field that shows them. */
 const SERVER_FIELD = {
   nhanVienId: 'nhanVien',
   khMuaId: 'khMua',
@@ -116,10 +105,6 @@ const MESSAGE_FIELD = {
   [MSG_CHI_TAO_CHO_MINH]: 'nhanVien',
 };
 
-/**
- * @returns {{ fieldErrors: object, message: string }} errors to show next to fields, and a message for
- *   the banner when the server error does not belong to one field
- */
 export function mapServerErrors(error, fallback) {
   const data = error?.response?.data;
   const fieldErrors = {};

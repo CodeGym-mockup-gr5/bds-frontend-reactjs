@@ -4,10 +4,6 @@ import styles from './GiaoDichCombobox.module.css';
 
 const DEBOUNCE_MS = 300;
 
-/**
- * Search-as-you-type picker for the create form. Typing clears the current choice; an option is
- * picked with the mouse or with the arrow keys and Enter. Options come from fetchOptions(term).
- */
 export default function GiaoDichCombobox({
   id,
   value,
@@ -100,7 +96,6 @@ export default function GiaoDichCombobox({
         role="option"
         aria-selected={index === activeIndex}
         className={index === activeIndex ? `${styles.option} ${styles.active}` : styles.option}
-        // mousedown keeps focus in the input, so the blur does not close the list before the click
         onMouseDown={(event) => {
           event.preventDefault();
           select(option);

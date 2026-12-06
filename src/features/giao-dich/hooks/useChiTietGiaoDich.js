@@ -15,7 +15,6 @@ export default function useChiTietGiaoDich(id) {
     queryKey: [CHI_TIET_GIAO_DICH_QUERY_KEY, user?.id, id],
     queryFn: () => getGiaoDichById(id),
     enabled: Boolean(user?.id) && isValidId,
-    // A missing or forbidden transaction will not appear by retrying.
     retry: (failureCount, error) => {
       const status = error?.response?.status;
       return status !== 404 && status !== 403 && failureCount < 2;

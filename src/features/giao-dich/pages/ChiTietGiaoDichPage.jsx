@@ -24,12 +24,6 @@ import {
 } from '../utils/giaoDichFormat';
 import styles from './ChiTietGiaoDichPage.module.css';
 
-/*
- * SRS 5.8.2 and the Sprint 2 Figma frame 5.8.2_Chi-tiet-giao-dich_Desktop.
- * The expected price and the history card of the frame are left out: the API has no price for the
- * property of a transaction and no change history (agreed with the team).
- * A null staff member, customer or property means the record was soft-deleted and shows a dash.
- */
 function KhachHangLink({ khachHang }) {
   return (
     <Link className={styles.link} to={`/admin/khach-hang/${khachHang.id}`}>
@@ -202,7 +196,6 @@ export default function ChiTietGiaoDichPage() {
         onConfirm={confirmDelete}
       />
 
-      {/* SRS 5.8.4: the detail reloads after saving, so the buttons follow the new permissions. */}
       <GiaoDichFormModal
         isOpen={isSuaOpen}
         giaoDich={giaoDich}
