@@ -34,6 +34,7 @@ import ThemNhanVienPage from './features/nhan-vien/pages/ThemNhanVienPage';
 import SuaNhanVienPage from './features/nhan-vien/pages/SuaNhanVienPage';
 import SuaThongTinCaNhanPage from './features/nhan-vien/pages/SuaThongTinCaNhanPage';
 import DanhSachNhuCauPage from './features/nhu-cau/pages/DanhSachNhuCauPage';
+import GoiYBdsCuaToiPage from './features/nhu-cau/pages/GoiYBdsCuaToiPage';
 import QuanLyNhuCauPage from './features/nhu-cau/pages/QuanLyNhuCauPage';
 import AccountLayout from './features/shared/layout/AccountLayout';
 import AdminLayout from './features/shared/layout/AdminLayout';
@@ -79,6 +80,7 @@ const router = createBrowserRouter([
                 children: [
                   { path: 'tin-dang-cua-toi', element: <TinDangCuaToiPage /> },
                   { path: 'nhu-cau-cua-toi', element: <DanhSachNhuCauPage /> },
+                  { path: 'nhu-cau-cua-toi/:nhuCauId/goi-y', element: <GoiYBdsCuaToiPage /> },
                 ],
               },
               { path: 'dang-tin', element: <DangTinPage /> },

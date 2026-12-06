@@ -1,5 +1,10 @@
-import { TIEU_CHI_LABELS } from '../constants/batDongSanKhachHangConstants';
 import styles from './DiemPhuHop.module.css';
+
+const TIEU_CHI_LABELS = {
+  GIA: 'Giá',
+  DIEN_TICH: 'Diện tích',
+  VI_TRI: 'Vị trí',
+};
 
 function getScoreBadgeClass(score) {
   if (score >= 85) {

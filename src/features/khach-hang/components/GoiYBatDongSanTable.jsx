@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { formatArea, formatCurrency } from '../../../utils/format';
 import { formatViTri } from '../../nhu-cau/utils/nhuCauFormat';
 import { formatLoaiBds } from '../constants/batDongSanKhachHangConstants';
-import DiemPhuHop from './DiemPhuHop';
+import DiemPhuHop from '../../../components/DiemPhuHop';
 import {
   GoiYBatDongSanEmpty,
   GoiYBatDongSanError,
