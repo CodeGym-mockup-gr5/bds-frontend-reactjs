@@ -4,17 +4,18 @@ import { deleteBatDongSan } from '../../../api/batDongSanApi';
 import useAuth from '../../../hooks/useAuth';
 import { QUAN_LY_BDS_QUERY_KEY } from '../constants/quanLyBatDongSan';
 
-export default function useXoaBatDongSan() {
+export default function useXoaBatDongSan({ onDeleted } = {}) {
   const queryClient = useQueryClient();
   const { showToast } = useAuth();
   const [selectedBds, setSelectedBds] = useState(null);
 
   const mutation = useMutation({
     mutationFn: (id) => deleteBatDongSan(id),
-    onSuccess: (response) => {
+    onSuccess: (response, id) => {
       setSelectedBds(null);
       queryClient.invalidateQueries({ queryKey: [QUAN_LY_BDS_QUERY_KEY] });
       showToast(response?.message || 'Xóa bất động sản thành công', 'success');
+      onDeleted?.(id);
     },
     onError: (error) => {
       setSelectedBds(null);
