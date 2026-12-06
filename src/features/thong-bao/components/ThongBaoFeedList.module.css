@@ -43,7 +43,7 @@
 }
 
 .itemButton:hover {
-  background-color: rgba(139, 23, 23, 0.04);
+  background-color: color-mix(in srgb, var(--color-primary-600) 8%, transparent);
 }
 
 .itemButton:focus-visible {

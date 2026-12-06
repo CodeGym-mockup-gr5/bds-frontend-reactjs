@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Icon from '../../../components/Icon';
+import useAuth from '../../../hooks/useAuth';
+import { ROLES } from '../../../utils/auth';
 import { formatDate } from '../../../utils/format';
 import headerStyles from '../../shared/layout/Header.module.css';
 import useSoThongBaoChuaDoc from '../hooks/useSoThongBaoChuaDoc';
@@ -80,9 +82,14 @@ function DropdownBody({ isPending, isError, items, onRetry, onItemClick }) {
 
 export default function NotificationBellDropdown({ onOpen = null }) {
   const navigate = useNavigate();
+  const { hasRole } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef(null);
   const dropdownRef = useRef(null);
+
+  const basePath = hasRole([ROLES.ADMIN, ROLES.NHAN_VIEN])
+    ? '/admin/thong-bao/cua-toi'
+    : '/thong-bao';
 
   const { soChuaDoc } = useSoThongBaoChuaDoc();
   const { items, isPending, isError, refetch, markDaDoc, markAllDaDoc, isMarkingAll } =
@@ -135,7 +142,7 @@ export default function NotificationBellDropdown({ onOpen = null }) {
       markDaDoc(item.thongBaoId);
     }
     setIsOpen(false);
-    navigate(`/thong-bao?mo=${targetId}`);
+    navigate(`${basePath}?mo=${targetId}`);
   };
 
   return (
@@ -184,7 +191,7 @@ export default function NotificationBellDropdown({ onOpen = null }) {
           </div>
 
           <div className={styles.panelFooter}>
-            <Link to="/thong-bao" className={styles.viewAllLink} onClick={() => setIsOpen(false)}>
+            <Link to={basePath} className={styles.viewAllLink} onClick={() => setIsOpen(false)}>
               Xem tất cả thông báo
             </Link>
           </div>

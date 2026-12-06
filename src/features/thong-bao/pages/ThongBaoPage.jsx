@@ -1,5 +1,7 @@
 import { useEffect, useId, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import useAuth from '../../../hooks/useAuth';
+import { ROLES } from '../../../utils/auth';
 import ThongBaoFeedList from '../components/ThongBaoFeedList';
 import {
   ThongBaoFeedEmpty,
@@ -56,6 +58,10 @@ function ThongBaoFeedResults({ danhSach, expandedId, onSelectItem, onPageChange 
 
 export default function ThongBaoPage() {
   const titleId = useId();
+  const location = useLocation();
+  const { hasRole } = useAuth();
+  const isAdminRoute = location.pathname.startsWith('/admin');
+  const isAdmin = hasRole([ROLES.ADMIN]);
   const { ref: pageRef, scrollToTop } = useScrollToTop();
   const danhSach = useThongBaoCuaToi();
   const { soChuaDoc } = useSoThongBaoChuaDoc();
@@ -86,19 +92,25 @@ export default function ThongBaoPage() {
   };
 
   return (
-    <section ref={pageRef} className={styles.page} aria-labelledby={titleId}>
+    <section
+      ref={pageRef}
+      className={isAdminRoute ? styles.pageAdmin : styles.page}
+      aria-labelledby={titleId}
+    >
       <div className={styles.container}>
-        <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-          <Link to="/" className={styles.breadcrumbLink}>
-            Trang chủ
-          </Link>
-          <span className={styles.breadcrumbSeparator} aria-hidden="true">
-            /
-          </span>
-          <span className={styles.breadcrumbCurrent} aria-current="page">
-            Thông báo
-          </span>
-        </nav>
+        {!isAdminRoute && (
+          <nav className={styles.breadcrumb} aria-label="Breadcrumb">
+            <Link to="/" className={styles.breadcrumbLink}>
+              Trang chủ
+            </Link>
+            <span className={styles.breadcrumbSeparator} aria-hidden="true">
+              /
+            </span>
+            <span className={styles.breadcrumbCurrent} aria-current="page">
+              Thông báo
+            </span>
+          </nav>
+        )}
 
         <header className={styles.header}>
           <div className={styles.headerTop}>
@@ -110,14 +122,21 @@ export default function ThongBaoPage() {
                 Cập nhật các thông báo mới nhất từ trung tâm. Bấm vào thông báo để xem chi tiết.
               </p>
             </div>
-            <button
-              type="button"
-              className={styles.markAllButton}
-              disabled={soChuaDoc === 0 || danhSach.isMarkingAll}
-              onClick={() => danhSach.markAllDaDoc()}
-            >
-              {danhSach.isMarkingAll ? 'Đang xử lý...' : 'Đánh dấu tất cả đã đọc'}
-            </button>
+            <div className={styles.headerActions}>
+              {isAdmin && (
+                <Link to="/admin/thong-bao" className={styles.manageLink}>
+                  Quản lý thông báo
+                </Link>
+              )}
+              <button
+                type="button"
+                className={styles.markAllButton}
+                disabled={soChuaDoc === 0 || danhSach.isMarkingAll}
+                onClick={() => danhSach.markAllDaDoc()}
+              >
+                {danhSach.isMarkingAll ? 'Đang xử lý...' : 'Đánh dấu tất cả đã đọc'}
+              </button>
+            </div>
           </div>
 
           <div className={styles.filterTabs} role="tablist" aria-label="Lọc thông báo">

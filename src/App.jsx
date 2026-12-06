@@ -4,6 +4,7 @@ import {
   Outlet,
   RouterProvider,
   ScrollRestoration,
+  useLocation,
 } from 'react-router-dom';
 import AuthModals from './features/auth/components/AuthModals';
 import BatDongSanDetailPage from './features/bat-dong-san/pages/BatDongSanDetailPage';
@@ -47,7 +48,18 @@ import TongQuanPage from './features/shared/pages/TongQuanPage';
 import QuanLyThongBaoPage from './features/thong-bao/pages/QuanLyThongBaoPage';
 import ThongBaoPage from './features/thong-bao/pages/ThongBaoPage';
 import ThongKePage from './features/thong-ke/pages/ThongKePage';
+import useAuth from './hooks/useAuth';
 import { ROLES } from './utils/auth';
+
+function ThongBaoPublicOrRedirect() {
+  const { hasRole } = useAuth();
+  const location = useLocation();
+
+  if (hasRole([ROLES.ADMIN, ROLES.NHAN_VIEN])) {
+    return <Navigate to={`/admin/thong-bao/cua-toi${location.search}`} replace />;
+  }
+  return <ThongBaoPage />;
+}
 
 function RootLayout() {
   return (
@@ -104,7 +116,7 @@ const router = createBrowserRouter([
           {
             element: <RoleRoute allowedRoles={[ROLES.KHACH_HANG, ROLES.NHAN_VIEN, ROLES.ADMIN]} />,
             children: [
-              { path: 'thong-bao', element: <ThongBaoPage /> },
+              { path: 'thong-bao', element: <ThongBaoPublicOrRedirect /> },
               {
                 element: <AccountLayout />,
                 children: [
@@ -128,6 +140,17 @@ const router = createBrowserRouter([
                 index: true,
                 element: <TongQuanPage />,
                 handle: { breadcrumb: ['Tổng quan'] },
+              },
+            ],
+          },
+          {
+            path: 'admin/thong-bao/cua-toi',
+            element: <AdminLayout />,
+            children: [
+              {
+                index: true,
+                element: <ThongBaoPage />,
+                handle: { breadcrumb: ['Thông báo', 'Thông báo của tôi'] },
               },
             ],
           },

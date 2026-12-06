@@ -12,6 +12,7 @@ export default function useSoThongBaoChuaDoc() {
     queryFn: getSoThongBaoChuaDoc,
     enabled: Boolean(isLoggedIn && userKey),
     refetchOnWindowFocus: true,
+    refetchInterval: 30000,
     staleTime: 30000,
   });
 
