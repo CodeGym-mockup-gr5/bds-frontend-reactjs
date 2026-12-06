@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   getThongBaoCuaToi,
@@ -69,10 +69,10 @@ export default function useThongBaoCuaToi() {
     },
   });
 
-  const changeFilter = (nextChiChuaDoc) => {
+  const changeFilter = useCallback((nextChiChuaDoc) => {
     setChiChuaDoc(nextChiChuaDoc);
     setPage(0);
-  };
+  }, []);
 
   return {
     page,

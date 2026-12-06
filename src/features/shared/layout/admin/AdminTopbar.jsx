@@ -1,8 +1,6 @@
 import { Fragment } from 'react';
-import { Link, useMatches } from 'react-router-dom';
-import Icon from '../../../../components/Icon';
-import useSoThongBaoChuaDoc from '../../../thong-bao/hooks/useSoThongBaoChuaDoc';
-import headerStyles from '../Header.module.css';
+import { useMatches } from 'react-router-dom';
+import NotificationBellDropdown from '../../../thong-bao/components/NotificationBellDropdown';
 import AdminAccountMenu from './AdminAccountMenu';
 import styles from './AdminTopbar.module.css';
 
@@ -13,9 +11,6 @@ function getBreadcrumb(matches) {
 
 export default function AdminTopbar() {
   const breadcrumb = getBreadcrumb(useMatches());
-  const { soChuaDoc } = useSoThongBaoChuaDoc();
-  const badgeText = soChuaDoc > 99 ? '99+' : String(soChuaDoc);
-  const notificationLabel = soChuaDoc > 0 ? `Thông báo (${soChuaDoc} chưa đọc)` : 'Thông báo';
 
   return (
     <header className={styles.topbar}>
@@ -35,15 +30,7 @@ export default function AdminTopbar() {
       </nav>
 
       <div className={styles.actions}>
-        <Link
-          to="/thong-bao"
-          className={headerStyles.notificationButton}
-          aria-label={notificationLabel}
-          title={notificationLabel}
-        >
-          <Icon name="bell" size={20} />
-          {soChuaDoc > 0 && <span className={headerStyles.notificationBadge}>{badgeText}</span>}
-        </Link>
+        <NotificationBellDropdown />
         <AdminAccountMenu />
       </div>
     </header>

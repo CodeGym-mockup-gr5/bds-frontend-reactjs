@@ -3,7 +3,6 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import useAuth from '../../../hooks/useAuth';
 import useHeader from '../../../hooks/useHeader';
 import useYeuCauDangTinFlow from '../../../hooks/useYeuCauDangTinFlow';
-import useSoThongBaoChuaDoc from '../../thong-bao/hooks/useSoThongBaoChuaDoc';
 import HeaderLogo from './components/HeaderLogo';
 import HeaderNav from './components/HeaderNav';
 import HeaderActions from './components/HeaderActions';
@@ -26,7 +25,6 @@ export default function Header({ onOpenLogin = null, onOpenRegister = null }) {
 
   const yeuCauFlow = useYeuCauDangTinFlow();
   const { openXacNhan, openTuChoi, isTuChoi } = yeuCauFlow;
-  const { soChuaDoc } = useSoThongBaoChuaDoc();
 
   const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
 
@@ -82,7 +80,6 @@ export default function Header({ onOpenLogin = null, onOpenRegister = null }) {
         <HeaderActions
           isLoggedIn={isLoggedIn}
           user={user}
-          soChuaDoc={soChuaDoc}
           showDangTin={showDangTin}
           isSellerStatusLoading={isSellerStatusLoading}
           onOpenLogin={handleLogin}

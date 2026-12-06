@@ -1,5 +1,5 @@
-import { useId, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useId, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import ThongBaoFeedList from '../components/ThongBaoFeedList';
 import {
   ThongBaoFeedEmpty,
@@ -59,7 +59,18 @@ export default function ThongBaoPage() {
   const { ref: pageRef, scrollToTop } = useScrollToTop();
   const danhSach = useThongBaoCuaToi();
   const { soChuaDoc } = useSoThongBaoChuaDoc();
-  const [expandedId, setExpandedId] = useState(null);
+  const [searchParams] = useSearchParams();
+  const moParam = searchParams.get('mo');
+  const parsedMoId = moParam && Number.isFinite(Number(moParam)) ? Number(moParam) : null;
+  const [expandedId, setExpandedId] = useState(parsedMoId);
+  const { changeFilter } = danhSach;
+
+  useEffect(() => {
+    if (parsedMoId !== null) {
+      setExpandedId(parsedMoId);
+      changeFilter(false);
+    }
+  }, [parsedMoId, changeFilter]);
 
   const handleSelectItem = (item) => {
     const key = item.thongBaoId ?? item.id;
