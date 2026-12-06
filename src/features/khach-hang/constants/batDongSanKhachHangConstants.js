@@ -26,12 +26,6 @@ export const NHU_CAU_PHU_HOP_SORT_OPTIONS = [
   { value: 'giaMin,asc', label: 'Ngân sách tăng dần' },
 ];
 
-export const TIEU_CHI_LABELS = {
-  GIA: 'Giá',
-  DIEN_TICH: 'Diện tích',
-  VI_TRI: 'Vị trí',
-};
-
 export const TINH_TRANG_FILTERS = [
   { value: '', label: 'Tất cả', countKey: 'tatCa' },
   { value: 'CO_SAN', label: 'Có sẵn', countKey: 'coSan' },
