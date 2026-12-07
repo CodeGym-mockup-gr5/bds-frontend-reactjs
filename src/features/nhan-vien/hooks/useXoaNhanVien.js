@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { deleteNhanVien } from '../../../api/nhanVienApi';
 import useAuth from '../../../hooks/useAuth';
+import { CHUC_VU_QUERY_KEY } from '../../chuc-vu/constants/chucVuOptions';
 import { NHAN_VIEN_QUERY_KEY } from '../constants/nhanVienConstants';
 
 export default function useXoaNhanVien() {
@@ -16,6 +17,7 @@ export default function useXoaNhanVien() {
       setSelectedEmployee(null);
 
       queryClient.invalidateQueries({ queryKey: [NHAN_VIEN_QUERY_KEY] });
+      queryClient.invalidateQueries({ queryKey: [CHUC_VU_QUERY_KEY] });
 
       showToast(`${code} đã được xóa khỏi hệ thống.`, 'success');
     },

@@ -138,7 +138,7 @@ export default function SuaThongTinCaNhanForm({
             </div>
             <LockedCodeField
               label="Chức vụ"
-              value={formatChucVu(profile?.chucVu, profile?.laAdmin)}
+              value={formatChucVu(profile?.tenChucVu, profile?.laAdmin)}
               hint="Chức vụ do Quản trị viên quản lý"
             />
           </>

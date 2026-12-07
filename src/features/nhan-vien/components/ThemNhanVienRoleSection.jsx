@@ -1,6 +1,6 @@
 import FieldError from '../../../components/FieldError';
 import { BriefcaseIcon, ChevronDownIcon } from './NhanVienIcons';
-import { CHUC_VU_LABEL_MAP } from '../constants/nhanVienConstants';
+import useChucVuSelectOptions from '../hooks/useChucVuSelectOptions';
 
 export default function ThemNhanVienRoleSection({
   formData,
@@ -9,7 +9,9 @@ export default function ThemNhanVienRoleSection({
   setField,
   handleBlur,
   styles,
+  currentChucVu = null,
 }) {
+  const { options, placeholder } = useChucVuSelectOptions(currentChucVu);
   const showError = (name) => Boolean(touched[name] && errors[name]);
 
   return (
@@ -22,7 +24,6 @@ export default function ThemNhanVienRoleSection({
       </div>
 
       <div className={styles.grid2Col}>
-        {/* Chức vụ */}
         <div className={styles.field}>
           <label htmlFor="field-chucVu" className={styles.label}>
             <span className={styles.labelRow}>
@@ -42,11 +43,11 @@ export default function ThemNhanVienRoleSection({
                 aria-describedby={showError('chucVu') ? 'error-chucVu' : undefined}
               >
                 <option value="" disabled>
-                  -- Chọn chức vụ --
+                  {placeholder}
                 </option>
-                {Object.entries(CHUC_VU_LABEL_MAP).map(([val, label]) => (
-                  <option key={val} value={val}>
-                    {label}
+                {options.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
                   </option>
                 ))}
               </select>

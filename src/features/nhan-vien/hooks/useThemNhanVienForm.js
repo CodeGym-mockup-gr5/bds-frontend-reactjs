@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { createNhanVien } from '../../../api/nhanVienApi';
 import useAuth from '../../../hooks/useAuth';
 import { getErrorMessage } from '../../../utils/apiError';
+import { CHUC_VU_QUERY_KEY } from '../../chuc-vu/constants/chucVuOptions';
 import { NHAN_VIEN_QUERY_KEY } from '../constants/nhanVienConstants';
 import { validateAll, validateField } from '../utils/themNhanVienValidation';
 
@@ -33,6 +34,7 @@ export default function useThemNhanVienForm() {
       const created = response?.data;
       const maNv = created?.maNv || 'Nhân viên mới';
       await queryClient.invalidateQueries({ queryKey: [NHAN_VIEN_QUERY_KEY] });
+      queryClient.invalidateQueries({ queryKey: [CHUC_VU_QUERY_KEY] });
       showToast(`${maNv} đã được thêm vào hệ thống.`, 'success');
       navigate('/admin/nhan-vien');
     },

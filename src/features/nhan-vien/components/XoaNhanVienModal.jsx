@@ -1,10 +1,10 @@
 import Modal from '../../../components/Modal';
-import { CHUC_VU_LABEL_MAP } from '../constants/nhanVienConstants';
+import { formatChucVu } from '../constants/chucVu';
 import { TrashIcon } from './NhanVienIcons';
 import styles from './XoaNhanVienModal.module.css';
 
 export default function XoaNhanVienModal({ employee, isDeleting, onClose, onConfirm }) {
-  const chucVuText = employee ? CHUC_VU_LABEL_MAP[employee.chucVu] || employee.chucVu || '' : '';
+  const chucVuText = employee ? formatChucVu(employee.tenChucVu, employee.laAdmin) : '';
 
   return (
     <Modal
