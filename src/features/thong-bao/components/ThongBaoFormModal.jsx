@@ -1,11 +1,42 @@
 import { useId } from 'react';
 import Icon from '../../../components/Icon';
 import Modal from '../../../components/Modal';
+import useTaiAnhThongBao from '../hooks/useTaiAnhThongBao';
 import useThongBaoForm from '../hooks/useThongBaoForm';
 import FormField from './FormField';
+import ThongBaoEditor from './ThongBaoEditor';
+import fieldStyles from './FormField.module.css';
 import styles from './ThongBaoFormModal.module.css';
 
-function ThongBaoFormBody({ formId, form, disabled }) {
+function NoiDungField({ form, upload, disabled }) {
+  const id = useId();
+  const labelId = `${id}-label`;
+  const errorId = `${id}-error`;
+
+  return (
+    <div className={fieldStyles.field}>
+      <span id={labelId} className={fieldStyles.label}>
+        Nội dung thông báo
+        <span className={fieldStyles.required} aria-hidden="true">
+          {' *'}
+        </span>
+      </span>
+      <ThongBaoEditor
+        key={form.resetCount}
+        labelId={labelId}
+        errorId={errorId}
+        initialValue={form.values.noiDung}
+        error={form.errors.noiDung}
+        disabled={disabled}
+        upload={upload}
+        onChange={(value) => form.changeField('noiDung', value)}
+        onBlur={(value) => form.blurField('noiDung', value)}
+      />
+    </div>
+  );
+}
+
+function ThongBaoFormBody({ formId, form, upload, disabled }) {
   const handleSubmit = (event) => {
     event.preventDefault();
     form.submit();
@@ -22,15 +53,7 @@ function ThongBaoFormBody({ formId, form, disabled }) {
         form={form}
         disabled={disabled}
       />
-      <FormField
-        label="Nội dung thông báo"
-        name="noiDung"
-        placeholder="Nhập nội dung thông báo"
-        multiline
-        maxLength={5000}
-        form={form}
-        disabled={disabled}
-      />
+      <NoiDungField form={form} upload={upload} disabled={disabled} />
       <p className={styles.note}>* Thông tin bắt buộc</p>
     </form>
   );
@@ -54,26 +77,33 @@ export default function ThongBaoFormModal({
     onSuccess,
     onError,
   });
+  const upload = useTaiAnhThongBao();
   const isLoading = mutation.isPending;
+  const isBusy = isLoading || upload.isUploading;
+
+  const handleReset = () => {
+    form.reset();
+    upload.clearError();
+  };
 
   return (
     <Modal
       isOpen={isOpen}
       onClose={isLoading ? undefined : onClose}
       title={title}
-      maxWidth="560px"
+      maxWidth="720px"
       closeOnBackdropClick={false}
       footer={
         <div className={styles.actions}>
-          <button type="submit" form={formId} className={styles.primaryButton} disabled={isLoading}>
+          <button type="submit" form={formId} className={styles.primaryButton} disabled={isBusy}>
             <Icon name="check" />
             {isLoading ? 'Đang lưu...' : 'Xác nhận'}
           </button>
           <button
             type="button"
             className={styles.secondaryButton}
-            onClick={form.reset}
-            disabled={isLoading}
+            onClick={handleReset}
+            disabled={isBusy}
           >
             <Icon name="reset" />
             Nhập lại
@@ -90,7 +120,7 @@ export default function ThongBaoFormModal({
         </div>
       }
     >
-      <ThongBaoFormBody formId={formId} form={form} disabled={isLoading} />
+      <ThongBaoFormBody formId={formId} form={form} upload={upload} disabled={isLoading} />
     </Modal>
   );
 }

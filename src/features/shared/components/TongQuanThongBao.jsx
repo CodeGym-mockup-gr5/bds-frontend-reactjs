@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import Icon from '../../../components/Icon';
 import { formatDate } from '../../../utils/format';
 import useThongBaoMoiNhat from '../../thong-bao/hooks/useThongBaoMoiNhat';
-import toPlainText from '../../thong-bao/utils/thongBaoText';
+import { getTomTat } from '../../thong-bao/utils/thongBaoText';
 import styles from './TongQuanThongBao.module.css';
 
 const THONG_BAO_LIMIT = 5;
@@ -71,7 +71,7 @@ function ThongBaoBody() {
             {formatDate(item.ngay)}
           </time>
           <h3 className={styles.itemTitle}>{item.tenThongBao}</h3>
-          <p className={styles.itemDesc}>{toPlainText(item.noiDung)}</p>
+          <p className={styles.itemDesc}>{getTomTat(item)}</p>
         </li>
       ))}
     </ul>

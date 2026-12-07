@@ -31,6 +31,12 @@ export default defineConfig([
     },
   },
   {
+    files: ['src/features/thong-bao/components/ThongBaoNoiDung.jsx'],
+    rules: {
+      'react/no-danger': 'off',
+    },
+  },
+  {
     files: ['eslint.config.js', 'vite.config.js'],
     languageOptions: {
       globals: globals.node,

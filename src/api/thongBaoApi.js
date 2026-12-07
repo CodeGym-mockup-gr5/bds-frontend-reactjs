@@ -50,6 +50,13 @@ export async function deleteThongBao(id) {
   return response.data;
 }
 
+export async function uploadHinhAnhThongBao(file) {
+  const formData = new FormData();
+  formData.append('file', file);
+  const response = await axiosClient.post('/thong-bao/hinh-anh', formData);
+  return response.data;
+}
+
 export default {
   getDanhSachThongBao,
   getThongBaoMoiNhat,
@@ -61,4 +68,5 @@ export default {
   createThongBao,
   updateThongBao,
   deleteThongBao,
+  uploadHinhAnhThongBao,
 };
