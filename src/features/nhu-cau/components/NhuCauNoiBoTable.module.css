@@ -83,7 +83,7 @@
 .reasonCell {
   padding: var(--space-8) var(--space-16);
   border-bottom: 1px solid var(--color-neutral-100);
-  background-color: color-mix(in srgb, var(--color-danger-600) 8%, var(--color-white));
+  background-color: var(--color-danger-50);
   color: var(--color-neutral-900);
   font-size: var(--text-body-size);
   line-height: var(--text-body-line-height);

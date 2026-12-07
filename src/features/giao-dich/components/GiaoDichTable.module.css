@@ -75,7 +75,14 @@
   color: var(--color-neutral-900);
 }
 
+.iconButton.danger {
+  border: 1px solid var(--color-neutral-200);
+  background-color: var(--color-white);
+  color: var(--color-danger-600);
+}
+
 .iconButton.danger:hover:not(:disabled) {
+  background-color: var(--color-danger-50);
   color: var(--color-danger-600);
 }
 

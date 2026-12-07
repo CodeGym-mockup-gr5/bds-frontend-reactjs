@@ -105,7 +105,7 @@ export default function ChiTietKhachHangPage() {
       return (
         <span className={styles.statusRejected}>
           <AlertCircleIcon size={14} />
-          <span>Bị từ chối</span>
+          <span>Từ chối</span>
         </span>
       );
     }

@@ -111,8 +111,14 @@
   outline-offset: 2px;
 }
 
-.danger {
+.actionButton.danger {
+  border-color: var(--color-neutral-200);
+  background-color: var(--color-white);
   color: var(--color-danger-600);
+}
+
+.actionButton.danger:hover {
+  background-color: var(--color-danger-50);
 }
 
 .footer {

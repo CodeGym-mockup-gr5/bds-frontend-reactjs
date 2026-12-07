@@ -40,7 +40,7 @@ export default function KhachHangTable({ items, isAdmin = false, onViewDetail, o
                     {isTuChoi && (
                       <span className={styles.rejectedBadge}>
                         <AlertCircleIcon size={12} />
-                        <span>Bị từ chối</span>
+                        <span>Từ chối</span>
                       </span>
                     )}
                   </div>

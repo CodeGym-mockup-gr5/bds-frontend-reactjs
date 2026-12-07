@@ -85,7 +85,7 @@
   gap: var(--space-8);
   padding: var(--space-12) var(--space-16);
   border-radius: var(--radius-md);
-  background-color: color-mix(in srgb, var(--color-danger-600) 8%, var(--color-white));
+  background-color: var(--color-danger-50);
 }
 
 .reason {

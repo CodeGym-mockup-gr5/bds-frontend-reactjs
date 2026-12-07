@@ -65,13 +65,13 @@
 }
 
 .deleteButton {
-  border: 1px solid var(--color-danger-600);
+  border: 1px solid var(--color-neutral-200);
   background-color: var(--color-white);
   color: var(--color-danger-600);
 }
 
 .deleteButton:hover {
-  background-color: var(--color-neutral-100);
+  background-color: var(--color-danger-50);
 }
 
 .editButton {
