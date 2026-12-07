@@ -8,6 +8,7 @@ import {
   register as registerApi,
 } from '../../../api/authApi';
 import {
+  ACCOUNT_INVALID_EVENT,
   AUTH_TOKEN_CHANGED_EVENT,
   ROLES,
   extractUserFromMeResponse,
@@ -71,6 +72,20 @@ export function AuthProvider({ children }) {
   const closeToast = useCallback(() => {
     setToast((prev) => ({ ...prev, isOpen: false }));
   }, []);
+
+  useEffect(() => {
+    function handleAccountInvalid(event) {
+      setIsLoginModalOpen(false);
+      setIsRegisterModalOpen(false);
+      setIsLogoutModalOpen(false);
+      setPostLoginRedirect(null);
+      navigate('/', { replace: true });
+      showToast(event?.detail?.message, 'error');
+    }
+
+    window.addEventListener(ACCOUNT_INVALID_EVENT, handleAccountInvalid);
+    return () => window.removeEventListener(ACCOUNT_INVALID_EVENT, handleAccountInvalid);
+  }, [navigate, showToast]);
 
   const loginMutation = useMutation({
     mutationFn: loginApi,
