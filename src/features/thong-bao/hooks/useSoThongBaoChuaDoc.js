@@ -2,17 +2,21 @@ import { useQuery } from '@tanstack/react-query';
 import { getSoThongBaoChuaDoc } from '../../../api/thongBaoApi';
 import useAuth from '../../../hooks/useAuth';
 import { THONG_BAO_QUERY_KEY } from '../constants/thongBaoOptions';
+import useThongBaoRealtimeConnected from './useThongBaoRealtimeConnected';
+
+const POLLING_INTERVAL_MS = 30000;
 
 export default function useSoThongBaoChuaDoc() {
   const { isLoggedIn, user } = useAuth();
   const userKey = user?.id ?? user?.tenDangNhap ?? null;
+  const isRealtimeConnected = useThongBaoRealtimeConnected();
 
   const query = useQuery({
     queryKey: [THONG_BAO_QUERY_KEY, 'chua-doc', userKey],
     queryFn: getSoThongBaoChuaDoc,
     enabled: Boolean(isLoggedIn && userKey),
     refetchOnWindowFocus: true,
-    refetchInterval: 30000,
+    refetchInterval: isRealtimeConnected ? false : POLLING_INTERVAL_MS,
     staleTime: 30000,
   });
 

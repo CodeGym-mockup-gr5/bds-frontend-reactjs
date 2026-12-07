@@ -20,6 +20,7 @@ import {
   resolvePostLoginRoute,
   setToken,
 } from '../../../utils/auth';
+import useThongBaoRealtime from '../../thong-bao/hooks/useThongBaoRealtime';
 
 export const AuthContext = createContext(null);
 
@@ -203,6 +204,8 @@ export function AuthProvider({ children }) {
 
   const hasRole = useCallback((allowedRoles) => hasAnyRole(user, allowedRoles), [user]);
   const isKhachHang = hasAnyRole(user, [ROLES.KHACH_HANG]);
+
+  useThongBaoRealtime({ token, isLoggedIn });
 
   const value = useMemo(
     () => ({
