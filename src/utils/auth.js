@@ -1,10 +1,17 @@
 const TOKEN_KEY = 'accessToken';
 const REMEMBERED_USERNAME_KEY = 'rememberedUsername';
 export const AUTH_TOKEN_CHANGED_EVENT = 'realia:auth-token-changed';
+export const ACCOUNT_INVALID_EVENT = 'realia:account-invalid';
 
 function notifyTokenChange(token) {
   if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
     window.dispatchEvent(new CustomEvent(AUTH_TOKEN_CHANGED_EVENT, { detail: { token } }));
+  }
+}
+
+export function notifyAccountInvalid(message) {
+  if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+    window.dispatchEvent(new CustomEvent(ACCOUNT_INVALID_EVENT, { detail: { message } }));
   }
 }
 
