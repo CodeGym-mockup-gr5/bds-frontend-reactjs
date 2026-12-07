@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { updateKhachHang } from '../../../api/khachHangApi';
+import { findFieldError } from '../../../utils/apiError';
 import { KHACH_HANG_DETAIL_QUERY_KEY } from './useChiTietKhachHang';
 import { KHACH_HANG_LIST_QUERY_KEY } from './useDanhSachKhachHang';
 import {
@@ -17,6 +18,7 @@ export default function useSuaKhachHangForm({ khachHang, onSuccess }) {
   const [values, setValues] = useState(() => buildUpdateKhachHangValues(khachHang));
   const [errors, setErrors] = useState({});
   const [generalError, setGeneralError] = useState('');
+  const [loaiKhachErrors, setLoaiKhachErrors] = useState({});
   const [isConfirmXoaCccdOpen, setIsConfirmXoaCccdOpen] = useState(false);
 
   const mutation = useMutation({
@@ -27,6 +29,13 @@ export default function useSuaKhachHangForm({ khachHang, onSuccess }) {
     const nextValues = { ...values, [name]: nextValue };
     setValues(nextValues);
     setGeneralError('');
+    if (name === 'laKhMua' || name === 'laKhBan') {
+      setLoaiKhachErrors((prev) => {
+        const next = { ...prev };
+        delete next[name];
+        return next;
+      });
+    }
     setErrors((prev) => {
       const next = { ...prev };
       delete next[name];
@@ -63,6 +72,7 @@ export default function useSuaKhachHangForm({ khachHang, onSuccess }) {
 
   const submitUpdate = async () => {
     setErrors({});
+    setLoaiKhachErrors({});
     setGeneralError('');
 
     const payload = {
@@ -87,6 +97,20 @@ export default function useSuaKhachHangForm({ khachHang, onSuccess }) {
         onSuccess(responseData);
       }
     } catch (error) {
+      if (error?.response?.status === 409) {
+        const conflictErrors = {};
+        ['laKhMua', 'laKhBan'].forEach((field) => {
+          const message = findFieldError(error, field);
+          if (message) {
+            conflictErrors[field] = message;
+          }
+        });
+        if (Object.keys(conflictErrors).length > 0) {
+          setLoaiKhachErrors(conflictErrors);
+          return;
+        }
+      }
+
       const responseData = error?.response?.data;
       const backendErrors = responseData?.errors;
 
@@ -145,6 +169,7 @@ export default function useSuaKhachHangForm({ khachHang, onSuccess }) {
   return {
     values,
     errors,
+    loaiKhachErrors,
     generalError,
     hasAccount,
     isCccdRequired: Boolean(values.laKhBan),

@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import FieldError from '../../../components/FieldError';
 import useSuaKhachHangForm from '../hooks/useSuaKhachHangForm';
 import KhachHangFormField from './KhachHangFormField';
 import XoaCccdConfirmModal from './XoaCccdConfirmModal';
@@ -35,6 +36,7 @@ export default function SuaKhachHangForm({ khachHang, onSuccess }) {
   const {
     values,
     errors,
+    loaiKhachErrors,
     generalError,
     hasAccount,
     isCccdRequired,
@@ -52,6 +54,12 @@ export default function SuaKhachHangForm({ khachHang, onSuccess }) {
   const muaId = useId();
   const banId = useId();
   const isChoDuyet = khachHang?.laKhBan && khachHang?.trangThaiDuyet === 'CHO_DUYET';
+  const muaErrorId = useId();
+  const banErrorId = useId();
+  const muaError = errors.laKhMua || loaiKhachErrors.laKhMua;
+  const banError = loaiKhachErrors.laKhBan;
+  const loaiKhachDescribedBy =
+    [muaError && muaErrorId, banError && banErrorId].filter(Boolean).join(' ') || undefined;
 
   return (
     <form className={styles.formCard} onSubmit={handleSubmit} noValidate>
@@ -202,13 +210,13 @@ export default function SuaKhachHangForm({ khachHang, onSuccess }) {
                 {' *'}
               </span>
             </span>
-            {errors.laKhMua && (
-              <span className={styles.errorCaption} role="alert">
-                {errors.laKhMua}
-              </span>
-            )}
           </span>
-          <div className={styles.roleRow}>
+          <div
+            className={styles.roleRow}
+            role="group"
+            aria-label="Loại khách hàng"
+            aria-describedby={loaiKhachDescribedBy}
+          >
             <label
               htmlFor={muaId}
               className={`${styles.rolePill} ${values.laKhMua ? styles.rolePillActive : ''}`}
@@ -217,6 +225,8 @@ export default function SuaKhachHangForm({ khachHang, onSuccess }) {
                 id={muaId}
                 type="checkbox"
                 checked={values.laKhMua}
+                aria-invalid={Boolean(muaError)}
+                aria-describedby={muaError ? muaErrorId : undefined}
                 disabled={isSubmitting}
                 onChange={(event) => handleFieldChange('laKhMua', event.target.checked)}
                 className={styles.checkboxInput}
@@ -232,6 +242,8 @@ export default function SuaKhachHangForm({ khachHang, onSuccess }) {
                 id={banId}
                 type="checkbox"
                 checked={values.laKhBan}
+                aria-invalid={Boolean(banError)}
+                aria-describedby={banError ? banErrorId : undefined}
                 disabled={isSubmitting}
                 onChange={(event) => handleFieldChange('laKhBan', event.target.checked)}
                 className={styles.checkboxInput}
@@ -245,6 +257,8 @@ export default function SuaKhachHangForm({ khachHang, onSuccess }) {
               </span>
             )}
           </div>
+          {muaError && <FieldError id={muaErrorId} message={muaError} />}
+          {banError && <FieldError id={banErrorId} message={banError} />}
         </div>
       </section>
 
