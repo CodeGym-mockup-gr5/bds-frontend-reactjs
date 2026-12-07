@@ -15,19 +15,21 @@ export default function useThongBaoForm({
 }) {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});
+  const [resetCount, setResetCount] = useState(0);
 
   const changeField = (name, value) => {
     setValues((prev) => ({ ...prev, [name]: value }));
     if (errors[name]) setErrors((prev) => ({ ...prev, [name]: '' }));
   };
 
-  const blurField = (name) => {
-    setErrors((prev) => ({ ...prev, [name]: validateField(name, values[name]) }));
+  const blurField = (name, value = values[name]) => {
+    setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
   };
 
   const reset = () => {
     setValues(initialValues);
     setErrors({});
+    setResetCount((count) => count + 1);
   };
 
   const submit = () => {
@@ -50,5 +52,5 @@ export default function useThongBaoForm({
     });
   };
 
-  return { values, errors, changeField, blurField, reset, submit };
+  return { values, errors, resetCount, changeField, blurField, reset, submit };
 }

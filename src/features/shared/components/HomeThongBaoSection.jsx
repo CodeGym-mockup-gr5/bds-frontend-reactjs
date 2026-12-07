@@ -1,6 +1,7 @@
 import { formatDate } from '../../../utils/format';
 import { EmptyState, ErrorBanner } from '../../bat-dong-san/components/ListState';
 import useThongBaoMoiNhat from '../../thong-bao/hooks/useThongBaoMoiNhat';
+import { getTomTat } from '../../thong-bao/utils/thongBaoText';
 import styles from './HomeThongBaoSection.module.css';
 
 const THONG_BAO_LIMIT = 5;
@@ -35,7 +36,7 @@ function HomeThongBaoList({ items }) {
             </time>
             <div className={styles.content}>
               <h3 className={styles.itemTitle}>{item.tenThongBao}</h3>
-              <p className={styles.itemDesc}>{item.noiDung}</p>
+              <p className={styles.itemDesc}>{getTomTat(item)}</p>
             </div>
           </li>
         ))}

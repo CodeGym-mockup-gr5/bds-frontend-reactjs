@@ -1,0 +1,223 @@
+.editor {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
+  overflow: hidden;
+}
+
+.editor:focus-within {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 0;
+}
+
+.editorInvalid,
+.editorInvalid:focus-within {
+  border-color: var(--color-danger-600);
+}
+
+.editor[aria-disabled='true'] {
+  background-color: var(--color-neutral-100);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
+  padding: var(--space-8);
+  border-bottom: 1px solid var(--color-neutral-200);
+  background-color: var(--color-neutral-50);
+}
+
+.toolGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.toolGroup + .toolGroup {
+  padding-left: var(--space-8);
+  border-left: 1px solid var(--color-neutral-200);
+}
+
+.toolButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-32);
+  height: var(--space-32);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--color-neutral-900);
+  font-family: var(--font-family-base);
+  cursor: pointer;
+}
+
+.toolButton:hover:not(:disabled) {
+  background-color: var(--color-neutral-200);
+}
+
+.toolButtonActive,
+.toolButtonActive:hover:not(:disabled) {
+  border-color: var(--color-primary-600);
+  background-color: var(--color-primary-50);
+  color: var(--color-primary-600);
+}
+
+.toolButton:disabled {
+  color: var(--color-neutral-400);
+  cursor: not-allowed;
+}
+
+.toolButton:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 1px;
+}
+
+.toolText {
+  font-size: var(--text-label-size);
+  line-height: var(--text-label-line-height);
+  font-weight: 600;
+}
+
+.toolText_bold {
+  font-weight: 700;
+}
+
+.toolText_italic {
+  font-style: italic;
+}
+
+.toolText_underline {
+  text-decoration: underline;
+}
+
+.toolText_strike {
+  text-decoration: line-through;
+}
+
+.uploadStatus {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line-height);
+  color: var(--color-neutral-600);
+}
+
+.spinner {
+  width: var(--space-16);
+  height: var(--space-16);
+  border: 2px solid var(--color-neutral-200);
+  border-top-color: var(--color-primary-600);
+  border-radius: var(--radius-full);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.linkForm {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-8) var(--space-12) 0;
+  border-bottom: 1px solid var(--color-neutral-200);
+}
+
+.linkLabel {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line-height);
+  font-weight: var(--text-label-weight);
+  color: var(--color-neutral-600);
+}
+
+.linkRow {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.linkInput {
+  flex: 1;
+  min-width: 0;
+  height: var(--space-32);
+  padding: 0 var(--space-12);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family-base);
+  font-size: var(--text-body-size);
+  color: var(--color-neutral-900);
+}
+
+.linkInput:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 0;
+}
+
+.linkInputInvalid,
+.linkInputInvalid:focus-visible {
+  border-color: var(--color-danger-600);
+}
+
+.linkApply,
+.linkCancel {
+  height: var(--space-32);
+  padding: 0 var(--space-12);
+  border: none;
+  border-radius: var(--radius-full);
+  font-family: var(--font-family-base);
+  font-size: var(--text-label-size);
+  font-weight: var(--text-label-weight);
+  cursor: pointer;
+}
+
+.linkApply {
+  background-color: var(--color-primary-600);
+  color: var(--color-white);
+}
+
+.linkApply:hover {
+  background-color: var(--color-primary-700);
+}
+
+.linkCancel {
+  background-color: var(--color-neutral-100);
+  color: var(--color-neutral-900);
+}
+
+.linkCancel:hover {
+  background-color: var(--color-neutral-200);
+}
+
+.linkApply:focus-visible,
+.linkCancel:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+}
+
+.contentWrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  min-height: 200px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: var(--space-12) var(--space-16);
+  outline: none;
+}
+
+.content :global(.ProseMirror-selectednode) {
+  outline: 2px solid var(--color-primary-600);
+}
+
+.fileInput {
+  display: none;
+}

@@ -7,6 +7,7 @@ import { formatDate } from '../../../utils/format';
 import headerStyles from '../../shared/layout/Header.module.css';
 import useSoThongBaoChuaDoc from '../hooks/useSoThongBaoChuaDoc';
 import useThongBaoDropdown from '../hooks/useThongBaoDropdown';
+import { getTomTat } from '../utils/thongBaoText';
 import styles from './NotificationBellDropdown.module.css';
 
 const SKELETON_ROWS = ['sk-1', 'sk-2', 'sk-3'];
@@ -49,6 +50,7 @@ function DropdownBody({ isPending, isError, items, onRetry, onItemClick }) {
       {items.map((item) => {
         const key = item.thongBaoId ?? item.id;
         const isUnread = !item.daXem;
+        const tomTat = getTomTat(item);
 
         return (
           <li key={key} className={styles.listItem}>
@@ -70,7 +72,7 @@ function DropdownBody({ isPending, isError, items, onRetry, onItemClick }) {
                     {formatDate(item.ngay)}
                   </time>
                 </div>
-                {item.noiDung && <p className={styles.itemDesc}>{item.noiDung}</p>}
+                {tomTat && <p className={styles.itemDesc}>{tomTat}</p>}
               </div>
             </button>
           </li>
