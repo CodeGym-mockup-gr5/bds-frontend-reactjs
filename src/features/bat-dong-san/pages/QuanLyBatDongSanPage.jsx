@@ -111,8 +111,8 @@ export default function QuanLyBatDongSanPage() {
         filter={danhSach.draftFilter}
         errors={danhSach.filterErrors}
         isSearching={danhSach.isFetching && danhSach.isPlaceholderData}
-        onChangeText={danhSach.changeTextFilter}
-        onBlurText={danhSach.blurTextFilter}
+        onChange={danhSach.changeFilter}
+        onBlur={danhSach.blurFilter}
         onToggleTinhTrang={danhSach.toggleTinhTrang}
         onSubmit={handleApplyFilter}
         onReset={handleResetFilter}

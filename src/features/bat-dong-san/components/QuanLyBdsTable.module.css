@@ -11,7 +11,7 @@
 
 .table {
   width: 100%;
-  min-width: 640px;
+  min-width: 960px;
   border-collapse: collapse;
   font-size: var(--text-body-size);
   line-height: var(--text-body-line-height);
@@ -51,12 +51,28 @@
   white-space: nowrap;
 }
 
+.textCell {
+  color: var(--color-neutral-900);
+  white-space: nowrap;
+}
+
+.table th.numberCol,
+.numberCell {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.numberCell {
+  color: var(--color-neutral-900);
+  font-variant-numeric: tabular-nums;
+}
+
 .statusCell {
   white-space: nowrap;
 }
 
 .table th.actionsCol {
-  width: 300px;
+  width: 240px;
   text-align: center;
   white-space: nowrap;
 }

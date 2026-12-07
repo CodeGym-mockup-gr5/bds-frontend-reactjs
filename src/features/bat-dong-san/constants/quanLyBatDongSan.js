@@ -10,5 +10,12 @@ export const QUAN_LY_BDS_TINH_TRANG_OPTIONS = [
 export const EMPTY_QUAN_LY_BDS_FILTER = {
   maBds: '',
   maKh: '',
+  loaiBds: '',
+  viTri: '',
+  huong: '',
+  dienTichTu: '',
+  dienTichDen: '',
+  giaTu: '',
+  giaDen: '',
   tinhTrang: [],
 };
