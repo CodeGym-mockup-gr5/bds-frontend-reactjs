@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import { getDanhSachBatDongSanQuanLy } from '../../../api/batDongSanApi';
 import { getDanhSachKhachHang } from '../../../api/khachHangApi';
+import Icon from '../../../components/Icon';
 import Modal from '../../../components/Modal';
 import { formatCurrency, groupThousands } from '../../../utils/format';
 import { BDS_PICKER_QUERY_KEY, TINH_TRANG_GIAO_DICH } from '../constants/giaoDichOptions';
@@ -137,7 +138,8 @@ function GiaoDichForm({ formId, giaoDich, state }) {
 
       {bannerMessage && (
         <div className={styles.banner} role="alert">
-          {bannerMessage}
+          <Icon name="warning" size={16} />
+          <span>{bannerMessage}</span>
         </div>
       )}
 

@@ -303,8 +303,12 @@
   gap: var(--space-8);
   padding: var(--space-12) var(--space-16);
   border-radius: var(--radius-md);
-  background-color: var(--color-primary-50);
-  color: var(--color-danger-600);
+  background-color: var(--color-danger-50);
+  color: var(--color-neutral-900);
   font-size: var(--text-body-size);
   margin-bottom: var(--space-20);
+}
+
+.generalAlert svg {
+  color: var(--color-danger-600);
 }

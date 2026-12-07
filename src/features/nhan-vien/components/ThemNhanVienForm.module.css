@@ -344,12 +344,16 @@
   align-items: center;
   gap: var(--space-8);
   padding: var(--space-12) var(--space-16);
-  background-color: var(--color-primary-50);
+  background-color: var(--color-danger-50);
   border: 1px solid var(--color-danger-600);
   border-radius: var(--radius-md);
-  color: var(--color-danger-600);
+  color: var(--color-neutral-900);
   font-size: var(--text-body-size);
   margin-bottom: var(--space-20);
+}
+
+.generalAlert svg {
+  color: var(--color-danger-600);
 }
 
 @media (max-width: 768px) {

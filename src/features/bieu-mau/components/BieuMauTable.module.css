@@ -134,8 +134,14 @@
   border: 0;
 }
 
-.danger {
+.actionButton.danger {
+  border-color: var(--color-neutral-200);
+  background-color: var(--color-white);
   color: var(--color-danger-600);
+}
+
+.actionButton.danger:hover:not(.actionDisabled) {
+  background-color: var(--color-danger-50);
 }
 
 .footer {

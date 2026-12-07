@@ -18,7 +18,7 @@ const STATUS = {
     tone: 'success',
     hint: 'Tài khoản đã được duyệt, bạn có thể đăng tin bán.',
   },
-  TU_CHOI: { label: 'Bị từ chối', tone: 'danger', hint: '' },
+  TU_CHOI: { label: 'Từ chối', tone: 'danger', hint: '' },
 };
 
 function resolveStatusKey(profile) {

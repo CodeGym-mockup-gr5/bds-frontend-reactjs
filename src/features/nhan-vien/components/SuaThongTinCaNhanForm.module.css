@@ -8,11 +8,15 @@
   margin-bottom: var(--space-20);
   border-radius: var(--radius-md);
   border: 1px solid var(--color-danger-600);
-  background-color: var(--color-primary-50);
-  color: var(--color-danger-600);
+  background-color: var(--color-danger-50);
+  color: var(--color-neutral-900);
   font-family: var(--font-family-base);
   font-size: var(--text-body-size);
   line-height: var(--text-body-line-height);
+}
+
+.errorBanner svg {
+  color: var(--color-danger-600);
 }
 
 .errorBannerContent {
