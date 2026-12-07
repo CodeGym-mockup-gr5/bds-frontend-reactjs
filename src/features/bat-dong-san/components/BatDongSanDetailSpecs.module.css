@@ -46,9 +46,8 @@
   overflow-wrap: anywhere;
 }
 
-.empty {
-  color: var(--color-neutral-400);
-  font-weight: var(--text-body-weight);
+.fullWidth {
+  grid-column: 1 / -1;
 }
 
 @media (max-width: 640px) {
