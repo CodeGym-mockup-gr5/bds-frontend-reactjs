@@ -1,6 +1,6 @@
 import TableActionButton from '../../../components/TableActionButton';
 import { formatPhone } from '../../../utils/format';
-import { CHUC_VU_LABEL_MAP } from '../constants/nhanVienConstants';
+import { formatChucVu } from '../constants/chucVu';
 import styles from './NhanVienTable.module.css';
 
 export default function NhanVienTable({ items, onEdit, onDelete }) {
@@ -19,7 +19,7 @@ export default function NhanVienTable({ items, onEdit, onDelete }) {
         </thead>
         <tbody>
           {items.map((nv) => {
-            const chucVuText = CHUC_VU_LABEL_MAP[nv.chucVu] || nv.chucVu || '';
+            const chucVuText = formatChucVu(nv.tenChucVu, nv.laAdmin);
             const formattedPhone = formatPhone(nv.soDienThoai) || nv.soDienThoai || '';
 
             return (

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { updateNhanVien } from '../../../api/nhanVienApi';
 import { getErrorMessage } from '../../../utils/apiError';
+import { CHUC_VU_QUERY_KEY } from '../../chuc-vu/constants/chucVuOptions';
 import { NHAN_VIEN_QUERY_KEY } from '../constants/nhanVienConstants';
 import { validateAll, validateField } from '../utils/themNhanVienValidation';
 
@@ -55,6 +56,7 @@ export default function useSuaNhanVienForm({ employee, onSuccess, onCancel }) {
     mutationFn: (payload) => updateNhanVien(employee.id, payload),
     onSuccess: async (response, payload) => {
       await queryClient.invalidateQueries({ queryKey: [NHAN_VIEN_QUERY_KEY] });
+      queryClient.invalidateQueries({ queryKey: [CHUC_VU_QUERY_KEY] });
       onSuccess?.(response?.data || { ...payload, maNv: formData.maNv });
     },
     onError: (error) => {

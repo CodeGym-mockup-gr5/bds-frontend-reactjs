@@ -1,8 +1,10 @@
-import { CHUC_VU_OPTIONS } from '../constants/nhanVienConstants';
+import useDanhSachChucVu from '../../chuc-vu/hooks/useDanhSachChucVu';
 import { ChevronDownIcon, SearchIcon } from './NhanVienIcons';
 import styles from './NhanVienFilterCard.module.css';
 
 export default function NhanVienFilterCard({ filter, onChange, onSubmit }) {
+  const { items: chucVuList } = useDanhSachChucVu();
+
   return (
     <div className={styles.filterCard}>
       <form className={styles.filterForm} onSubmit={onSubmit} role="search">
@@ -39,9 +41,10 @@ export default function NhanVienFilterCard({ filter, onChange, onSubmit }) {
               value={filter.chucVu}
               onChange={(e) => onChange('chucVu', e.target.value)}
             >
-              {CHUC_VU_OPTIONS.map((opt) => (
-                <option key={opt.value || 'all'} value={opt.value}>
-                  {opt.label}
+              <option value="">Tất cả</option>
+              {chucVuList.map((item) => (
+                <option key={item.id} value={item.ma}>
+                  {item.ten}
                 </option>
               ))}
             </select>

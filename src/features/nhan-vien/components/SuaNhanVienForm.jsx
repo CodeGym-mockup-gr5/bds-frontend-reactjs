@@ -44,6 +44,7 @@ export default function SuaNhanVienForm({ employee, onSuccess, onCancel }) {
         setField={setField}
         handleBlur={handleBlur}
         styles={styles}
+        currentChucVu={{ ma: employee?.chucVu, ten: employee?.tenChucVu }}
       />
 
       <hr className={styles.separator} />

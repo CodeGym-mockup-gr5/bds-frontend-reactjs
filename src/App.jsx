@@ -21,6 +21,7 @@ import TinDangCuaToiPage from './features/bat-dong-san/pages/TinDangCuaToiPage';
 import BieuMauPage from './features/bieu-mau/pages/BieuMauPage';
 import { LOAI_TRANG_PHAP_LY } from './features/chinh-sach/constants/chinhSachConfig';
 import ChinhSachDieuKhoanPage from './features/chinh-sach/pages/ChinhSachDieuKhoanPage';
+import ChucVuPage from './features/chuc-vu/pages/ChucVuPage';
 import ChiTietGiaoDichPage from './features/giao-dich/pages/ChiTietGiaoDichPage';
 import DanhSachGiaoDichPage from './features/giao-dich/pages/DanhSachGiaoDichPage';
 import GoiYGiaoDichPage from './features/giao-dich/pages/GoiYGiaoDichPage';
@@ -303,6 +304,17 @@ const router = createBrowserRouter([
                     path: ':id/sua',
                     element: <SuaNhanVienPage />,
                     handle: { breadcrumb: ['Nhân viên', 'Chỉnh sửa'] },
+                  },
+                ],
+              },
+              {
+                path: 'admin/chuc-vu',
+                element: <AdminLayout />,
+                children: [
+                  {
+                    index: true,
+                    element: <ChucVuPage />,
+                    handle: { breadcrumb: ['Chức vụ', 'Danh sách'] },
                   },
                 ],
               },
