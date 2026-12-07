@@ -6,18 +6,16 @@
 }
 
 .form {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: var(--space-16) var(--space-20);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  align-items: start;
+  gap: var(--space-8) var(--space-20);
 }
 
 .field {
-  flex: 1 1 180px;
-  min-width: 160px;
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  min-width: 0;
 }
 
 .fieldLabel {
@@ -27,8 +25,7 @@
 }
 
 .statusField {
-  flex: 1 1 200px;
-  min-width: 190px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-8);
@@ -72,14 +69,24 @@
   border-color: var(--color-danger-600);
 }
 
-.errorText {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-4);
-  margin: 0;
-  font-size: var(--text-caption-size);
-  line-height: var(--text-caption-line-height);
-  color: var(--color-danger-600);
+.selectWrap {
+  display: block;
+  position: relative;
+}
+
+.select {
+  padding-right: var(--space-40);
+  appearance: none;
+  cursor: pointer;
+}
+
+.selectIcon {
+  position: absolute;
+  top: 50%;
+  right: var(--space-12);
+  transform: translateY(-50%);
+  color: var(--color-neutral-600);
+  pointer-events: none;
 }
 
 .checkboxGroup {
@@ -115,11 +122,12 @@
 }
 
 .actions {
+  grid-column: 1 / -1;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: var(--space-12);
-  margin-top: calc(var(--text-label-line-height) + var(--space-8));
-  margin-left: auto;
 }
 
 .primaryButton,
@@ -187,9 +195,7 @@
     padding: var(--space-16);
   }
 
-  .actions {
-    width: 100%;
-    margin-top: 0;
-    margin-left: 0;
+  .actions > button {
+    flex: 1 1 0;
   }
 }

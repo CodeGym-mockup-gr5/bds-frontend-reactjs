@@ -2,37 +2,27 @@ import { useEffect, useState } from 'react';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { getDanhSachBatDongSanQuanLy } from '../../../api/batDongSanApi';
 import useAuth from '../../../hooks/useAuth';
+import { getErrorMessage } from '../../../utils/apiError';
 import { ROLES } from '../../../utils/auth';
 import {
   EMPTY_QUAN_LY_BDS_FILTER,
-  QUAN_LY_BDS_MAX_CODE_LENGTH,
   QUAN_LY_BDS_PAGE_SIZE,
   QUAN_LY_BDS_QUERY_KEY,
 } from '../constants/quanLyBatDongSan';
+import {
+  buildQuanLyBdsParams,
+  getRelatedFields,
+  getServerFieldErrors,
+  hasFilterError,
+  isQuanLyBdsFiltered,
+  normalizeQuanLyBdsFilter,
+  validateQuanLyBdsFilter,
+} from '../utils/quanLyBdsFilter';
 
-function validateFilterField(value, fieldLabel) {
-  const trimmed = value.trim();
-  if (trimmed.length > QUAN_LY_BDS_MAX_CODE_LENGTH) {
-    return `${fieldLabel} tối đa ${QUAN_LY_BDS_MAX_CODE_LENGTH} ký tự`;
-  }
-  return '';
-}
+const MAX_RETRIES = 2;
 
-function buildSearchParams(filter, page) {
-  const params = {
-    page,
-    size: QUAN_LY_BDS_PAGE_SIZE,
-  };
-  if (filter.maBds) {
-    params.maBds = filter.maBds;
-  }
-  if (filter.maKh) {
-    params.maKh = filter.maKh;
-  }
-  if (filter.tinhTrang.length > 0) {
-    params.tinhTrang = filter.tinhTrang;
-  }
-  return params;
+function pickErrors(errors, fields) {
+  return Object.fromEntries(fields.map((field) => [field, errors[field] || '']));
 }
 
 export default function useQuanLyBatDongSanList() {
@@ -42,24 +32,25 @@ export default function useQuanLyBatDongSanList() {
 
   const [draftFilter, setDraftFilter] = useState(EMPTY_QUAN_LY_BDS_FILTER);
   const [appliedFilter, setAppliedFilter] = useState(EMPTY_QUAN_LY_BDS_FILTER);
-  const [filterErrors, setFilterErrors] = useState({ maBds: '', maKh: '' });
+  const [clientErrors, setClientErrors] = useState({});
   const [page, setPage] = useState(0);
 
-  const tinhTrangKey = appliedFilter.tinhTrang.join(',');
-
   const query = useQuery({
-    queryKey: [
-      QUAN_LY_BDS_QUERY_KEY,
-      userKey,
-      appliedFilter.maBds,
-      appliedFilter.maKh,
-      tinhTrangKey,
-      page,
-    ],
-    queryFn: () => getDanhSachBatDongSanQuanLy(buildSearchParams(appliedFilter, page)),
+    queryKey: [QUAN_LY_BDS_QUERY_KEY, userKey, appliedFilter, page],
+    queryFn: () => getDanhSachBatDongSanQuanLy(buildQuanLyBdsParams(appliedFilter, page)),
     enabled: Boolean(userKey),
     placeholderData: keepPreviousData,
+    retry: (failureCount, error) => error?.response?.status !== 400 && failureCount < MAX_RETRIES,
   });
+
+  const serverErrors = getServerFieldErrors(query.error);
+  const filterErrors = Object.fromEntries(
+    Object.keys(EMPTY_QUAN_LY_BDS_FILTER).map((field) => {
+      const isUnchanged = draftFilter[field] === appliedFilter[field];
+      const serverError = isUnchanged ? serverErrors[field] : '';
+      return [field, clientErrors[field] || serverError || ''];
+    }),
+  );
 
   const pageData = query.data?.data;
   const items = Array.isArray(pageData?.content) ? pageData.content : [];
@@ -74,20 +65,24 @@ export default function useQuanLyBatDongSanList() {
     }
   }, [isPlaceholderData, totalPages, page]);
 
-  const changeTextFilter = (field, value) => {
-    setDraftFilter((prev) => ({ ...prev, [field]: value }));
-    if (filterErrors[field]) {
-      const label = field === 'maBds' ? 'Mã bất động sản' : 'Mã khách hàng';
-      setFilterErrors((prev) => ({ ...prev, [field]: validateFilterField(value, label) }));
+  const updateErrors = (fields, filter) => {
+    setClientErrors((prev) => ({
+      ...prev,
+      ...pickErrors(validateQuanLyBdsFilter(filter), fields),
+    }));
+  };
+
+  const changeFilter = (field, value) => {
+    const nextFilter = { ...draftFilter, [field]: value };
+    setDraftFilter(nextFilter);
+    const relatedFields = getRelatedFields(field);
+    if (relatedFields.some((name) => clientErrors[name])) {
+      updateErrors(relatedFields, nextFilter);
     }
   };
 
-  const blurTextFilter = (field) => {
-    const label = field === 'maBds' ? 'Mã bất động sản' : 'Mã khách hàng';
-    setFilterErrors((prev) => ({
-      ...prev,
-      [field]: validateFilterField(draftFilter[field], label),
-    }));
+  const blurFilter = (field) => {
+    updateErrors(getRelatedFields(field), draftFilter);
   };
 
   const toggleTinhTrang = (statusValue) => {
@@ -104,18 +99,14 @@ export default function useQuanLyBatDongSanList() {
     if (event) {
       event.preventDefault();
     }
-    const maBdsError = validateFilterField(draftFilter.maBds, 'Mã bất động sản');
-    const maKhError = validateFilterField(draftFilter.maKh, 'Mã khách hàng');
-    setFilterErrors({ maBds: maBdsError, maKh: maKhError });
-    if (maBdsError || maKhError) {
+    const errors = validateQuanLyBdsFilter(draftFilter);
+    setClientErrors(errors);
+    if (hasFilterError(errors)) {
       return false;
     }
-
-    setAppliedFilter({
-      maBds: draftFilter.maBds.trim(),
-      maKh: draftFilter.maKh.trim(),
-      tinhTrang: [...draftFilter.tinhTrang],
-    });
+    const nextFilter = normalizeQuanLyBdsFilter(draftFilter);
+    setDraftFilter(nextFilter);
+    setAppliedFilter(nextFilter);
     setPage(0);
     return true;
   };
@@ -123,21 +114,19 @@ export default function useQuanLyBatDongSanList() {
   const resetFilter = () => {
     setDraftFilter(EMPTY_QUAN_LY_BDS_FILTER);
     setAppliedFilter(EMPTY_QUAN_LY_BDS_FILTER);
-    setFilterErrors({ maBds: '', maKh: '' });
+    setClientErrors({});
     setPage(0);
   };
 
-  const isFiltered = Boolean(
-    appliedFilter.maBds || appliedFilter.maKh || appliedFilter.tinhTrang.length > 0,
-  );
+  const isFiltered = isQuanLyBdsFiltered(appliedFilter);
 
   return {
     isAdmin,
     draftFilter,
     filterErrors,
     isFiltered,
-    changeTextFilter,
-    blurTextFilter,
+    changeFilter,
+    blurFilter,
     toggleTinhTrang,
     applyFilter,
     resetFilter,
@@ -152,7 +141,7 @@ export default function useQuanLyBatDongSanList() {
     isFetching: query.isFetching,
     isPlaceholderData,
     isError: query.isError,
-    errorMessage: query.error?.response?.data?.message || '',
+    errorMessage: getErrorMessage(query.error, ''),
     refetch: query.refetch,
   };
 }

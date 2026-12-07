@@ -49,7 +49,7 @@ export function QuanLyBdsNoResult({ onReset }) {
         <Icon name="search" size={32} />
       </span>
       <p className={styles.title}>Không tìm thấy thông tin.</p>
-      <p className={styles.text}>Thử điều chỉnh mã bất động sản, mã khách hàng hoặc tình trạng.</p>
+      <p className={styles.text}>Thử điều chỉnh hoặc bỏ bớt điều kiện lọc.</p>
       <button type="button" className={styles.secondaryButton} onClick={onReset}>
         <Icon name="reset" size={16} />
         <span>Xóa bộ lọc</span>
