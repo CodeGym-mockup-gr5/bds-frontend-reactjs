@@ -5,6 +5,7 @@ import BatDongSanDetailPage from '../features/bat-dong-san/pages/BatDongSanDetai
 import BatDongSanListPage from '../features/bat-dong-san/pages/BatDongSanListPage';
 import { LOAI_TRANG_PHAP_LY } from '../features/chinh-sach/constants/chinhSachConfig';
 import ChinhSachDieuKhoanPage from '../features/chinh-sach/pages/ChinhSachDieuKhoanPage';
+import DuAnPage from '../features/du-an/pages/DuAnPage';
 import HoTroPage from '../features/ho-tro/pages/HoTroPage';
 import HomePage from '../features/shared/pages/HomePage';
 
@@ -15,6 +16,7 @@ const publicRoutes = [
   { path: 'dat-mat-khau', element: <DatMatKhauPage /> },
   { path: 'bat-dong-san', element: <BatDongSanListPage /> },
   { path: 'bat-dong-san/:id', element: <BatDongSanDetailPage /> },
+  { path: 'du-an', element: <DuAnPage /> },
   { path: 'ho-tro', element: <HoTroPage /> },
   {
     path: 'dieu-khoan',
