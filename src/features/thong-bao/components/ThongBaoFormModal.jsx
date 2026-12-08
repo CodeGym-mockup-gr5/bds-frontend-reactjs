@@ -1,42 +1,12 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import Icon from '../../../components/Icon';
 import Modal from '../../../components/Modal';
-import useTaiAnhThongBao from '../hooks/useTaiAnhThongBao';
 import useThongBaoForm from '../hooks/useThongBaoForm';
 import FormField from './FormField';
 import ThongBaoEditor from './ThongBaoEditor';
-import fieldStyles from './FormField.module.css';
 import styles from './ThongBaoFormModal.module.css';
 
-function NoiDungField({ form, upload, disabled }) {
-  const id = useId();
-  const labelId = `${id}-label`;
-  const errorId = `${id}-error`;
-
-  return (
-    <div className={fieldStyles.field}>
-      <span id={labelId} className={fieldStyles.label}>
-        Nội dung thông báo
-        <span className={fieldStyles.required} aria-hidden="true">
-          {' *'}
-        </span>
-      </span>
-      <ThongBaoEditor
-        key={form.resetCount}
-        labelId={labelId}
-        errorId={errorId}
-        initialValue={form.values.noiDung}
-        error={form.errors.noiDung}
-        disabled={disabled}
-        upload={upload}
-        onChange={(value) => form.changeField('noiDung', value)}
-        onBlur={(value) => form.blurField('noiDung', value)}
-      />
-    </div>
-  );
-}
-
-function ThongBaoFormBody({ formId, form, upload, disabled }) {
+function ThongBaoFormBody({ formId, form, disabled, onUploadingChange }) {
   const handleSubmit = (event) => {
     event.preventDefault();
     form.submit();
@@ -53,7 +23,15 @@ function ThongBaoFormBody({ formId, form, upload, disabled }) {
         form={form}
         disabled={disabled}
       />
-      <NoiDungField form={form} upload={upload} disabled={disabled} />
+      <ThongBaoEditor
+        label="Nội dung thông báo"
+        value={form.values.noiDung}
+        error={form.errors.noiDung}
+        disabled={disabled}
+        onChange={(html) => form.changeField('noiDung', html)}
+        onBlur={() => form.blurField('noiDung')}
+        onUploadingChange={onUploadingChange}
+      />
       <p className={styles.note}>* Thông tin bắt buộc</p>
     </form>
   );
@@ -70,6 +48,7 @@ export default function ThongBaoFormModal({
   onClose,
 }) {
   const formId = useId();
+  const [isUploadingImage, setIsUploadingImage] = useState(false);
   const form = useThongBaoForm({
     initialValues,
     mutation,
@@ -77,19 +56,12 @@ export default function ThongBaoFormModal({
     onSuccess,
     onError,
   });
-  const upload = useTaiAnhThongBao();
-  const isLoading = mutation.isPending;
-  const isBusy = isLoading || upload.isUploading;
-
-  const handleReset = () => {
-    form.reset();
-    upload.clearError();
-  };
+  const isBusy = mutation.isPending || isUploadingImage;
 
   return (
     <Modal
       isOpen={isOpen}
-      onClose={isLoading ? undefined : onClose}
+      onClose={isBusy ? undefined : onClose}
       title={title}
       maxWidth="720px"
       closeOnBackdropClick={false}
@@ -97,12 +69,12 @@ export default function ThongBaoFormModal({
         <div className={styles.actions}>
           <button type="submit" form={formId} className={styles.primaryButton} disabled={isBusy}>
             <Icon name="check" />
-            {isLoading ? 'Đang lưu...' : 'Xác nhận'}
+            {mutation.isPending ? 'Đang lưu...' : 'Xác nhận'}
           </button>
           <button
             type="button"
             className={styles.secondaryButton}
-            onClick={handleReset}
+            onClick={form.reset}
             disabled={isBusy}
           >
             <Icon name="reset" />
@@ -112,7 +84,7 @@ export default function ThongBaoFormModal({
             type="button"
             className={styles.secondaryButton}
             onClick={onClose}
-            disabled={isLoading}
+            disabled={isBusy}
           >
             <Icon name="close" />
             Thoát
@@ -120,7 +92,12 @@ export default function ThongBaoFormModal({
         </div>
       }
     >
-      <ThongBaoFormBody formId={formId} form={form} upload={upload} disabled={isLoading} />
+      <ThongBaoFormBody
+        formId={formId}
+        form={form}
+        disabled={mutation.isPending}
+        onUploadingChange={setIsUploadingImage}
+      />
     </Modal>
   );
 }

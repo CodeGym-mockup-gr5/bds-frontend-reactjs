@@ -50,12 +50,27 @@ export async function deleteThongBao(id) {
   return response.data;
 }
 
-export async function uploadHinhAnhThongBao(file) {
+export async function uploadThongBaoImage(file) {
   const formData = new FormData();
   formData.append('file', file);
-  const response = await axiosClient.post('/thong-bao/hinh-anh', formData);
-  return response.data;
+
+  const response = await axiosClient.post('/thong-bao/hinh-anh', formData, {
+    headers: { 'Content-Type': undefined },
+    timeout: 30000,
+  });
+
+  const body = response.data;
+  const imageUrl =
+    body?.data?.url ?? body?.url ?? (typeof body?.data === 'string' ? body.data : null);
+
+  if (!imageUrl) {
+    throw new Error('Không nhận được đường dẫn ảnh từ máy chủ');
+  }
+
+  return imageUrl;
 }
+
+export const uploadHinhAnhThongBao = uploadThongBaoImage;
 
 export default {
   getDanhSachThongBao,
@@ -68,5 +83,5 @@ export default {
   createThongBao,
   updateThongBao,
   deleteThongBao,
-  uploadHinhAnhThongBao,
+  uploadThongBaoImage,
 };

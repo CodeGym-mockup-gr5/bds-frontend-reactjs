@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import TableActionButton from '../../../components/TableActionButton';
 import { formatDate } from '../../../utils/format';
-import { getTomTat } from '../utils/thongBaoText';
+import { toPlainText } from '../utils/thongBaoHtml';
 import styles from './ThongBaoTable.module.css';
 
 function SelectAllCheckbox({ checkedCount, total, disabled, onChange }) {
@@ -72,6 +72,8 @@ export default function ThongBaoTable({
           <tbody>
             {items.map((item) => {
               const isSelected = selectedIds.includes(item.id);
+              const plainContent = toPlainText(item.noiDung) || (item.noiDung ? '[Hình ảnh]' : '');
+
               return (
                 <tr key={item.id} className={isSelected ? styles.rowSelected : undefined}>
                   {isSelectable && (
@@ -89,7 +91,7 @@ export default function ThongBaoTable({
                   <td className={styles.colDate}>{formatDate(item.ngay)}</td>
                   <td className={`${styles.colTitle} ${styles.titleCell}`}>{item.tenThongBao}</td>
                   <td className={styles.contentCell}>
-                    <span className={styles.clamp}>{getTomTat(item)}</span>
+                    <span className={styles.clamp}>{plainContent}</span>
                   </td>
                   {hasActions && (
                     <td className={styles.colActions}>

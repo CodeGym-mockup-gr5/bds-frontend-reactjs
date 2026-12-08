@@ -157,3 +157,18 @@
     padding: 0 var(--space-16) var(--space-16);
   }
 }
+
+.descriptionExpanded :global(li[data-list='bullet']) {
+  list-style-type: disc;
+}
+
+.descriptionExpanded :global(.ql-ui) {
+  display: none;
+}
+
+.descriptionExpanded :global(img) {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-top: 8px;
+}
