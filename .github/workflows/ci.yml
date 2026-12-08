@@ -1,0 +1,37 @@
+name: CI Frontend
+
+on:
+  pull_request:
+    branches: [develop]
+  push:
+    branches: [develop]
+
+concurrency:
+  group: ci-frontend-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Cài thư viện
+        run: npm ci --ignore-scripts
+
+      - name: Kiểm tra code (ESLint)
+        run: npm run lint
+
+      - name: Build production
+        run: npm run build
+        env:
+          VITE_API_BASE_URL: http://localhost:8080/api/v1
