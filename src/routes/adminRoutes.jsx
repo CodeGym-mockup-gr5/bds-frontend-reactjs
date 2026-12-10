@@ -5,6 +5,8 @@ import { ROLES } from '../utils/auth';
 import RouteSuspense from './RouteSuspense';
 
 const ChucVuPage = lazy(() => import('../features/chuc-vu/pages/ChucVuPage'));
+const DuAnFormPage = lazy(() => import('../features/du-an/pages/DuAnFormPage'));
+const QuanLyDuAnPage = lazy(() => import('../features/du-an/pages/QuanLyDuAnPage'));
 const DanhSachNhanVienPage = lazy(() => import('../features/nhan-vien/pages/DanhSachNhanVienPage'));
 const SuaNhanVienPage = lazy(() => import('../features/nhan-vien/pages/SuaNhanVienPage'));
 const ThemNhanVienPage = lazy(() => import('../features/nhan-vien/pages/ThemNhanVienPage'));
@@ -59,6 +61,39 @@ const adminRoutes = [
               </RouteSuspense>
             ),
             handle: { breadcrumb: ['Chức vụ', 'Danh sách'] },
+          },
+        ],
+      },
+      {
+        path: 'admin/du-an',
+        element: <AdminLayout />,
+        children: [
+          {
+            index: true,
+            element: (
+              <RouteSuspense>
+                <QuanLyDuAnPage />
+              </RouteSuspense>
+            ),
+            handle: { breadcrumb: ['Dự án', 'Danh sách'] },
+          },
+          {
+            path: 'them-moi',
+            element: (
+              <RouteSuspense>
+                <DuAnFormPage />
+              </RouteSuspense>
+            ),
+            handle: { breadcrumb: ['Dự án', 'Thêm mới'] },
+          },
+          {
+            path: ':id/sua',
+            element: (
+              <RouteSuspense>
+                <DuAnFormPage key="sua" />
+              </RouteSuspense>
+            ),
+            handle: { breadcrumb: ['Dự án', 'Chỉnh sửa'] },
           },
         ],
       },

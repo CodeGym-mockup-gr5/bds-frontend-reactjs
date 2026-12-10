@@ -15,9 +15,9 @@ export function validateAnhThongBao(file) {
   return '';
 }
 
-export default function useTaiAnhThongBao() {
+export default function useTaiAnhThongBao(uploadFn = uploadHinhAnhThongBao) {
   const [error, setError] = useState('');
-  const mutation = useMutation({ mutationFn: uploadHinhAnhThongBao });
+  const mutation = useMutation({ mutationFn: uploadFn });
 
   const upload = (file, onUploaded) => {
     const message = validateAnhThongBao(file);
