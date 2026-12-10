@@ -1,10 +1,22 @@
-import { useId } from 'react';
+import { useId, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import Icon from '../../../components/Icon';
+import DuAnFeaturedBanner from '../components/DuAnFeaturedBanner';
+import DuAnFilterBar from '../components/DuAnFilterBar';
+import DuAnResults from '../components/DuAnResults';
+import useDuAnFilters from '../hooks/useDuAnFilters';
+import useDuAnList from '../hooks/useDuAnList';
 import styles from './DuAnPage.module.css';
 
 export default function DuAnPage() {
   const titleId = useId();
+  const resultsRef = useRef(null);
+  const filterState = useDuAnFilters();
+  const list = useDuAnList(filterState.apiParams);
+
+  const handlePageChange = (nextPage) => {
+    filterState.goToPage(nextPage);
+    resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
     <section className={styles.page} aria-labelledby={titleId}>
@@ -30,26 +42,26 @@ export default function DuAnPage() {
           </p>
         </header>
 
-        <div className={styles.emptyCard}>
-          <div className={styles.iconWrapper} aria-hidden="true">
-            <Icon name="home" size={32} />
-          </div>
+        <DuAnFeaturedBanner />
 
-          <span className={styles.statusBadge}>Sắp ra mắt</span>
+        <DuAnFilterBar
+          filters={filterState.filters}
+          hasActiveFilters={filterState.hasActiveFilters}
+          onSelectLoaiHinh={filterState.selectLoaiHinh}
+          onSelectTinhTrang={filterState.selectTinhTrang}
+          onSelectViTri={filterState.selectViTri}
+          onSearch={filterState.applySearch}
+          onReset={filterState.resetFilters}
+        />
 
-          <h2 className={styles.cardTitle}>Chưa có dự án được công bố</h2>
-          <p className={styles.cardMessage}>
-            Hiện tại chúng tôi đang ấp ủ những dự án mới trong tương lai. Hẹn gặp lại bạn sau nhé
-          </p>
-
-          <div className={styles.actions}>
-            <Link to="/bat-dong-san" className={styles.primaryButton}>
-              Xem nhà đất đang bán
-            </Link>
-            <Link to="/" className={styles.secondaryButton}>
-              Về trang chủ
-            </Link>
-          </div>
+        <div ref={resultsRef} className={styles.resultsAnchor}>
+          <DuAnResults
+            list={list}
+            page={filterState.page}
+            hasActiveFilters={filterState.hasActiveFilters}
+            onPageChange={handlePageChange}
+            onReset={filterState.resetFilters}
+          />
         </div>
       </div>
     </section>
