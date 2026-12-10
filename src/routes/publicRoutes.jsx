@@ -13,6 +13,7 @@ const BatDongSanListPage = lazy(() => import('../features/bat-dong-san/pages/Bat
 const ChinhSachDieuKhoanPage = lazy(
   () => import('../features/chinh-sach/pages/ChinhSachDieuKhoanPage'),
 );
+const DuAnDetailPage = lazy(() => import('../features/du-an/pages/DuAnDetailPage'));
 const DuAnPage = lazy(() => import('../features/du-an/pages/DuAnPage'));
 const HoTroPage = lazy(() => import('../features/ho-tro/pages/HoTroPage'));
 
@@ -63,6 +64,14 @@ const publicRoutes = [
     element: (
       <RouteSuspense>
         <DuAnPage />
+      </RouteSuspense>
+    ),
+  },
+  {
+    path: 'du-an/:id',
+    element: (
+      <RouteSuspense>
+        <DuAnDetailPage />
       </RouteSuspense>
     ),
   },

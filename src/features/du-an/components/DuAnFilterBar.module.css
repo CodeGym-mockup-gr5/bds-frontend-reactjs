@@ -1,0 +1,205 @@
+.filterCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-20);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.searchRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.searchBox {
+  display: flex;
+  flex: 1 1 260px;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+  height: var(--space-40);
+  padding: 0 var(--space-16);
+  border-radius: var(--radius-full);
+  background-color: var(--color-neutral-100);
+}
+
+.searchBox:focus-within {
+  outline: 2px solid var(--color-primary-600);
+}
+
+.searchIcon {
+  flex-shrink: 0;
+  color: var(--color-neutral-600);
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-neutral-900);
+  font-family: var(--font-family-base);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line-height);
+}
+
+.searchInput::placeholder {
+  color: var(--color-neutral-400);
+}
+
+.selectWrap {
+  position: relative;
+  flex: 0 1 180px;
+  min-width: 0;
+}
+
+.select {
+  width: 100%;
+  height: var(--space-40);
+  padding: 0 var(--space-32) 0 var(--space-16);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-full);
+  background-color: var(--color-white);
+  color: var(--color-neutral-900);
+  font-family: var(--font-family-base);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line-height);
+  appearance: none;
+  cursor: pointer;
+}
+
+.selectIcon {
+  position: absolute;
+  top: 50%;
+  right: var(--space-12);
+  transform: translateY(-50%);
+  color: var(--color-neutral-600);
+  pointer-events: none;
+}
+
+.submitButton,
+.resetButton {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  height: var(--space-40);
+  padding: 0 var(--space-16);
+  border-radius: var(--radius-full);
+  font-family: var(--font-family-base);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line-height);
+  font-weight: var(--text-label-weight);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.submitButton {
+  border: none;
+  background-color: var(--color-primary-600);
+  color: var(--color-white);
+}
+
+.submitButton:hover {
+  background-color: var(--color-primary-700);
+}
+
+.submitButton:active {
+  background-color: var(--color-primary-800);
+}
+
+.resetButton {
+  border: 1px solid var(--color-neutral-200);
+  background-color: var(--color-white);
+  color: var(--color-primary-600);
+}
+
+.resetButton:hover {
+  background-color: var(--color-primary-50);
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.groupLabel {
+  min-width: 80px;
+  font-size: var(--text-label-size);
+  line-height: var(--text-label-line-height);
+  font-weight: var(--text-label-weight);
+  color: var(--color-neutral-600);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.chip {
+  min-height: var(--space-40);
+  min-width: var(--space-40);
+  padding: 0 var(--space-16);
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: var(--color-neutral-100);
+  color: var(--color-neutral-900);
+  font-family: var(--font-family-base);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line-height);
+  font-weight: var(--text-label-weight);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.chip:hover {
+  background-color: var(--color-neutral-200);
+}
+
+.selected,
+.selected:hover {
+  background-color: var(--color-neutral-900);
+  color: var(--color-white);
+}
+
+.select:focus-visible,
+.submitButton:focus-visible,
+.resetButton:focus-visible,
+.chip:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .filterCard {
+    padding: var(--space-16);
+  }
+
+  .searchBox,
+  .selectWrap {
+    flex: 1 1 100%;
+  }
+
+  .submitButton,
+  .resetButton {
+    flex: 1 1 auto;
+  }
+
+  .chipRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-8);
+  }
+}
