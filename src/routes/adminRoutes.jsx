@@ -1,11 +1,14 @@
+import { lazy } from 'react';
 import RoleRoute from '../features/auth/components/RoleRoute';
-import ChucVuPage from '../features/chuc-vu/pages/ChucVuPage';
-import DanhSachNhanVienPage from '../features/nhan-vien/pages/DanhSachNhanVienPage';
-import SuaNhanVienPage from '../features/nhan-vien/pages/SuaNhanVienPage';
-import ThemNhanVienPage from '../features/nhan-vien/pages/ThemNhanVienPage';
 import AdminLayout from '../features/shared/layout/AdminLayout';
-import ThongKePage from '../features/thong-ke/pages/ThongKePage';
 import { ROLES } from '../utils/auth';
+import RouteSuspense from './RouteSuspense';
+
+const ChucVuPage = lazy(() => import('../features/chuc-vu/pages/ChucVuPage'));
+const DanhSachNhanVienPage = lazy(() => import('../features/nhan-vien/pages/DanhSachNhanVienPage'));
+const SuaNhanVienPage = lazy(() => import('../features/nhan-vien/pages/SuaNhanVienPage'));
+const ThemNhanVienPage = lazy(() => import('../features/nhan-vien/pages/ThemNhanVienPage'));
+const ThongKePage = lazy(() => import('../features/thong-ke/pages/ThongKePage'));
 
 const adminRoutes = [
   {
@@ -17,17 +20,29 @@ const adminRoutes = [
         children: [
           {
             index: true,
-            element: <DanhSachNhanVienPage />,
+            element: (
+              <RouteSuspense>
+                <DanhSachNhanVienPage />
+              </RouteSuspense>
+            ),
             handle: { breadcrumb: ['Nhân viên', 'Danh sách'] },
           },
           {
             path: 'them-moi',
-            element: <ThemNhanVienPage />,
+            element: (
+              <RouteSuspense>
+                <ThemNhanVienPage />
+              </RouteSuspense>
+            ),
             handle: { breadcrumb: ['Nhân viên', 'Thêm mới'] },
           },
           {
             path: ':id/sua',
-            element: <SuaNhanVienPage />,
+            element: (
+              <RouteSuspense>
+                <SuaNhanVienPage />
+              </RouteSuspense>
+            ),
             handle: { breadcrumb: ['Nhân viên', 'Chỉnh sửa'] },
           },
         ],
@@ -38,7 +53,11 @@ const adminRoutes = [
         children: [
           {
             index: true,
-            element: <ChucVuPage />,
+            element: (
+              <RouteSuspense>
+                <ChucVuPage />
+              </RouteSuspense>
+            ),
             handle: { breadcrumb: ['Chức vụ', 'Danh sách'] },
           },
         ],
@@ -49,7 +68,11 @@ const adminRoutes = [
         children: [
           {
             index: true,
-            element: <ThongKePage />,
+            element: (
+              <RouteSuspense>
+                <ThongKePage />
+              </RouteSuspense>
+            ),
             handle: { breadcrumb: ['Thống kê'] },
           },
         ],

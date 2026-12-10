@@ -1,10 +1,15 @@
+import { lazy } from 'react';
 import { Navigate } from 'react-router-dom';
 import RoleRoute from '../features/auth/components/RoleRoute';
-import DoiMatKhauPage from '../features/auth/pages/DoiMatKhauPage';
-import SuaThongTinCaNhanPage from '../features/nhan-vien/pages/SuaThongTinCaNhanPage';
 import AccountLayout from '../features/shared/layout/AccountLayout';
 import { ROLES } from '../utils/auth';
+import RouteSuspense from './RouteSuspense';
 import ThongBaoPublicOrRedirect from './ThongBaoPublicOrRedirect';
+
+const DoiMatKhauPage = lazy(() => import('../features/auth/pages/DoiMatKhauPage'));
+const SuaThongTinCaNhanPage = lazy(
+  () => import('../features/nhan-vien/pages/SuaThongTinCaNhanPage'),
+);
 
 const accountRoutes = [
   {
@@ -18,8 +23,22 @@ const accountRoutes = [
       {
         element: <AccountLayout />,
         children: [
-          { path: 'thong-tin-ca-nhan', element: <SuaThongTinCaNhanPage /> },
-          { path: 'doi-mat-khau', element: <DoiMatKhauPage /> },
+          {
+            path: 'thong-tin-ca-nhan',
+            element: (
+              <RouteSuspense>
+                <SuaThongTinCaNhanPage />
+              </RouteSuspense>
+            ),
+          },
+          {
+            path: 'doi-mat-khau',
+            element: (
+              <RouteSuspense>
+                <DoiMatKhauPage />
+              </RouteSuspense>
+            ),
+          },
         ],
       },
     ],

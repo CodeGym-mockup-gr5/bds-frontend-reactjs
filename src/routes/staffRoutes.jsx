@@ -1,17 +1,22 @@
+import { lazy } from 'react';
 import RoleRoute from '../features/auth/components/RoleRoute';
-import QuanLyBatDongSanPage from '../features/bat-dong-san/pages/QuanLyBatDongSanPage';
-import BieuMauPage from '../features/bieu-mau/pages/BieuMauPage';
-import ChiTietGiaoDichPage from '../features/giao-dich/pages/ChiTietGiaoDichPage';
-import DanhSachGiaoDichPage from '../features/giao-dich/pages/DanhSachGiaoDichPage';
-import GoiYGiaoDichPage from '../features/giao-dich/pages/GoiYGiaoDichPage';
-import QuanLyNhuCauPage from '../features/nhu-cau/pages/QuanLyNhuCauPage';
 import AdminLayout from '../features/shared/layout/AdminLayout';
-import TongQuanPage from '../features/shared/pages/TongQuanPage';
-import QuanLyThongBaoPage from '../features/thong-bao/pages/QuanLyThongBaoPage';
-import ThongBaoPage from '../features/thong-bao/pages/ThongBaoPage';
 import { ROLES } from '../utils/auth';
 import adminRoutes from './adminRoutes';
+import RouteSuspense from './RouteSuspense';
 import staffKhachHangRoutes from './staffKhachHangRoutes';
+
+const QuanLyBatDongSanPage = lazy(
+  () => import('../features/bat-dong-san/pages/QuanLyBatDongSanPage'),
+);
+const BieuMauPage = lazy(() => import('../features/bieu-mau/pages/BieuMauPage'));
+const ChiTietGiaoDichPage = lazy(() => import('../features/giao-dich/pages/ChiTietGiaoDichPage'));
+const DanhSachGiaoDichPage = lazy(() => import('../features/giao-dich/pages/DanhSachGiaoDichPage'));
+const GoiYGiaoDichPage = lazy(() => import('../features/giao-dich/pages/GoiYGiaoDichPage'));
+const QuanLyNhuCauPage = lazy(() => import('../features/nhu-cau/pages/QuanLyNhuCauPage'));
+const TongQuanPage = lazy(() => import('../features/shared/pages/TongQuanPage'));
+const QuanLyThongBaoPage = lazy(() => import('../features/thong-bao/pages/QuanLyThongBaoPage'));
+const ThongBaoPage = lazy(() => import('../features/thong-bao/pages/ThongBaoPage'));
 
 const staffPageRoutes = [
   {
@@ -20,7 +25,11 @@ const staffPageRoutes = [
     children: [
       {
         index: true,
-        element: <TongQuanPage />,
+        element: (
+          <RouteSuspense>
+            <TongQuanPage />
+          </RouteSuspense>
+        ),
         handle: { breadcrumb: ['Tổng quan'] },
       },
     ],
@@ -31,7 +40,11 @@ const staffPageRoutes = [
     children: [
       {
         index: true,
-        element: <ThongBaoPage />,
+        element: (
+          <RouteSuspense>
+            <ThongBaoPage />
+          </RouteSuspense>
+        ),
         handle: { breadcrumb: ['Thông báo', 'Thông báo của tôi'] },
       },
     ],
@@ -42,7 +55,11 @@ const staffPageRoutes = [
     children: [
       {
         index: true,
-        element: <QuanLyThongBaoPage />,
+        element: (
+          <RouteSuspense>
+            <QuanLyThongBaoPage />
+          </RouteSuspense>
+        ),
         handle: { breadcrumb: ['Thông báo', 'Danh sách'] },
       },
     ],
@@ -53,7 +70,11 @@ const staffPageRoutes = [
     children: [
       {
         index: true,
-        element: <BieuMauPage />,
+        element: (
+          <RouteSuspense>
+            <BieuMauPage />
+          </RouteSuspense>
+        ),
         handle: { breadcrumb: ['Biểu mẫu', 'Danh sách'] },
       },
     ],
@@ -64,7 +85,11 @@ const staffPageRoutes = [
     children: [
       {
         index: true,
-        element: <QuanLyBatDongSanPage />,
+        element: (
+          <RouteSuspense>
+            <QuanLyBatDongSanPage />
+          </RouteSuspense>
+        ),
         handle: { breadcrumb: ['Bất động sản', 'Danh sách'] },
       },
     ],
@@ -75,7 +100,11 @@ const staffPageRoutes = [
     children: [
       {
         index: true,
-        element: <QuanLyNhuCauPage />,
+        element: (
+          <RouteSuspense>
+            <QuanLyNhuCauPage />
+          </RouteSuspense>
+        ),
         handle: { breadcrumb: ['Nhu cầu', 'Danh sách'] },
       },
     ],
@@ -86,17 +115,29 @@ const staffPageRoutes = [
     children: [
       {
         index: true,
-        element: <DanhSachGiaoDichPage />,
+        element: (
+          <RouteSuspense>
+            <DanhSachGiaoDichPage />
+          </RouteSuspense>
+        ),
         handle: { breadcrumb: ['Giao dịch', 'Danh sách'] },
       },
       {
         path: 'goi-y',
-        element: <GoiYGiaoDichPage />,
+        element: (
+          <RouteSuspense>
+            <GoiYGiaoDichPage />
+          </RouteSuspense>
+        ),
         handle: { breadcrumb: ['Giao dịch', 'Gợi ý'] },
       },
       {
         path: ':id',
-        element: <ChiTietGiaoDichPage />,
+        element: (
+          <RouteSuspense>
+            <ChiTietGiaoDichPage />
+          </RouteSuspense>
+        ),
         handle: { breadcrumb: ['Giao dịch', 'Chi tiết'] },
       },
     ],

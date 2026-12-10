@@ -1,5 +1,6 @@
 import { useId } from 'react';
-import { PasswordToggleIcon, WarningCircleIcon } from './LoginIcons';
+import FieldError from '../../../components/FieldError';
+import { PasswordToggleIcon } from './LoginIcons';
 import styles from './PasswordField.module.css';
 
 export default function PasswordField({
@@ -60,12 +61,7 @@ export default function PasswordField({
         </span>
       </label>
 
-      {hasError && (
-        <span id={errorId} className={styles.errorText}>
-          <WarningCircleIcon className={styles.captionIcon} />
-          {error}
-        </span>
-      )}
+      <FieldError id={errorId} message={error} />
     </div>
   );
 }

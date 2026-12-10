@@ -1,11 +1,14 @@
+import { lazy } from 'react';
 import RoleRoute from '../features/auth/components/RoleRoute';
-import DangTinPage from '../features/bat-dong-san/pages/DangTinPage';
-import TinDangCuaToiPage from '../features/bat-dong-san/pages/TinDangCuaToiPage';
-import DanhSachNhuCauPage from '../features/nhu-cau/pages/DanhSachNhuCauPage';
-import GoiYBdsCuaToiPage from '../features/nhu-cau/pages/GoiYBdsCuaToiPage';
 import AccountLayout from '../features/shared/layout/AccountLayout';
 import HomePage from '../features/shared/pages/HomePage';
 import { ROLES } from '../utils/auth';
+import RouteSuspense from './RouteSuspense';
+
+const DangTinPage = lazy(() => import('../features/bat-dong-san/pages/DangTinPage'));
+const TinDangCuaToiPage = lazy(() => import('../features/bat-dong-san/pages/TinDangCuaToiPage'));
+const DanhSachNhuCauPage = lazy(() => import('../features/nhu-cau/pages/DanhSachNhuCauPage'));
+const GoiYBdsCuaToiPage = lazy(() => import('../features/nhu-cau/pages/GoiYBdsCuaToiPage'));
 
 const customerRoutes = [
   {
@@ -15,12 +18,40 @@ const customerRoutes = [
       {
         element: <AccountLayout />,
         children: [
-          { path: 'tin-dang-cua-toi', element: <TinDangCuaToiPage /> },
-          { path: 'nhu-cau-cua-toi', element: <DanhSachNhuCauPage /> },
-          { path: 'nhu-cau-cua-toi/:nhuCauId/goi-y', element: <GoiYBdsCuaToiPage /> },
+          {
+            path: 'tin-dang-cua-toi',
+            element: (
+              <RouteSuspense>
+                <TinDangCuaToiPage />
+              </RouteSuspense>
+            ),
+          },
+          {
+            path: 'nhu-cau-cua-toi',
+            element: (
+              <RouteSuspense>
+                <DanhSachNhuCauPage />
+              </RouteSuspense>
+            ),
+          },
+          {
+            path: 'nhu-cau-cua-toi/:nhuCauId/goi-y',
+            element: (
+              <RouteSuspense>
+                <GoiYBdsCuaToiPage />
+              </RouteSuspense>
+            ),
+          },
         ],
       },
-      { path: 'dang-tin', element: <DangTinPage /> },
+      {
+        path: 'dang-tin',
+        element: (
+          <RouteSuspense>
+            <DangTinPage />
+          </RouteSuspense>
+        ),
+      },
     ],
   },
 ];

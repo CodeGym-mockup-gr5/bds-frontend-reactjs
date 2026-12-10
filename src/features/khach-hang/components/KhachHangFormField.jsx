@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import FieldError from '../../../components/FieldError';
 import { AlertCircleIcon } from './KhachHangIcons';
 import styles from './SuaKhachHangForm.module.css';
 
@@ -34,11 +35,6 @@ export default function KhachHangFormField({
               </span>
             )}
           </span>
-          {hasError && (
-            <span id={errorId} className={styles.errorCaption} role="alert">
-              {error}
-            </span>
-          )}
         </span>
         <span className={styles.inputWrapper}>
           <input
@@ -64,6 +60,7 @@ export default function KhachHangFormField({
           )}
         </span>
       </label>
+      <FieldError id={errorId} message={error} />
       {helperText && <p className={styles.helperText}>{helperText}</p>}
     </div>
   );
