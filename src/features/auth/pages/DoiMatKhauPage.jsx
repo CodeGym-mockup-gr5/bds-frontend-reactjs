@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import ChangePasswordForm from '../components/ChangePasswordForm';
+import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from '../utils/passwordPolicy';
 import styles from './DoiMatKhauPage.module.css';
 
 export default function DoiMatKhauPage() {
@@ -29,7 +30,8 @@ export default function DoiMatKhauPage() {
         <header className={styles.cardHeader}>
           <h1 className={styles.pageTitle}>Đổi mật khẩu</h1>
           <p className={styles.pageSubtitle}>
-            Mật khẩu mới gồm 6 đến 32 ký tự và không chứa khoảng trắng.
+            Mật khẩu mới gồm {PASSWORD_MIN_LENGTH} đến {PASSWORD_MAX_LENGTH} ký tự và không chứa
+            khoảng trắng.
           </p>
         </header>
 

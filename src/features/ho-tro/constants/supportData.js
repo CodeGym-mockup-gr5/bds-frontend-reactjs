@@ -1,3 +1,5 @@
+import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from '../../auth/utils/passwordPolicy';
+
 export const THONG_TIN_TRANG = {
   tieuDe: 'Trung tâm hỗ trợ',
   moTa: 'Tìm hiểu cách sử dụng hệ thống.',
@@ -81,8 +83,7 @@ export const DANH_SACH_HUONG_DAN = [
       },
       {
         tieuDeBuoc: 'Thiết lập mật khẩu mới',
-        noiDung:
-          'Mật khẩu mới từ 6 đến 32 ký tự, không được chứa khoảng trắng và không trùng mật khẩu cũ.',
+        noiDung: `Mật khẩu mới từ ${PASSWORD_MIN_LENGTH} đến ${PASSWORD_MAX_LENGTH} ký tự, không được chứa khoảng trắng và không trùng mật khẩu cũ.`,
       },
       {
         tieuDeBuoc: 'Xác nhận và lưu thay đổi',

@@ -1,4 +1,4 @@
-import { WarningIcon } from './DangTinIcons';
+import SharedFieldError from '../../../components/FieldError';
 import styles from './DangTinForm.module.css';
 
 export function getDescribedBy(id, error, hint) {
@@ -7,12 +7,7 @@ export function getDescribedBy(id, error, hint) {
 }
 
 export function FieldError({ id, message }) {
-  return (
-    <span id={id} className={styles.errorText} role="alert">
-      <WarningIcon className={styles.errorIcon} />
-      {message}
-    </span>
-  );
+  return <SharedFieldError id={id} message={message} />;
 }
 
 export default function FormField({
@@ -41,7 +36,7 @@ export default function FormField({
       </label>
       {hasMeta && (
         <div className={styles.metaRow}>
-          {error && <FieldError id={`${id}-error`} message={error} />}
+          {error && <SharedFieldError id={`${id}-error`} message={error} />}
           {!error && hint && (
             <span id={`${id}-hint`} className={styles.hint}>
               {hint}

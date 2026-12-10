@@ -1,10 +1,13 @@
+import { lazy } from 'react';
 import Layout from '../features/shared/layout/Layout';
-import NotFoundPage from '../features/shared/pages/NotFoundPage';
 import accountRoutes from './accountRoutes';
 import customerRoutes from './customerRoutes';
 import publicRoutes from './publicRoutes';
 import RootLayout from './RootLayout';
+import RouteSuspense from './RouteSuspense';
 import staffRoutes from './staffRoutes';
+
+const NotFoundPage = lazy(() => import('../features/shared/pages/NotFoundPage'));
 
 const routes = [
   {
@@ -17,7 +20,14 @@ const routes = [
           ...publicRoutes,
           ...customerRoutes,
           ...accountRoutes,
-          { path: '*', element: <NotFoundPage /> },
+          {
+            path: '*',
+            element: (
+              <RouteSuspense>
+                <NotFoundPage />
+              </RouteSuspense>
+            ),
+          },
         ],
       },
       ...staffRoutes,

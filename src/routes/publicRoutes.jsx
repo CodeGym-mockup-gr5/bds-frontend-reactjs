@@ -1,30 +1,94 @@
-import DatMatKhauPage from '../features/auth/pages/DatMatKhauPage';
-import LoginPage from '../features/auth/pages/LoginPage';
-import QuenMatKhauPage from '../features/auth/pages/QuenMatKhauPage';
-import BatDongSanDetailPage from '../features/bat-dong-san/pages/BatDongSanDetailPage';
-import BatDongSanListPage from '../features/bat-dong-san/pages/BatDongSanListPage';
+import { lazy } from 'react';
 import { LOAI_TRANG_PHAP_LY } from '../features/chinh-sach/constants/chinhSachConfig';
-import ChinhSachDieuKhoanPage from '../features/chinh-sach/pages/ChinhSachDieuKhoanPage';
-import DuAnPage from '../features/du-an/pages/DuAnPage';
-import HoTroPage from '../features/ho-tro/pages/HoTroPage';
 import HomePage from '../features/shared/pages/HomePage';
+import RouteSuspense from './RouteSuspense';
+
+const DatMatKhauPage = lazy(() => import('../features/auth/pages/DatMatKhauPage'));
+const LoginPage = lazy(() => import('../features/auth/pages/LoginPage'));
+const QuenMatKhauPage = lazy(() => import('../features/auth/pages/QuenMatKhauPage'));
+const BatDongSanDetailPage = lazy(
+  () => import('../features/bat-dong-san/pages/BatDongSanDetailPage'),
+);
+const BatDongSanListPage = lazy(() => import('../features/bat-dong-san/pages/BatDongSanListPage'));
+const ChinhSachDieuKhoanPage = lazy(
+  () => import('../features/chinh-sach/pages/ChinhSachDieuKhoanPage'),
+);
+const DuAnPage = lazy(() => import('../features/du-an/pages/DuAnPage'));
+const HoTroPage = lazy(() => import('../features/ho-tro/pages/HoTroPage'));
 
 const publicRoutes = [
   { index: true, element: <HomePage /> },
-  { path: 'dang-nhap', element: <LoginPage /> },
-  { path: 'quen-mat-khau', element: <QuenMatKhauPage /> },
-  { path: 'dat-mat-khau', element: <DatMatKhauPage /> },
-  { path: 'bat-dong-san', element: <BatDongSanListPage /> },
-  { path: 'bat-dong-san/:id', element: <BatDongSanDetailPage /> },
-  { path: 'du-an', element: <DuAnPage /> },
-  { path: 'ho-tro', element: <HoTroPage /> },
+  {
+    path: 'dang-nhap',
+    element: (
+      <RouteSuspense>
+        <LoginPage />
+      </RouteSuspense>
+    ),
+  },
+  {
+    path: 'quen-mat-khau',
+    element: (
+      <RouteSuspense>
+        <QuenMatKhauPage />
+      </RouteSuspense>
+    ),
+  },
+  {
+    path: 'dat-mat-khau',
+    element: (
+      <RouteSuspense>
+        <DatMatKhauPage />
+      </RouteSuspense>
+    ),
+  },
+  {
+    path: 'bat-dong-san',
+    element: (
+      <RouteSuspense>
+        <BatDongSanListPage />
+      </RouteSuspense>
+    ),
+  },
+  {
+    path: 'bat-dong-san/:id',
+    element: (
+      <RouteSuspense>
+        <BatDongSanDetailPage />
+      </RouteSuspense>
+    ),
+  },
+  {
+    path: 'du-an',
+    element: (
+      <RouteSuspense>
+        <DuAnPage />
+      </RouteSuspense>
+    ),
+  },
+  {
+    path: 'ho-tro',
+    element: (
+      <RouteSuspense>
+        <HoTroPage />
+      </RouteSuspense>
+    ),
+  },
   {
     path: 'dieu-khoan',
-    element: <ChinhSachDieuKhoanPage loaiTrang={LOAI_TRANG_PHAP_LY.DIEU_KHOAN} />,
+    element: (
+      <RouteSuspense>
+        <ChinhSachDieuKhoanPage loaiTrang={LOAI_TRANG_PHAP_LY.DIEU_KHOAN} />
+      </RouteSuspense>
+    ),
   },
   {
     path: 'chinh-sach-bao-mat',
-    element: <ChinhSachDieuKhoanPage loaiTrang={LOAI_TRANG_PHAP_LY.CHINH_SACH_BAO_MAT} />,
+    element: (
+      <RouteSuspense>
+        <ChinhSachDieuKhoanPage loaiTrang={LOAI_TRANG_PHAP_LY.CHINH_SACH_BAO_MAT} />
+      </RouteSuspense>
+    ),
   },
 ];
 
