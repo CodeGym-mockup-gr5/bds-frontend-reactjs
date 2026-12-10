@@ -1,6 +1,7 @@
 export const LOAI_BDS_OPTIONS = [
   { value: 'DAT', label: 'Đất' },
   { value: 'NHA_O', label: 'Nhà ở' },
+  { value: 'CAN_HO', label: 'Căn hộ' },
 ];
 
 export const VI_TRI_OPTIONS = [
