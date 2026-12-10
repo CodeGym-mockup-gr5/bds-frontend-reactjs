@@ -5,6 +5,7 @@ export const NHU_CAU_PAGE_SIZE = 10;
 export const LOAI_BDS_LABELS = {
   DAT: 'Đất',
   NHA_O: 'Nhà ở',
+  CAN_HO: 'Căn hộ',
 };
 
 export const VI_TRI_LABELS = {
