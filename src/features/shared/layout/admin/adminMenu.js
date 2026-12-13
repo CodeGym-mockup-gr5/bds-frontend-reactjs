@@ -18,6 +18,7 @@ const ADMIN_MENU_ITEMS = [
     to: '/admin/chuc-vu',
     roles: ADMIN_ONLY,
   },
+  { key: 'du-an', label: 'Dự án', icon: 'building', to: '/admin/du-an', roles: ADMIN_ONLY },
   { key: 'thong-bao', label: 'Thông báo', icon: 'bell', to: '/admin/thong-bao', roles: ALL_STAFF },
   {
     key: 'khach-hang',

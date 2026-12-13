@@ -23,9 +23,35 @@ export async function getBatDongSanCuaDuAn(id, params = {}) {
   return response.data;
 }
 
+export async function createDuAn(payload) {
+  const response = await axiosClient.post('/du-an', payload);
+  return response.data;
+}
+
+export async function updateDuAn(id, payload) {
+  const response = await axiosClient.put(`/du-an/${id}`, payload);
+  return response.data;
+}
+
+export async function deleteDuAn(id) {
+  const response = await axiosClient.delete(`/du-an/${id}`);
+  return response.data;
+}
+
+export async function uploadHinhAnhDuAn(file) {
+  const formData = new FormData();
+  formData.append('file', file);
+  const response = await axiosClient.post('/du-an/hinh-anh', formData);
+  return response.data;
+}
+
 export default {
   getDuAnList,
   getDuAnNoiBat,
   getDuAnById,
   getBatDongSanCuaDuAn,
+  createDuAn,
+  updateDuAn,
+  deleteDuAn,
+  uploadHinhAnhDuAn,
 };
