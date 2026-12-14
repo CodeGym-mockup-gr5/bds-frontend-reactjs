@@ -9,6 +9,7 @@ const DangTinPage = lazy(() => import('../features/bat-dong-san/pages/DangTinPag
 const TinDangCuaToiPage = lazy(() => import('../features/bat-dong-san/pages/TinDangCuaToiPage'));
 const DanhSachNhuCauPage = lazy(() => import('../features/nhu-cau/pages/DanhSachNhuCauPage'));
 const GoiYBdsCuaToiPage = lazy(() => import('../features/nhu-cau/pages/GoiYBdsCuaToiPage'));
+const TinNhanTuVanPage = lazy(() => import('../features/hoi-thoai/pages/TinNhanTuVanPage'));
 
 const customerRoutes = [
   {
@@ -39,6 +40,14 @@ const customerRoutes = [
             element: (
               <RouteSuspense>
                 <GoiYBdsCuaToiPage />
+              </RouteSuspense>
+            ),
+          },
+          {
+            path: 'tin-nhan-tu-van',
+            element: (
+              <RouteSuspense>
+                <TinNhanTuVanPage />
               </RouteSuspense>
             ),
           },

@@ -1,7 +1,12 @@
 import { useEffect } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { THONG_BAO_MOI, createThongBaoSocketClient } from '../../../api/thongBaoSocket';
+import {
+  THONG_BAO_MOI,
+  TIN_NHAN_MOI,
+  createThongBaoSocketClient,
+} from '../../../api/thongBaoSocket';
 import { ACCOUNT_INVALID_EVENT } from '../../../utils/auth';
+import { HOI_THOAI_QUERY_KEY, themTinNhanVaoCache } from '../../hoi-thoai/utils/tinNhanCache';
 import { THONG_BAO_QUERY_KEY } from '../constants/thongBaoOptions';
 import { setThongBaoRealtimeConnected } from '../realtime/thongBaoRealtimeStatus';
 
@@ -35,6 +40,7 @@ export default function useThongBaoRealtime({ token, isLoggedIn }) {
       }
       if (hasConnected) {
         queryClient.invalidateQueries({ queryKey: [THONG_BAO_QUERY_KEY, 'chua-doc'] });
+        queryClient.invalidateQueries({ queryKey: [HOI_THOAI_QUERY_KEY] });
       }
       hasConnected = true;
       setThongBaoRealtimeConnected(true);
@@ -49,12 +55,21 @@ export default function useThongBaoRealtime({ token, isLoggedIn }) {
       });
     }
 
+    function handleTinNhan(payload) {
+      if (payload?.loai !== TIN_NHAN_MOI || !payload.tinNhan) {
+        return;
+      }
+      themTinNhanVaoCache(queryClient, payload.hoiThoaiId, payload.tinNhan);
+      queryClient.invalidateQueries({ queryKey: [HOI_THOAI_QUERY_KEY] });
+    }
+
     client = createThongBaoSocketClient({
       token,
       onConnect: handleConnect,
       onDisconnect: () => setThongBaoRealtimeConnected(false),
       onAuthError: stop,
       onMessage: handleMessage,
+      onTinNhan: handleTinNhan,
     });
     if (!client) {
       return undefined;

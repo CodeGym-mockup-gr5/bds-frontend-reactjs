@@ -1,0 +1,210 @@
+.inbox {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+  height: 600px;
+  overflow: hidden;
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+}
+
+.listColumn {
+  min-height: 0;
+  overflow-y: auto;
+  border-right: 1px solid var(--color-neutral-200);
+}
+
+.threadColumn {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.threadHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  border-bottom: 1px solid var(--color-neutral-200);
+}
+
+.threadBody {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+  margin: 0;
+  padding: var(--space-24) var(--space-16);
+  color: var(--color-neutral-600);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line-height);
+  text-align: center;
+}
+
+.state p {
+  margin: 0;
+}
+
+.retryButton {
+  min-height: var(--space-40);
+  padding: 0 var(--space-16);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-full);
+  background-color: var(--color-white);
+  color: var(--color-neutral-900);
+  font-family: var(--font-family-base);
+  font-size: var(--text-body-size);
+  cursor: pointer;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  gap: var(--space-12);
+  width: 100%;
+  padding: var(--space-12) var(--space-16);
+  border: none;
+  border-bottom: 1px solid var(--color-neutral-100);
+  background-color: var(--color-white);
+  font-family: var(--font-family-base);
+  text-align: left;
+  cursor: pointer;
+}
+
+.item:hover {
+  background-color: var(--color-neutral-50);
+}
+
+.itemActive,
+.itemActive:hover {
+  background-color: var(--color-primary-50);
+}
+
+.item:focus-visible,
+.backButton:focus-visible,
+.retryButton:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: -2px;
+}
+
+.thumb {
+  flex: 0 0 auto;
+  width: var(--space-48);
+  height: var(--space-48);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: var(--color-neutral-100);
+}
+
+.thumbImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.itemBody {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.itemTop,
+.itemBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.itemTitle {
+  overflow: hidden;
+  color: var(--color-neutral-900);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line-height);
+  font-weight: var(--text-label-weight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.time,
+.meta {
+  flex: 0 0 auto;
+  color: var(--color-neutral-600);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line-height);
+}
+
+.preview {
+  overflow: hidden;
+  color: var(--color-neutral-600);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge {
+  flex: 0 0 auto;
+  min-width: var(--space-20);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-full);
+  background-color: var(--color-danger-600);
+  color: var(--color-white);
+  font-size: var(--text-caption-size);
+  line-height: var(--space-20);
+  text-align: center;
+}
+
+.backButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-32);
+  height: var(--space-32);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-neutral-900);
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .inbox {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .listColumn {
+    border-right: none;
+  }
+
+  .threadColumn {
+    display: none;
+  }
+
+  .hasSelected .listColumn {
+    display: none;
+  }
+
+  .hasSelected .threadColumn {
+    display: flex;
+  }
+
+  .backButton {
+    display: inline-flex;
+  }
+}
