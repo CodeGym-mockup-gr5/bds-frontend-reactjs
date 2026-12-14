@@ -72,6 +72,11 @@ export async function deleteBatDongSan(id) {
   return response.data;
 }
 
+export async function ganDuAnChoBatDongSan(id, duAnId) {
+  const response = await axiosClient.put(`/bat-dong-san/${id}/du-an`, { duAnId });
+  return response.data;
+}
+
 export default {
   searchBatDongSan,
   getBatDongSanMoiDang,
@@ -82,4 +87,5 @@ export default {
   uploadHinhAnhBatDongSan,
   getDanhSachBatDongSanQuanLy,
   deleteBatDongSan,
+  ganDuAnChoBatDongSan,
 };

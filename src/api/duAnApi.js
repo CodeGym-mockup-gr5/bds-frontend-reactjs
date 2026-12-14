@@ -11,6 +11,11 @@ export async function getDuAnNoiBat() {
   return response.data;
 }
 
+export async function getLuaChonDuAn() {
+  const response = await axiosClient.get('/du-an/lua-chon');
+  return response.data;
+}
+
 export async function getDuAnById(id) {
   const response = await axiosClient.get(`/du-an/${id}`);
   return response.data;
@@ -48,6 +53,7 @@ export async function uploadHinhAnhDuAn(file) {
 export default {
   getDuAnList,
   getDuAnNoiBat,
+  getLuaChonDuAn,
   getDuAnById,
   getBatDongSanCuaDuAn,
   createDuAn,
