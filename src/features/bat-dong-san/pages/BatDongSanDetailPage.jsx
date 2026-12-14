@@ -9,6 +9,7 @@ import ChuSoHuuCard from '../components/ChuSoHuuCard';
 import ImageGallery from '../components/ImageGallery';
 import { EmptyState, ErrorBanner } from '../components/ListState';
 import PageBreadcrumb from '../components/PageBreadcrumb';
+import ThuocDuAn from '../components/ThuocDuAn';
 import ThongTinChiTiet from '../components/ThongTinChiTiet';
 import ViTriBanDoCard from '../components/ViTriBanDoCard';
 import XoaBatDongSanModal from '../components/XoaBatDongSanModal';
@@ -47,6 +48,7 @@ function SummaryCard({ batDongSan, onBack, onDelete }) {
           <span>{batDongSan.diaChi}</span>
         </p>
       )}
+      <ThuocDuAn batDongSan={batDongSan} />
       <div className={styles.actions}>
         <button type="button" className={styles.backButton} onClick={onBack}>
           <ArrowLeftIcon size={16} />

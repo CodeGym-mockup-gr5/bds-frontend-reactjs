@@ -2,6 +2,7 @@ import { PinIcon } from '../../../components/Icons';
 import StatusBadge from '../../../components/StatusBadge';
 import { formatArea, formatCurrency, formatPhone, formatPricePerM2 } from '../../../utils/format';
 import { LOAI_BDS_OPTIONS, getOptionLabel } from '../constants/batDongSanOptions';
+import ThuocDuAn from './ThuocDuAn';
 import styles from './BatDongSanDetailSummary.module.css';
 
 const EMPTY_VALUE = '—';
@@ -39,6 +40,8 @@ export default function BatDongSanDetailSummary({ batDongSan }) {
         <PinIcon size={16} className={styles.pin} />
         <span>{batDongSan.diaChi || EMPTY_VALUE}</span>
       </p>
+
+      <ThuocDuAn batDongSan={batDongSan} />
 
       {ownerRows.length > 0 && (
         <div className={styles.ownerSection}>
