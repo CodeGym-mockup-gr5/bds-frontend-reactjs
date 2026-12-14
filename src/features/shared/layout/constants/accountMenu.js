@@ -16,6 +16,14 @@ export const ACCOUNT_MENU_ITEMS = [
     roles: [ROLES.KHACH_HANG],
   },
   {
+    key: 'tin-nhan-tu-van',
+    label: 'Tin nhắn tư vấn',
+    icon: 'chat',
+    to: '/tin-nhan-tu-van',
+    matchPaths: ['/tin-nhan-tu-van'],
+    roles: [ROLES.KHACH_HANG],
+  },
+  {
     key: 'thong-tin-ca-nhan',
     label: 'Thông tin cá nhân',
     icon: 'profile',

@@ -13,6 +13,7 @@ import ThuocDuAn from '../components/ThuocDuAn';
 import ThongTinChiTiet from '../components/ThongTinChiTiet';
 import ViTriBanDoCard from '../components/ViTriBanDoCard';
 import XoaBatDongSanModal from '../components/XoaBatDongSanModal';
+import TuVanChatBox from '../../hoi-thoai/components/TuVanChatBox';
 import { LOAI_BDS_OPTIONS, getOptionLabel } from '../constants/batDongSanOptions';
 import useBatDongSanDetail from '../hooks/useBatDongSanDetail';
 import useXoaBatDongSan from '../hooks/useXoaBatDongSan';
@@ -49,6 +50,7 @@ function SummaryCard({ batDongSan, onBack, onDelete }) {
         </p>
       )}
       <ThuocDuAn batDongSan={batDongSan} />
+      <TuVanChatBox batDongSan={batDongSan} />
       <div className={styles.actions}>
         <button type="button" className={styles.backButton} onClick={onBack}>
           <ArrowLeftIcon size={16} />

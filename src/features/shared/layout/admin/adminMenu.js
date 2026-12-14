@@ -42,6 +42,13 @@ const ADMIN_MENU_ITEMS = [
     roles: ALL_STAFF,
   },
   {
+    key: 'tu-van',
+    label: 'Tư vấn',
+    icon: 'quote',
+    to: '/admin/tu-van',
+    roles: ALL_STAFF,
+  },
+  {
     key: 'giao-dich',
     label: 'Giao dịch',
     icon: 'swap',

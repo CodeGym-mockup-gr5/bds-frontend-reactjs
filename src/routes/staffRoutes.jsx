@@ -17,6 +17,7 @@ const QuanLyNhuCauPage = lazy(() => import('../features/nhu-cau/pages/QuanLyNhuC
 const TongQuanPage = lazy(() => import('../features/shared/pages/TongQuanPage'));
 const QuanLyThongBaoPage = lazy(() => import('../features/thong-bao/pages/QuanLyThongBaoPage'));
 const ThongBaoPage = lazy(() => import('../features/thong-bao/pages/ThongBaoPage'));
+const TuVanPage = lazy(() => import('../features/hoi-thoai/pages/TuVanPage'));
 
 const staffPageRoutes = [
   {
@@ -139,6 +140,21 @@ const staffPageRoutes = [
           </RouteSuspense>
         ),
         handle: { breadcrumb: ['Giao dịch', 'Chi tiết'] },
+      },
+    ],
+  },
+  {
+    path: 'admin/tu-van',
+    element: <AdminLayout />,
+    children: [
+      {
+        index: true,
+        element: (
+          <RouteSuspense>
+            <TuVanPage />
+          </RouteSuspense>
+        ),
+        handle: { breadcrumb: ['Tư vấn'] },
       },
     ],
   },

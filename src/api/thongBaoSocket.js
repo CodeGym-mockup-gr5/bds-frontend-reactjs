@@ -2,6 +2,8 @@ import { Client } from '@stomp/stompjs';
 
 export const THONG_BAO_SOCKET_DESTINATION = '/user/queue/thong-bao';
 export const THONG_BAO_MOI = 'THONG_BAO_MOI';
+export const TIN_NHAN_SOCKET_DESTINATION = '/user/queue/tin-nhan';
+export const TIN_NHAN_MOI = 'TIN_NHAN_MOI';
 
 const RECONNECT_DELAY_MS = 5000;
 
@@ -30,6 +32,7 @@ export function createThongBaoSocketClient({
   onDisconnect,
   onAuthError,
   onMessage,
+  onTinNhan,
 }) {
   const brokerURL = getThongBaoSocketUrl();
   if (!brokerURL || !token) {
@@ -48,6 +51,12 @@ export function createThongBaoSocketClient({
       const payload = parsePayload(message.body);
       if (payload) {
         onMessage(payload);
+      }
+    });
+    client.subscribe(TIN_NHAN_SOCKET_DESTINATION, (message) => {
+      const payload = parsePayload(message.body);
+      if (payload) {
+        onTinNhan(payload);
       }
     });
     onConnect();
