@@ -57,6 +57,7 @@ export default function Modal({
 
     function handleKeyDown(event) {
       if (event.key === 'Escape') {
+        if (modalRef.current?.querySelector('[role="dialog"]')) return;
         onCloseRef.current?.();
         return;
       }
