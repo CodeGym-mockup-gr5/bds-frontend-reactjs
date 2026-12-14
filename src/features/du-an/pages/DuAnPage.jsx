@@ -38,7 +38,7 @@ export default function DuAnPage() {
             Dự án bất động sản
           </h1>
           <p className={styles.subtitle}>
-            Không gian cập nhật các dự án bất động sản nổi bật do REALIA kết nối và phân phối.
+            Cập nhật các dự án bất động sản nổi bật do REALIA kết nối và phân phối.
           </p>
         </header>
 

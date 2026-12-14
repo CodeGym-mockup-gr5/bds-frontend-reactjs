@@ -105,6 +105,7 @@
   overflow: hidden;
   font-size: var(--text-h3-size);
   line-height: var(--text-h3-line-height);
+  min-height: calc(var(--text-h3-line-height) * 2);
   font-weight: var(--text-h3-weight);
   color: var(--color-neutral-900);
 }
