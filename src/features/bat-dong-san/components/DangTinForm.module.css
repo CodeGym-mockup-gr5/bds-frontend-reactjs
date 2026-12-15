@@ -130,6 +130,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-8);
+  min-height: calc(var(--text-caption-line-height) + var(--space-8));
 }
 
 .hint,

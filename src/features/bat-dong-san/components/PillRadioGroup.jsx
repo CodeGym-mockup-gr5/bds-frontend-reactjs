@@ -58,7 +58,7 @@ export default function PillRadioGroup({
           );
         })}
       </div>
-      {error && <FieldError id={errorId} message={error} />}
+      <FieldError id={errorId} message={error} />
     </fieldset>
   );
 }

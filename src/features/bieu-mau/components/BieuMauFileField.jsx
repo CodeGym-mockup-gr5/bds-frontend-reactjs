@@ -1,4 +1,5 @@
 import { useId, useRef } from 'react';
+import FieldError from '../../../components/FieldError';
 import Icon from '../../../components/Icon';
 import { MSG_TEP_CONG_KHAI, TEP_ACCEPT } from '../constants/bieuMauOptions';
 import BieuMauFileIcon from './BieuMauFileIcon';
@@ -71,12 +72,7 @@ export default function BieuMauFileField({ form, currentFileName = '', disabled 
       <p id={hintId} className={styles.hint}>
         {MSG_TEP_CONG_KHAI}
       </p>
-      {error && (
-        <p id={errorId} className={styles.error} role="alert">
-          <Icon name="warning" size={16} />
-          {error}
-        </p>
-      )}
+      <FieldError id={errorId} message={error} />
     </div>
   );
 }

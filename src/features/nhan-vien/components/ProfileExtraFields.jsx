@@ -1,5 +1,6 @@
 import { useId } from 'react';
-import { LockIcon, WarningCircleIcon } from './ProfileIcons';
+import FieldError from '../../../components/FieldError';
+import { LockIcon } from './ProfileIcons';
 import styles from './ProfileExtraFields.module.css';
 
 export function LockedCodeField({ label, value, hint = '' }) {
@@ -87,12 +88,7 @@ export function GenderRadioField({
           <span>Nữ</span>
         </label>
       </div>
-      {hasError && (
-        <span id={errorId} className={styles.errorText}>
-          <WarningCircleIcon className={styles.captionIcon} />
-          {error}
-        </span>
-      )}
+      <FieldError id={errorId} message={hasError ? error : ''} />
     </div>
   );
 }

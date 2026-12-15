@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import Icon from '../../../components/Icon';
+import FieldError from '../../../components/FieldError';
 import styles from './BieuMauField.module.css';
 
 export default function BieuMauTextField({
@@ -66,12 +66,7 @@ export default function BieuMauTextField({
           onBlur={handleBlur}
         />
       )}
-      {error && (
-        <p id={errorId} className={styles.error} role="alert">
-          <Icon name="warning" size={16} />
-          {error}
-        </p>
-      )}
+      <FieldError id={errorId} message={error} />
     </div>
   );
 }

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { AlertIcon, PinIcon } from '../../../components/Icons';
+import FieldError from '../../../components/FieldError';
+import { PinIcon } from '../../../components/Icons';
 import {
   DEFAULT_MAP_CENTER,
   DEFAULT_MAP_ZOOM,
@@ -199,12 +200,7 @@ export default function BanDoChonViTri({
         </p>
       )}
 
-      {error && (
-        <p className={styles.errorCaption} role="alert">
-          <AlertIcon size={14} />
-          <span>{error}</span>
-        </p>
-      )}
+      <FieldError message={error} />
     </div>
   );
 }

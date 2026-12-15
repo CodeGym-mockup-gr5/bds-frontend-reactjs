@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import FieldError from '../../../components/FieldError';
 import { WarningCircleIcon } from './ProfileIcons';
 import styles from './ProfileTextField.module.css';
 
@@ -53,12 +54,7 @@ export default function ProfileTextField({
           )}
         </span>
       </label>
-      {hasError && (
-        <span id={errorId} className={styles.errorText}>
-          <WarningCircleIcon className={styles.captionIcon} />
-          {error}
-        </span>
-      )}
+      <FieldError id={errorId} message={hasError ? error : ''} />
     </div>
   );
 }

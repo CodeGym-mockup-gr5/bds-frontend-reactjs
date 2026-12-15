@@ -19,8 +19,6 @@ export default function FormField({
   counter = '',
   children,
 }) {
-  const hasMeta = Boolean(error || hint || counter);
-
   return (
     <div className={styles.field}>
       <label htmlFor={id} className={styles.labelBlock}>
@@ -34,17 +32,16 @@ export default function FormField({
         </span>
         {children}
       </label>
-      {hasMeta && (
-        <div className={styles.metaRow}>
-          {error && <SharedFieldError id={`${id}-error`} message={error} />}
-          {!error && hint && (
-            <span id={`${id}-hint`} className={styles.hint}>
-              {hint}
-            </span>
-          )}
-          {counter && <span className={styles.counter}>{counter}</span>}
-        </div>
-      )}
+      <div className={styles.metaRow}>
+        {!error && hint ? (
+          <span id={`${id}-hint`} className={styles.hint}>
+            {hint}
+          </span>
+        ) : (
+          <SharedFieldError id={`${id}-error`} message={error} />
+        )}
+        {counter && <span className={styles.counter}>{counter}</span>}
+      </div>
     </div>
   );
 }

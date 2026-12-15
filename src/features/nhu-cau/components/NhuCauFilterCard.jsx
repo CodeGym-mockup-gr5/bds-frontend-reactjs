@@ -1,7 +1,8 @@
 import { useId } from 'react';
+import FieldError from '../../../components/FieldError';
 import Icon from '../../../components/Icon';
 import { LOAI_BDS_FILTER_OPTIONS, VI_TRI_FILTER_OPTIONS } from '../constants/nhuCauOptions';
-import { SearchIcon, WarningIcon } from './NhuCauIcons';
+import { SearchIcon } from './NhuCauIcons';
 import styles from './NhuCauFilterCard.module.css';
 
 function FilterSelect({ id, label, name, value, options, onChange }) {
@@ -105,12 +106,7 @@ export default function NhuCauFilterCard({
             </span>
           </span>
         </label>
-        {dienTichError && (
-          <span id={errorId} className={styles.errorText} role="alert">
-            <WarningIcon className={styles.errorIcon} />
-            {dienTichError}
-          </span>
-        )}
+        <FieldError id={errorId} message={dienTichError} />
       </div>
       <div className={styles.actions}>
         <button

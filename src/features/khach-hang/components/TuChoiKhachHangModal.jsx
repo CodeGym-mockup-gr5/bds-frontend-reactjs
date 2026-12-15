@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+import FieldError from '../../../components/FieldError';
 import Modal from '../../../components/Modal';
 import { formatPhone } from '../../../utils/format';
 import { XIcon } from './KhachHangIcons';
@@ -99,11 +100,7 @@ function TuChoiKhachHangModalBody({
             className={`${styles.textarea} ${error ? styles.textareaError : ''}`}
           />
         </label>
-        {error && (
-          <p id={errorId} className={styles.errorText} role="alert">
-            {error}
-          </p>
-        )}
+        <FieldError id={errorId} message={error} />
       </div>
 
       <p className={styles.noteText}>

@@ -257,8 +257,7 @@ export default function SuaKhachHangForm({ khachHang, onSuccess }) {
               </span>
             )}
           </div>
-          {muaError && <FieldError id={muaErrorId} message={muaError} />}
-          {banError && <FieldError id={banErrorId} message={banError} />}
+          <FieldError id={muaError ? muaErrorId : banErrorId} message={muaError || banError} />
         </div>
       </section>
 

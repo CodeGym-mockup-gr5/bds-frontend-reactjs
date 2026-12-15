@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import { Link } from 'react-router-dom';
 import logoColor from '../../../assets/images/logo-color.png';
+import FieldError from '../../../components/FieldError';
 import { MailIcon, WarningCircleIcon } from '../components/LoginIcons';
 import useForgotPasswordForm from '../hooks/useForgotPasswordForm';
 import styles from './QuenMatKhauPage.module.css';
@@ -99,12 +100,7 @@ export default function QuenMatKhauPage() {
                   </span>
                 </label>
 
-                {hasFieldError && (
-                  <span id={errorId} className={styles.errorText}>
-                    <WarningCircleIcon className={styles.captionIcon} />
-                    {fieldError}
-                  </span>
-                )}
+                <FieldError id={errorId} message={fieldError} />
               </div>
 
               <button type="submit" className={styles.submitButton} disabled={isSubmitting}>
