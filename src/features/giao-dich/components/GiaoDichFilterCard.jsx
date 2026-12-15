@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import FieldError from '../../../components/FieldError';
 import { SearchIcon } from '../../../components/Icons';
 import { TINH_TRANG_FILTER_OPTIONS, TU_KHOA_MAX_LENGTH } from '../constants/giaoDichOptions';
 import styles from './GiaoDichFilterCard.module.css';
@@ -83,11 +84,7 @@ export default function GiaoDichFilterCard({
           aria-describedby={khoangNgayError ? denNgayErrorId : undefined}
           onChange={(event) => onChange('denNgay', event.target.value)}
         />
-        {khoangNgayError && (
-          <span id={denNgayErrorId} className={styles.errorText} role="alert">
-            {khoangNgayError}
-          </span>
-        )}
+        <FieldError id={denNgayErrorId} message={khoangNgayError} />
       </label>
 
       <div className={styles.actions}>

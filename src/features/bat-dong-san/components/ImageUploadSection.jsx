@@ -1,4 +1,5 @@
 import { useId, useRef, useState } from 'react';
+import FieldError from '../../../components/FieldError';
 import useWindowFileDropGuard, { isFileDrag } from '../hooks/useWindowFileDropGuard';
 import { UploadIcon, WarningIcon } from './DangTinIcons';
 import { canUseImagePicker, pickImageFiles } from '../utils/pickImageFiles';
@@ -146,12 +147,7 @@ export default function ImageUploadSection({
         </ul>
       )}
 
-      {error && (
-        <p id={errorId} className={styles.sectionError} role="alert">
-          <WarningIcon className={styles.errorIcon} />
-          {error}
-        </p>
-      )}
+      <FieldError id={errorId} message={error} />
     </div>
   );
 }

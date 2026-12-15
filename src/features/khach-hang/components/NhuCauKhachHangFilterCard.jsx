@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import FieldError from '../../../components/FieldError';
 import { LOAI_BDS_OPTIONS, VI_TRI_OPTIONS } from '../../bat-dong-san/constants/batDongSanOptions';
 import styles from './NhuCauKhachHangFilterCard.module.css';
 
@@ -74,11 +75,7 @@ export default function NhuCauKhachHangFilterCard({
               onChange={(event) => onFilterChange('dienTich', event.target.value)}
             />
           </label>
-          {dienTichError && (
-            <span id={dienTichErrorId} className={styles.errorText}>
-              {dienTichError}
-            </span>
-          )}
+          <FieldError id={dienTichErrorId} message={dienTichError} />
         </div>
 
         <div className={styles.actions}>
