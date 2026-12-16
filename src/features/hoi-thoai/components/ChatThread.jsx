@@ -58,13 +58,12 @@ export default function ChatThread({ hoiThoaiId, goiY = [] }) {
   }, [lastId, isLoading]);
   const canSend = text.trim().length > 0 && !isSending;
 
-  const guiNoiDung = async (noiDung, onSuccess) => {
-    try {
-      await send(noiDung);
-      onSuccess?.();
-    } catch (error) {
-      showToast(getErrorMessage(error, 'Không gửi được tin nhắn. Vui lòng thử lại.'), 'error');
-    }
+  const guiNoiDung = (noiDung, onSuccess) => {
+    send(noiDung)
+      .then(() => onSuccess?.())
+      .catch((error) => {
+        showToast(getErrorMessage(error, 'Không gửi được tin nhắn. Vui lòng thử lại.'), 'error');
+      });
   };
 
   const submit = () => {
