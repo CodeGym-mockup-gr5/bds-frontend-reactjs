@@ -158,4 +158,8 @@
     padding: var(--space-20);
     gap: var(--space-24);
   }
+
+  .section {
+    scroll-margin-top: calc(96px + var(--space-24));
+  }
 }
