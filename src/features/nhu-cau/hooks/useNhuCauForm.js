@@ -18,8 +18,8 @@ import { useNhuCauMutation } from './useNhuCauCuaToiMutations';
 import useXuLyNhuCauFeedback from './useXuLyNhuCauFeedback';
 
 const FEEDBACK_OPTIONS = { queryKeys: [NHU_CAU_QUERY_KEY], staleStatuses: [403, 404, 409] };
-const CREATE_SUCCESS = 'Thêm nhu cầu thành công';
-const RESEND_SUCCESS = 'Gửi lại nhu cầu thành công';
+const CREATE_SUCCESS = 'Thêm nhu cầu thành công.';
+const RESEND_SUCCESS = 'Cập nhật nhu cầu thành công.';
 const DEFAULT_ERROR = 'Đã có lỗi xảy ra, vui lòng thử lại.';
 const CUSTOMER_CONFIG = {
   createRequest: taoNhuCauCuaToi,
@@ -63,17 +63,9 @@ export default function useNhuCauForm(config = CUSTOMER_CONFIG) {
     });
   };
 
-  const handleSuccess = (fallback) => (response) => {
+  const handleSuccess = (fallback) => () => {
     reset();
-    showToast(successMessage || response?.message || fallback, 'success');
-  };
-
-  const showGeneralError = (message) => {
-    if (showErrorInModal) {
-      setGeneralError(message);
-    } else {
-      showToast(message, 'error');
-    }
+    showToast(successMessage || fallback, 'success');
   };
 
   const handleError = (error) => {
@@ -86,8 +78,12 @@ export default function useNhuCauForm(config = CUSTOMER_CONFIG) {
         setErrors(fieldErrors);
         focusFirstInvalid();
       }
-      if (unmatched.length > 0) showGeneralError(unmatched.join('. '));
-      if (fields.length > 0 || unmatched.length > 0) return;
+      if (unmatched.length > 0) {
+        setGeneralError(unmatched.join('. '));
+      } else if (fields.length === 0) {
+        setGeneralError(getErrorMessage(error, DEFAULT_ERROR));
+      }
+      return;
     }
     if (showErrorInModal) {
       setGeneralError(getErrorMessage(error, DEFAULT_ERROR));

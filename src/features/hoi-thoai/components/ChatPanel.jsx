@@ -28,7 +28,7 @@ function ChatPanelIcon({ name }) {
   );
 }
 
-export default function ChatPanel({ hoiThoai, maBds, onClose }) {
+export default function ChatPanel({ hoiThoai, maBds, onClose, goiY }) {
   const [isMinimized, setIsMinimized] = useState(false);
   const { items } = useDanhSachHoiThoai();
   const moiNhat = items.find((item) => item.id === hoiThoai.id) ?? hoiThoai;
@@ -84,7 +84,7 @@ export default function ChatPanel({ hoiThoai, maBds, onClose }) {
         </div>
       </header>
       <div className={styles.body}>
-        <ChatThread hoiThoaiId={hoiThoai.id} />
+        <ChatThread hoiThoaiId={hoiThoai.id} goiY={goiY} />
       </div>
     </section>
   );

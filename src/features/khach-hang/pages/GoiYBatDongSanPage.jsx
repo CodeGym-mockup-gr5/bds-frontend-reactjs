@@ -1,4 +1,5 @@
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import CachTinhDiem from '../../../components/CachTinhDiem';
 import GoiYBatDongSanHeader from '../components/GoiYBatDongSanHeader';
 import GoiYBatDongSanTable from '../components/GoiYBatDongSanTable';
 import useGoiYBatDongSan from '../hooks/useGoiYBatDongSan';
@@ -37,6 +38,8 @@ export default function GoiYBatDongSanPage() {
         khachHang={khachHang}
         onBack={handleBack}
       />
+
+      <CachTinhDiem />
 
       <GoiYBatDongSanTable
         items={items}

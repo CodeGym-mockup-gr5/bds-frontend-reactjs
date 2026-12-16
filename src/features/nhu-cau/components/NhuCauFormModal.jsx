@@ -12,10 +12,11 @@ import KhoangGiaFields from './KhoangGiaFields';
 import buttonStyles from './XuLyNhuCauModal.module.css';
 import styles from './NhuCauFormModal.module.css';
 
-const UNCHANGED_HINT = 'Hãy chỉnh sửa nội dung trước khi gửi lại';
+const UNCHANGED_HINT = 'Hãy chỉnh sửa nội dung trước khi lưu';
 
 function FormFooter({ formId, isResend, isPending, isUnchanged, hintId, onClose }) {
-  const idleLabel = isResend ? 'Gửi lại' : 'Thêm nhu cầu';
+  const idleLabel = isResend ? 'Lưu' : 'Thêm nhu cầu';
+  const pendingLabel = isResend ? 'Đang lưu...' : 'Đang gửi...';
   return (
     <div className={buttonStyles.actions}>
       <button
@@ -39,7 +40,7 @@ function FormFooter({ formId, isResend, isPending, isUnchanged, hintId, onClose 
         ) : (
           <Icon name={isResend ? 'check' : 'plus'} />
         )}
-        {isPending ? 'Đang gửi...' : idleLabel}
+        {isPending ? pendingLabel : idleLabel}
       </button>
     </div>
   );
@@ -51,7 +52,7 @@ export default function NhuCauFormModal({ form }) {
   const { values, errors, generalError, isPending, isDirty, target } = form;
   const isResend = Boolean(target);
   const isUnchanged = isResend && !isDirty;
-  const title = isResend ? `Sửa và gửi lại nhu cầu ${target.maNc || ''}`.trim() : 'Thêm nhu cầu';
+  const title = isResend ? `Sửa nhu cầu ${target.maNc || ''}`.trim() : 'Thêm nhu cầu';
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -84,7 +85,6 @@ export default function NhuCauFormModal({ form }) {
         noValidate
         aria-busy={isPending}
       >
-        {isResend && <p className={styles.subtitle}>Nhu cầu sẽ chuyển về Chờ duyệt</p>}
         {generalError && (
           <p className={styles.formError} role="alert">
             {generalError}

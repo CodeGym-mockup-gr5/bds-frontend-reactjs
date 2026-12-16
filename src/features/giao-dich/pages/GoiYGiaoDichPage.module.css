@@ -87,3 +87,7 @@
 .skeletonShort {
   width: 40%;
 }
+
+.cachTinhDiem {
+  margin-bottom: var(--space-24);
+}

@@ -5,7 +5,7 @@ import useMoHoiThoai from '../hooks/useMoHoiThoai';
 import ChatPanel from './ChatPanel';
 import styles from './TuVanChatBox.module.css';
 
-const CHAT_NHANH = [
+const CAU_GOI_Y = [
   'Giấy tờ pháp lý thế nào?',
   'Tôi muốn hẹn xem nhà',
   'Giá còn thương lượng không?',
@@ -26,12 +26,7 @@ export default function TuVanChatBox({ batDongSan }) {
   return (
     <div className={styles.box}>
       {canChat ? (
-        <button
-          type="button"
-          className={styles.primary}
-          onClick={() => open()}
-          disabled={isOpening}
-        >
+        <button type="button" className={styles.primary} onClick={open} disabled={isOpening}>
           Chat với tư vấn viên
         </button>
       ) : (
@@ -39,30 +34,12 @@ export default function TuVanChatBox({ batDongSan }) {
           Chat với tư vấn viên
         </Link>
       )}
-      <p className={styles.label}>Chat nhanh</p>
-      <div className={styles.chips}>
-        {CHAT_NHANH.map((cauHoi) =>
-          canChat ? (
-            <button
-              key={cauHoi}
-              type="button"
-              className={styles.chip}
-              onClick={() => open(cauHoi)}
-              disabled={isOpening}
-            >
-              {cauHoi}
-            </button>
-          ) : (
-            <Link key={cauHoi} to={LOGIN_PATH} className={styles.chip}>
-              {cauHoi}
-            </Link>
-          ),
-        )}
-      </div>
       <p className={styles.note}>
         Trung tâm sẽ tư vấn và sắp xếp xem nhà; thông tin chủ nhà được bảo mật.
       </p>
-      {hoiThoai && <ChatPanel hoiThoai={hoiThoai} maBds={batDongSan.maBds} onClose={close} />}
+      {hoiThoai && (
+        <ChatPanel hoiThoai={hoiThoai} maBds={batDongSan.maBds} onClose={close} goiY={CAU_GOI_Y} />
+      )}
     </div>
   );
 }

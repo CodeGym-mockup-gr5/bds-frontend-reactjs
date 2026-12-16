@@ -60,8 +60,8 @@ export function GoiYBatDongSanError({ errorStatus, errorMessage, onRetry, onBack
         icon="warning"
         tone="warning"
         role="alert"
-        title="Nhu cầu chưa được duyệt nên chưa có gợi ý"
-        description="Gợi ý bất động sản chỉ có sau khi Admin duyệt nhu cầu."
+        title="Chưa có gợi ý"
+        description="Nhu cầu này chưa có hiệu lực (chờ duyệt hoặc đã bị từ chối) nên chưa có gợi ý."
       >
         <KhachHangTableActionButton label={BACK_LABEL} onClick={onBack} />
       </KhachHangTableStateBox>
