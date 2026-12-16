@@ -79,10 +79,10 @@ export default function NhuCauCard({ nhuCau, onResend, onDelete }) {
             type="button"
             className={styles.resendButton}
             onClick={() => onResend(nhuCau)}
-            aria-label={`Sửa và gửi lại nhu cầu ${maNc}`.trim()}
+            aria-label={`Sửa nhu cầu ${maNc}`.trim()}
           >
             <Icon name="pencil" />
-            Sửa và gửi lại
+            Sửa
           </button>
         )}
         <button

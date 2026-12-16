@@ -1,5 +1,5 @@
 import { formatMillionVnd, formatNumber } from '../../../utils/format';
-import { getPeriodLabel } from '../utils/thongKeFormat';
+import { getKyTruocLabel, getPeriodLabel, getXuHuong } from '../utils/thongKeFormat';
 import styles from './ThongKeKpiGrid.module.css';
 
 function getCountCaption(nam, thang, count, isLoading, isError) {
@@ -29,11 +29,26 @@ function getIncomeCaption(nam, thang, count, isLoading, isError) {
   return `Triệu đồng · Tổng lợi nhuận trong ${getPeriodLabel(nam, thang)}`;
 }
 
+function XuHuong({ value, thang }) {
+  const xuHuong = getXuHuong(value);
+  if (!xuHuong) {
+    return <p className={styles.trend}>Chưa có dữ liệu kỳ trước</p>;
+  }
+  return (
+    <p className={styles.trend}>
+      {xuHuong.arrow && <span className={styles[xuHuong.tone]}>{`${xuHuong.arrow} `}</span>}
+      {`${xuHuong.percent} so với ${getKyTruocLabel(thang)}`}
+    </p>
+  );
+}
+
 export default function ThongKeKpiGrid({
   nam,
   thang,
   soGiaoDichThanhCong,
   tongThuNhap,
+  phanTramSoGiaoDich,
+  phanTramThuNhap,
   isLoading,
   isFetching,
   isError,
@@ -51,6 +66,7 @@ export default function ThongKeKpiGrid({
         <p className={styles.caption}>
           {getCountCaption(nam, thang, soGiaoDichThanhCong, isLoading, isError)}
         </p>
+        {!showPlaceholder && <XuHuong value={phanTramSoGiaoDich} thang={thang} />}
       </article>
 
       <article className={cardClass}>
@@ -59,6 +75,7 @@ export default function ThongKeKpiGrid({
         <p className={styles.caption}>
           {getIncomeCaption(nam, thang, soGiaoDichThanhCong, isLoading, isError)}
         </p>
+        {!showPlaceholder && <XuHuong value={phanTramThuNhap} thang={thang} />}
       </article>
     </section>
   );

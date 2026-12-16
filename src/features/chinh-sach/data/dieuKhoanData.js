@@ -149,10 +149,10 @@ const DIEU_KHOAN_DATA = {
       danhSach: [
         {
           id: 'gd-li-1',
-          nhan: 'Xét duyệt nhu cầu',
+          nhan: 'Hiệu lực nhu cầu',
           noiDung:
-            'Nhu cầu mua BĐS do Khách hàng gửi có trạng thái Chờ duyệt và được Quản trị viên ' +
-            'xem xét chuyển sang Đã duyệt trước khi phân bổ tư vấn.',
+            'Nhu cầu mua BĐS do Khách hàng gửi có hiệu lực ngay. Nhân viên hoặc Quản trị viên ' +
+            'có thể từ chối nhu cầu không phù hợp kèm lý do.',
         },
         {
           id: 'gd-li-2',

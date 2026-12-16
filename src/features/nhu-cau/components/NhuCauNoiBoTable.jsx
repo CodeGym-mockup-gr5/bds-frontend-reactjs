@@ -26,15 +26,18 @@ const COLUMNS = [
 const ACTION_COLUMN = { key: 'thaoTac', label: 'Thao tác' };
 
 function NhuCauActions({ nhuCau, onDuyet, onTuChoi }) {
-  if (nhuCau.trangThai !== TRANG_THAI_NHU_CAU.CHO_DUYET) return null;
+  const isChoDuyet = nhuCau.trangThai === TRANG_THAI_NHU_CAU.CHO_DUYET;
+  if (!isChoDuyet && nhuCau.trangThai !== TRANG_THAI_NHU_CAU.DA_DUYET) return null;
   return (
     <div className={styles.actions}>
-      <TableActionButton
-        icon="check"
-        label="Duyệt"
-        onClick={() => onDuyet(nhuCau)}
-        ariaLabel={`Duyệt nhu cầu ${nhuCau.maNc}`}
-      />
+      {isChoDuyet && (
+        <TableActionButton
+          icon="check"
+          label="Duyệt"
+          onClick={() => onDuyet(nhuCau)}
+          ariaLabel={`Duyệt nhu cầu ${nhuCau.maNc}`}
+        />
+      )}
       <TableActionButton
         icon="close"
         label="Từ chối"

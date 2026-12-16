@@ -43,7 +43,7 @@ function MessageList({ items, isLoading, isError, onRetry }) {
   );
 }
 
-export default function ChatThread({ hoiThoaiId }) {
+export default function ChatThread({ hoiThoaiId, goiY = [] }) {
   const { showToast } = useAuth();
   const { items, isLoading, isError, refetch, send, isSending } = useTinNhan(hoiThoaiId);
   const [text, setText] = useState('');
@@ -58,15 +58,18 @@ export default function ChatThread({ hoiThoaiId }) {
   }, [lastId, isLoading]);
   const canSend = text.trim().length > 0 && !isSending;
 
-  const submit = async () => {
-    if (!canSend) {
-      return;
-    }
+  const guiNoiDung = async (noiDung, onSuccess) => {
     try {
-      await send(text.trim());
-      setText('');
+      await send(noiDung);
+      onSuccess?.();
     } catch (error) {
       showToast(getErrorMessage(error, 'Không gửi được tin nhắn. Vui lòng thử lại.'), 'error');
+    }
+  };
+
+  const submit = () => {
+    if (canSend) {
+      guiNoiDung(text.trim(), () => setText(''));
     }
   };
 
@@ -89,6 +92,21 @@ export default function ChatThread({ hoiThoaiId }) {
           submit();
         }}
       >
+        {goiY.length > 0 && (
+          <div className={styles.suggestions} role="group" aria-label="Câu hỏi gợi ý">
+            {goiY.map((cauHoi) => (
+              <button
+                key={cauHoi}
+                type="button"
+                className={styles.suggestion}
+                onClick={() => guiNoiDung(cauHoi)}
+                disabled={isSending}
+              >
+                {cauHoi}
+              </button>
+            ))}
+          </div>
+        )}
         <textarea
           aria-label="Nội dung tin nhắn"
           className={styles.input}

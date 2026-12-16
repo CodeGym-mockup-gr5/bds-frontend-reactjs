@@ -10,8 +10,8 @@ const ERROR_CONTENT = {
   403: { title: 'Không tìm thấy nhu cầu', text: 'Nhu cầu không tồn tại hoặc đã bị xóa.' },
   404: { title: 'Không tìm thấy nhu cầu', text: 'Nhu cầu không tồn tại hoặc đã bị xóa.' },
   409: {
-    title: 'Nhu cầu chưa được duyệt nên chưa có gợi ý',
-    text: 'Gợi ý bất động sản chỉ có sau khi Admin duyệt nhu cầu.',
+    title: 'Chưa có gợi ý',
+    text: 'Nhu cầu này chưa có hiệu lực (chờ duyệt hoặc đã bị từ chối) nên chưa có gợi ý.',
   },
 };
 

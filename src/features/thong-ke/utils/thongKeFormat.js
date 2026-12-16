@@ -1,3 +1,5 @@
+import { formatPercent } from '../../../utils/format';
+
 export function getCurrentVietnamPeriod() {
   try {
     const parts = new Intl.DateTimeFormat('en-CA', {
@@ -47,4 +49,23 @@ export function getChartScaleMax(counts) {
 export function getChartYAxisTicks(scaleMax) {
   const step = scaleMax / 4;
   return [scaleMax, step * 3, step * 2, step, 0];
+}
+
+export function getXuHuong(value) {
+  if (value === null || value === undefined || value === '' || Number.isNaN(Number(value))) {
+    return null;
+  }
+  const number = Number(value);
+  const percent = formatPercent(Math.abs(number));
+  if (number > 0) {
+    return { tone: 'up', arrow: '▲', percent, text: `▲ ${percent}` };
+  }
+  if (number < 0) {
+    return { tone: 'down', arrow: '▼', percent, text: `▼ ${percent}` };
+  }
+  return { tone: 'flat', arrow: '', percent, text: percent };
+}
+
+export function getKyTruocLabel(thang) {
+  return thang === null ? 'năm trước' : 'tháng trước';
 }

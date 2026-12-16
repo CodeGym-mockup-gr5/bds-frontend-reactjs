@@ -32,7 +32,7 @@ function NhuCauNoiBoResults({ danhSach, duyet, tuChoi, onChangePage }) {
     <div className={styles.card}>
       <NhuCauNoiBoTable
         items={danhSach.items}
-        canManage={danhSach.isAdmin}
+        canManage
         isUpdating={isUpdating}
         onDuyet={duyet.open}
         onTuChoi={tuChoi.open}

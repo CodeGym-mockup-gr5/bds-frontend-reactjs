@@ -10,7 +10,19 @@ export async function getChiTietGiaoDichThongKe(params) {
   return response.data;
 }
 
+export async function getSoSanhNam(params) {
+  const response = await axiosClient.get('/thong-ke/so-sanh-nam', { params });
+  return response.data;
+}
+
+export async function getThongKeNhanVien(params) {
+  const response = await axiosClient.get('/thong-ke/nhan-vien', { params });
+  return response.data;
+}
+
 export default {
   getThongKe,
   getChiTietGiaoDichThongKe,
+  getSoSanhNam,
+  getThongKeNhanVien,
 };

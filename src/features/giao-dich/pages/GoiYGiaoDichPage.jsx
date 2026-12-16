@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import CachTinhDiem from '../../../components/CachTinhDiem';
 import { AlertIcon, SearchXIcon } from '../../../components/Icons';
 import Pagination from '../../../components/Pagination';
 import scrollToTop from '../../../utils/scrollUtils';
@@ -152,6 +153,8 @@ export default function GoiYGiaoDichPage() {
       </div>
 
       <GiaoDichTabs />
+
+      <CachTinhDiem className={styles.cachTinhDiem} />
 
       <GoiYFilterCard
         filter={draftFilter}

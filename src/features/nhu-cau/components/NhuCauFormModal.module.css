@@ -4,16 +4,6 @@
   gap: var(--space-16);
 }
 
-.subtitle {
-  margin: 0;
-  padding: var(--space-8) var(--space-12);
-  border-radius: var(--radius-md);
-  background-color: var(--color-neutral-50);
-  font-size: var(--text-body-size);
-  line-height: var(--text-body-line-height);
-  color: var(--color-neutral-600);
-}
-
 .formError {
   margin: 0;
   padding: var(--space-8) var(--space-12);

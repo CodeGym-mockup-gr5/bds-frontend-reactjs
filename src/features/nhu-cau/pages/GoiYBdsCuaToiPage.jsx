@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import CachTinhDiem from '../../../components/CachTinhDiem';
 import useGoiYBatDongSan from '../../khach-hang/hooks/useGoiYBatDongSan';
 import GoiYBdsResults from '../components/GoiYBdsResults';
 import GoiYBdsSummary from '../components/GoiYBdsSummary';
@@ -30,6 +31,7 @@ export default function GoiYBdsCuaToiPage() {
   return (
     <section className={styles.page} aria-labelledby={titleId}>
       <GoiYBdsSummary titleId={titleId} nhuCauId={nhuCauId} nhuCau={nhuCau} onBack={handleBack} />
+      <CachTinhDiem />
       <div className={styles.results} aria-busy={goiY.isFetching}>
         <GoiYBdsResults goiY={goiY} onBack={handleBack} />
       </div>
