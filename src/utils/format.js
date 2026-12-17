@@ -141,6 +141,15 @@ export function formatDateTime(value) {
   return `${pad(date.getHours())}:${pad(date.getMinutes())} ${formatDate(date)}`;
 }
 
+export function formatDateTimeSeconds(value) {
+  const date = toDate(value);
+  if (!date) {
+    return '';
+  }
+  const time = `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+  return `${time} ${formatDate(date)}`;
+}
+
 export function formatPhone(value) {
   if (isEmpty(value)) {
     return '';

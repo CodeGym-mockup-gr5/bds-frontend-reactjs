@@ -10,6 +10,7 @@ const QuanLyDuAnPage = lazy(() => import('../features/du-an/pages/QuanLyDuAnPage
 const DanhSachNhanVienPage = lazy(() => import('../features/nhan-vien/pages/DanhSachNhanVienPage'));
 const SuaNhanVienPage = lazy(() => import('../features/nhan-vien/pages/SuaNhanVienPage'));
 const ThemNhanVienPage = lazy(() => import('../features/nhan-vien/pages/ThemNhanVienPage'));
+const NhatKyPage = lazy(() => import('../features/nhat-ky/pages/NhatKyPage'));
 const ThongKePage = lazy(() => import('../features/thong-ke/pages/ThongKePage'));
 
 const adminRoutes = [
@@ -109,6 +110,21 @@ const adminRoutes = [
               </RouteSuspense>
             ),
             handle: { breadcrumb: ['Thống kê'] },
+          },
+        ],
+      },
+      {
+        path: 'admin/nhat-ky',
+        element: <AdminLayout />,
+        children: [
+          {
+            index: true,
+            element: (
+              <RouteSuspense>
+                <NhatKyPage />
+              </RouteSuspense>
+            ),
+            handle: { breadcrumb: ['Nhật ký'] },
           },
         ],
       },
