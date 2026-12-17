@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react';
-import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import useAuth from '../../../hooks/useAuth';
 import { ROLES } from '../../../utils/auth';
 import ThongBaoFeedList from '../components/ThongBaoFeedList';
@@ -59,6 +59,7 @@ function ThongBaoFeedResults({ danhSach, expandedId, onSelectItem, onPageChange 
 export default function ThongBaoPage() {
   const titleId = useId();
   const location = useLocation();
+  const navigate = useNavigate();
   const { hasRole } = useAuth();
   const isAdminRoute = location.pathname.startsWith('/admin');
   const isAdmin = hasRole([ROLES.ADMIN]);
@@ -79,6 +80,13 @@ export default function ThongBaoPage() {
   }, [parsedMoId, changeFilter]);
 
   const handleSelectItem = (item) => {
+    if (item.duongDan) {
+      if (!item.daXem && item.thongBaoId) {
+        danhSach.markDaDoc(item.thongBaoId);
+      }
+      navigate(item.duongDan);
+      return;
+    }
     const key = item.thongBaoId ?? item.id;
     setExpandedId((prev) => (prev === key ? null : key));
     if (!item.daXem && item.thongBaoId) {

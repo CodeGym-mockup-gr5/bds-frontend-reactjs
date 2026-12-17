@@ -63,6 +63,7 @@ const ADMIN_MENU_ITEMS = [
     roles: ALL_STAFF,
   },
   { key: 'thong-ke', label: 'Thống kê', icon: 'chart', to: '/admin/thong-ke', roles: ADMIN_ONLY },
+  { key: 'nhat-ky', label: 'Nhật ký', icon: 'clipboard', to: '/admin/nhat-ky', roles: ADMIN_ONLY },
 ];
 
 export function getMenuItemsForUser(user) {

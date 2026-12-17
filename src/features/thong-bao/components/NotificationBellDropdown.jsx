@@ -144,7 +144,7 @@ export default function NotificationBellDropdown({ onOpen = null }) {
       markDaDoc(item.thongBaoId);
     }
     setIsOpen(false);
-    navigate(`${basePath}?mo=${targetId}`);
+    navigate(item.duongDan || `${basePath}?mo=${targetId}`);
   };
 
   return (
